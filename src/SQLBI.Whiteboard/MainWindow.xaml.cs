@@ -181,7 +181,8 @@ public partial class MainWindow : Window
     private readonly CommandHistory _history = new();
     private readonly Dictionary<int, Point> _touchPoints = [];
     private readonly Dictionary<int, StylusDevice> _touchDevices = [];
-    private readonly List<BoardObject> _erasedObjects = [];
+    private readonly List<IBoardCommand> _eraseCommands = [];
+    private readonly EraserSizeDynamics _eraserSize = new();
     private readonly Dictionary<PenKind, PenStyle> _styleByKind = new()
     {
         [PenKind.Pen] = InkPalettes.DefaultPen,
@@ -388,10 +389,8 @@ public partial class MainWindow : Window
     private bool _syntheticLaserContact;
     private bool _penInverted;
 
-    // How far the eraser reaches from the pen, in screen pixels at any zoom.
-    // The hover square is drawn from the same number, so what it outlines is
-    // what a tap would clear.
-    private const double EraserScreenRadius = 12;
+    // Default screen reach and the icon scale both come from EraserSizeDynamics;
+    // fast back-and-forth motion grows the eraser up to six times that size.
     private const double SessionTabHeight = 32;
     private const double ToolPaletteInset = 16;
     private WindowState _windowStateBeforeFullScreen;
@@ -1015,7 +1014,7 @@ public partial class MainWindow : Window
         var screen = ToPointD(e.GetPosition(InkSurface));
         if (e.StylusDevice.Inverted || EffectiveTool == BoardTool.Eraser)
         {
-            BeginErase(screen);
+            BeginErase(screen, e.GetPosition(RootGrid));
             _stylusAction = PointerAction.Erase;
             _discardInkStroke = true;
             InkSurface.CaptureStylus();
@@ -1109,7 +1108,7 @@ public partial class MainWindow : Window
         switch (_stylusAction)
         {
             case PointerAction.Erase:
-                EraseAt(_camera.ScreenToWorld(screen));
+                EraseAt(screen, e.GetPosition(RootGrid));
                 e.Handled = true;
                 break;
             case PointerAction.Pan:
@@ -1207,7 +1206,7 @@ public partial class MainWindow : Window
         switch (_stylusAction)
         {
             case PointerAction.Erase:
-                EraseAt(_camera.ScreenToWorld(screen));
+                EraseAt(screen, e.GetPosition(RootGrid));
                 CompleteErase();
                 e.Handled = true;
                 break;
@@ -1273,6 +1272,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (!_penInContact &&
+            _stylusAction is not PointerAction.Erase &&
+            _mouseAction is not PointerAction.Erase)
+        {
+            ResetEraserReach();
+        }
+
         if (EffectiveTool == BoardTool.Laser)
         {
             LaserTrail.HideHead();
@@ -1308,6 +1314,7 @@ public partial class MainWindow : Window
             return;
         }
 
+        ResetEraserReach();
         HidePointerDot();
         if (EffectiveTool == BoardTool.Laser || _stylusAction == PointerAction.Laser)
         {
@@ -1376,7 +1383,7 @@ public partial class MainWindow : Window
             UsePenCursor();
             if (e.StylusDevice.Inverted || EffectiveTool == BoardTool.Eraser)
             {
-                BeginErase(ToPointD(e.GetPosition(InkSurface)));
+                BeginErase(ToPointD(e.GetPosition(InkSurface)), e.GetPosition(RootGrid));
                 InkSurface.CaptureStylus();
                 _stylusAction = PointerAction.Erase;
                 _discardInkStroke = true;
@@ -1867,7 +1874,7 @@ public partial class MainWindow : Window
         }
         else if (e.ChangedButton == MouseButton.Left)
         {
-            BeginMouseAction(screen);
+            BeginMouseAction(screen, e.GetPosition(RootGrid));
             Mouse.Capture(InkSurface);
             e.Handled = true;
         }
@@ -1881,7 +1888,7 @@ public partial class MainWindow : Window
     // The left button under mouse drawing, branching on the tool exactly as
     // InkSurface_PreviewStylusDown does for the pen. The tool is sticky here,
     // because there is no other tool to hand it back to.
-    private void BeginMouseAction(PointD screen)
+    private void BeginMouseAction(PointD screen, Point rootPosition)
     {
         _mouseToolBorrowed = false;
 
@@ -1894,7 +1901,7 @@ public partial class MainWindow : Window
         switch (EffectiveTool)
         {
             case BoardTool.Eraser:
-                BeginErase(screen);
+                BeginErase(screen, rootPosition);
                 _mouseAction = PointerAction.Erase;
                 break;
             case BoardTool.Pan:
@@ -2013,7 +2020,7 @@ public partial class MainWindow : Window
         switch (_mouseAction)
         {
             case PointerAction.Erase:
-                EraseAt(_camera.ScreenToWorld(screen));
+                EraseAt(screen, e.GetPosition(RootGrid));
                 break;
             case PointerAction.Pan:
                 PanTo(screen);
@@ -2128,6 +2135,7 @@ public partial class MainWindow : Window
     {
         if (e.StylusDevice is null && _mouseAction == PointerAction.None)
         {
+            ResetEraserReach();
             HidePointerDot();
         }
     }
@@ -2216,7 +2224,7 @@ public partial class MainWindow : Window
         switch (action)
         {
             case PointerAction.Erase:
-                EraseAt(_camera.ScreenToWorld(screen));
+                EraseAt(screen, Mouse.GetPosition(RootGrid));
                 CompleteErase();
                 break;
             case PointerAction.Pan:
@@ -2712,25 +2720,43 @@ public partial class MainWindow : Window
         SetActiveTool(_lastDrawingTool);
     }
 
-    private void BeginErase(PointD screen)
+    private void BeginErase(PointD screen, Point rootPosition)
     {
-        _erasedObjects.Clear();
-        EraseAt(_camera.ScreenToWorld(screen));
+        _eraseCommands.Clear();
+        _eraserSize.Reset(screen);
+        EraseAt(screen, rootPosition);
     }
 
-    private void EraseAt(PointD worldPoint)
+    private void EraseAt(PointD screen, Point? rootPosition = null)
     {
-        var radius = EraserScreenRadius / _camera.Zoom;
+        var screenRadius = _eraserSize.Advance(screen);
+        if (rootPosition is Point root)
+        {
+            ShowEraserHint(root, screenRadius);
+        }
+
+        var worldPoint = _camera.ScreenToWorld(screen);
+        var radius = screenRadius / _camera.Zoom;
         var hits = _document.Objects
             .OfType<InkStrokeObject>()
-            .Where(stroke => _erasedObjects.All(item => item.Id != stroke.Id))
             .Where(stroke => stroke.HitTestWithin(worldPoint, radius))
             .ToArray();
 
         foreach (var stroke in hits)
         {
-            _erasedObjects.Add(stroke);
+            var fragments = InkStrokeEraser.Erase(stroke, worldPoint, radius);
+            if (fragments is [var only] && only.Id == stroke.Id)
+            {
+                continue;
+            }
+
             _document.RemoveObject(stroke.Id);
+            foreach (var fragment in fragments)
+            {
+                _document.AddObject(fragment);
+            }
+
+            _eraseCommands.Add(new SplitInkStrokeCommand(stroke, fragments));
             if (_selectedObjectIds.Remove(stroke.Id))
             {
                 PublishSelection();
@@ -2740,12 +2766,17 @@ public partial class MainWindow : Window
 
     private void CompleteErase()
     {
-        if (_erasedObjects.Count > 0)
+        if (_eraseCommands.Count == 1)
         {
-            _history.RecordExecuted(new RemoveObjectsCommand(_erasedObjects.ToArray()));
+            _history.RecordExecuted(_eraseCommands[0]);
+        }
+        else if (_eraseCommands.Count > 1)
+        {
+            _history.RecordExecuted(new CompositeCommand(_eraseCommands.ToArray()));
         }
 
-        _erasedObjects.Clear();
+        _eraseCommands.Clear();
+        ResetEraserReach();
     }
 
     /// <summary>
@@ -10303,6 +10334,7 @@ public partial class MainWindow : Window
         if (!IsTouchStylus(e))
         {
             EndPenInk();
+            ResetEraserReach();
             HidePointerDot();
         }
     }
@@ -10465,17 +10497,22 @@ public partial class MainWindow : Window
     // alone does not determine what a tap would do here.
     private bool IsErasing => _penInverted || EffectiveTool == BoardTool.Eraser;
 
-    private void ShowEraserHint(Point position)
+    private void ShowEraserHint(Point position) =>
+        ShowEraserHint(position, _eraserSize.CurrentScreenRadius);
+
+    private void ShowEraserHint(Point position, double screenRadius)
     {
-        var side = EraserScreenRadius * 2;
-        EraserHint.Width = side;
-        EraserHint.Height = side;
-        EraserHintTransform.X = position.X - (side / 2);
-        EraserHintTransform.Y = position.Y - (side / 2);
-        EraserHint.Visibility = Visibility.Visible;
+        var diameter = screenRadius * 2;
+        EraserReachHint.Width = diameter;
+        EraserReachHint.Height = diameter;
+        EraserReachHintTransform.X = position.X - screenRadius;
+        EraserReachHintTransform.Y = position.Y - screenRadius;
+        EraserReachHint.Visibility = Visibility.Visible;
     }
 
-    private void HideEraserHint() => EraserHint.Visibility = Visibility.Collapsed;
+    private void HideEraserHint() => EraserReachHint.Visibility = Visibility.Collapsed;
+
+    private void ResetEraserReach() => _eraserSize.Clear();
 
     private void ShowError(string context, Exception exception)
     {

@@ -40,9 +40,9 @@ public static class InkPalettes
     [
         new("Near-black", 0xFF1F2937),
         new("Vermillion", 0xFFE64B3D),
-        new("Orange", 0xFFE69F00),
         new("Sky", 0xFF56B4E9),
         new("Teal", 0xFF009E73),
+        new("Orange", 0xFFE69F00),
         new("Magenta", 0xFFCC79A7),
     ];
 

@@ -678,25 +678,23 @@
             </DockPanel>
         </Border>
 
-        <!-- Sized in code from the eraser's own reach, so it cannot outline an
-             area the eraser does not actually clear. -->
-        <Rectangle x:Name="EraserHint"
-                   Grid.RowSpan="2"
-                   HorizontalAlignment="Left"
-                   VerticalAlignment="Top"
-                   Stroke="#FF6B7280"
-                   StrokeThickness="1.5"
-                   StrokeDashArray="2 2"
-                   StrokeDashCap="Round"
-                   RadiusX="2"
-                   RadiusY="2"
-                   IsHitTestVisible="False"
-                   Visibility="Collapsed"
-                   Panel.ZIndex="20">
-            <Rectangle.RenderTransform>
-                <TranslateTransform x:Name="EraserHintTransform" />
-            </Rectangle.RenderTransform>
-        </Rectangle>
+        <!-- Dashed ring matches the circular eraser reach at the pointer. -->
+        <Ellipse x:Name="EraserReachHint"
+                 Grid.RowSpan="2"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Top"
+                 Fill="Transparent"
+                 Stroke="#FF6B7280"
+                 StrokeThickness="1.5"
+                 StrokeDashArray="3 3"
+                 StrokeDashCap="Round"
+                 IsHitTestVisible="False"
+                 Visibility="Collapsed"
+                 Panel.ZIndex="20">
+            <Ellipse.RenderTransform>
+                <TranslateTransform x:Name="EraserReachHintTransform" />
+            </Ellipse.RenderTransform>
+        </Ellipse>
 
         <Ellipse x:Name="PointerDot"
                  Grid.RowSpan="2"

@@ -21,6 +21,7 @@ CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
 CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture;
 ImportLayoutSmokeTests.Run();
 PenStraightLineSmokeTests.Run();
+EraserSmokeTests.Run();
 MicrosoftWhiteboardSmokeTests.Run();
 LocalizationSmokeTests.Run();
 

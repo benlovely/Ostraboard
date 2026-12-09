@@ -156,6 +156,35 @@ public sealed record RemoveObjectsCommand(IReadOnlyList<BoardObject> Items) : IB
 }
 
 /// <summary>
+/// One eraser pass over a stroke: the stroke before, and the fragments left
+/// after. Several passes in one gesture are recorded separately so undo can
+/// replay the splits in reverse.
+/// </summary>
+public sealed record SplitInkStrokeCommand(
+    InkStrokeObject Before,
+    IReadOnlyList<InkStrokeObject> After) : IBoardCommand
+{
+    public void Execute(BoardDocument document)
+    {
+        document.RemoveObject(Before.Id);
+        foreach (var fragment in After)
+        {
+            document.AddObject(fragment);
+        }
+    }
+
+    public void Undo(BoardDocument document)
+    {
+        foreach (var fragment in After)
+        {
+            document.RemoveObject(fragment.Id);
+        }
+
+        document.AddObject(Before);
+    }
+}
+
+/// <summary>
 /// Several commands as one step of the history. It exists for deleting a shape,
 /// which removes the shape and detaches the connectors bound to it. Those are
 /// two changes to the document from one action, so one undo has to put both
