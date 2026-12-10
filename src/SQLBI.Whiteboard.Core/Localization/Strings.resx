@@ -2380,6 +2380,27 @@
     <value>{0} {1}</value>
     <comment>{0} is a number, {1} is its unit, such as px or s.</comment>
   </data>
+  <data name="Text_ColorTooltip" xml:space="preserve">
+    <value>Text color</value>
+  </data>
+  <data name="Text_FontTooltip" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Text_StyleTooltip" xml:space="preserve">
+    <value>Bold, italic, underline</value>
+  </data>
+  <data name="Text_SizeSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Text_SizeMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Text_SizeLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Text_SizeExtraLarge" xml:space="preserve">
+    <value>Extra Large</value>
+  </data>
   <data name="Zoom_OutTooltip" xml:space="preserve">
     <value>Zoom out</value>
   </data>

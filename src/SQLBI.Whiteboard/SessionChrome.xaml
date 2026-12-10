@@ -720,25 +720,6 @@
                             </StackPanel>
                         </Button>
                         <Border Style="{StaticResource SessionCommandSeparator}" />
-                        <Button Style="{StaticResource SessionCommandButton}"
-                                ToolTip="{loc:Text Chrome_TextTooltip}"
-                                Tag="InsertText"
-                                Click="Command_Click">
-                            <StackPanel HorizontalAlignment="Center"
-                                        VerticalAlignment="Top">
-                                <Path Width="18"
-                                      Height="18"
-                                      Stretch="Uniform"
-                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      Data="{StaticResource TextGeometry}" />
-                                <TextBlock Margin="0,4,0,0"
-                                           HorizontalAlignment="Center"
-                                           Text="{loc:Text Chrome_Text}" />
-                                <TextBlock Style="{StaticResource SessionShortcutHint}"
-                                           Text="T" />
-                            </StackPanel>
-                        </Button>
-                        <Border Style="{StaticResource SessionCommandSeparator}" />
                         <Button x:Name="InsertPaletteButton"
                                 Style="{StaticResource SessionCommandButton}"
                                 ToolTip="{loc:Text Chrome_PaletteTooltip}"

@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -14,6 +15,7 @@ using System.Windows.Media.Effects;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using ICSharpCode.AvalonEdit.Document;
+using ICSharpCode.AvalonEdit.Rendering;
 using Microsoft.Win32;
 using SQLBI.Whiteboard.Core.Commands;
 using SQLBI.Whiteboard.Core.Geometry;
@@ -280,6 +282,7 @@ public partial class MainWindow : Window
     private bool _gestureIsResize;
     private bool _gestureFreeResize;
     private bool _gestureReflow;
+    private bool _gestureHeightOnly;
     private TextBoardObject? _gestureReflowTarget;
 
     // A press on empty canvas with Select draws a rubber band or a lasso. It
@@ -358,8 +361,22 @@ public partial class MainWindow : Window
     private InkStrokeObject[] _textEditLinkedBefore = [];
     private RectD _textEditBounds;
     private bool _updatingTextEditor;
-    private bool _updatingLanguageChip;
+    private bool _updatingLanguageChip = false;
     private string _textEditLanguageId = TextLanguageIds.Plain;
+    private string _textFontFamily = "Arial";
+    private double _textFontSize = 32;
+    private uint _textArgb = 0xFF000000;
+    private bool _caretBold;
+    private bool _caretItalic;
+    private bool _caretUnderline;
+    private uint _caretArgb;
+    private string? _caretFontFamily;
+    private double _caretFontSize;
+    private ImmutableArray<TextStyleSpan> _textStyleSpans = [];
+    private TextDocument? _styledDocument;
+    private readonly TextRunColorizer _textRunColorizer = new();
+    private double _textVisualScale = 1;
+    private bool _updatingTextFormat;
     private readonly TextClassificationColorizer _textColorizer = new();
     private readonly PromptBulletGenerator _promptBulletGenerator = new();
     private readonly DispatcherTimer _textHighlightTimer;
@@ -437,7 +454,15 @@ public partial class MainWindow : Window
         _initialBoardPath = initialBoardPath;
         TextEditorLanguageCombo.ItemsSource = TextLanguageRegistry.All;
         LanguageChipCombo.ItemsSource = TextLanguageRegistry.All;
+        TextFontFamilyCombo.ItemsSource = new[]
+        {
+            "Arial", "Calibri", "Consolas", "Georgia", "Segoe UI", "Times New Roman", "Verdana",
+        };
+        TextFontSizeCombo.ItemsSource = TextSizeChoices();
+        BuildTextColorSwatches();
         TextEditor.TextArea.TextView.LineTransformers.Add(_textColorizer);
+        TextEditor.TextArea.TextView.LineTransformers.Add(_textRunColorizer);
+        TextEditor.TextArea.SelectionChanged += (_, _) => SyncStyleTogglesToCaret();
         TextEditor.TextArea.TextView.ElementGenerators.Add(_promptBulletGenerator);
         DataObject.AddPastingHandler(TextEditor, TextEditor_Pasting);
         TextEditor.Options.ConvertTabsToSpaces = true;
@@ -1058,7 +1083,7 @@ public partial class MainWindow : Window
         }
         else if (EffectiveTool == BoardTool.Text)
         {
-            InsertLabelAt(screen);
+            InsertTextBoxAt(screen);
             _stylusAction = PointerAction.None;
             e.Handled = true;
         }
@@ -1842,8 +1867,21 @@ public partial class MainWindow : Window
         {
             // Two quick dabs with an ink tool are two strokes, not a request to
             // reframe the board, so framing moves behind Ctrl exactly where the
-            // left button has something else to do.
-            FrameContentAt(screen);
+            // left button has something else to do. A text box opens for editing
+            // instead, and the board stays at its current zoom.
+            switch (SelectableAt(_camera.ScreenToWorld(screen)))
+            {
+                case TextBoardObject textObject:
+                    BeginTextEdit(textObject);
+                    break;
+                case FreeTextBoardObject label:
+                    BeginLabelEdit(label, isNew: false);
+                    break;
+                default:
+                    FrameContentAt(screen);
+                    break;
+            }
+
             e.Handled = true;
         }
         else if (e.ChangedButton == MouseButton.Left && EffectiveTool == BoardTool.Laser)
@@ -1861,7 +1899,7 @@ public partial class MainWindow : Window
             // The Text tool answers a plain left click whether or not the mouse
             // draws, as the Laser does. Ctrl still borrows Select, so a label
             // can be moved with the mouse without leaving the tool.
-            InsertLabelAt(screen);
+            InsertTextBoxAt(screen);
             e.Handled = true;
         }
         else if (e.ChangedButton == MouseButton.Left && borrowSelect)
@@ -1923,7 +1961,7 @@ public partial class MainWindow : Window
                 _mouseAction = PointerAction.Connector;
                 break;
             case BoardTool.Text:
-                InsertLabelAt(screen);
+                InsertTextBoxAt(screen);
                 _mouseAction = PointerAction.None;
                 break;
             default:
@@ -2844,7 +2882,10 @@ public partial class MainWindow : Window
 
         // The handle belongs to the selection's own rectangle and sits outside
         // everything inside it, so it is asked before anything is hit tested.
+        bool plainTextBoxSelected =
+            SingleSelected<TextBoardObject>() is { } cornerText && IsPlainTextBox(cornerText);
         if (!extend &&
+            !plainTextBoxSelected &&
             SingleSelected<ConnectorBoardObject>() is null &&
             SelectionBounds() is RectD bounds &&
             IsOverHandle(screenPoint, bounds))
@@ -2866,11 +2907,29 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (!extend && FindTextContainerAtRightEdge(screenPoint) is { } edged)
+        if (!extend &&
+            FindTextContainerAtBottomEdge(screenPoint) is { } bottomEdged &&
+            !IsPlainTextBox(bottomEdged))
+        {
+            SelectOnly(bottomEdged.Id);
+            _gestureIsResize = true;
+            _gestureReflow = true;
+            _gestureHeightOnly = true;
+            _gestureReflowTarget = bottomEdged;
+            BeginSelectionGesture(worldPoint);
+            SceneSurface.InvalidateVisual();
+            UpdateLiveViewActionOverlay();
+            return;
+        }
+
+        if (!extend &&
+            FindTextContainerAtRightEdge(screenPoint) is { } edged &&
+            !IsPlainTextBox(edged))
         {
             SelectOnly(edged.Id);
             _gestureIsResize = true;
             _gestureReflow = true;
+            _gestureHeightOnly = false;
             _gestureReflowTarget = edged;
             BeginSelectionGesture(worldPoint);
             SceneSurface.InvalidateVisual();
@@ -2971,15 +3030,14 @@ public partial class MainWindow : Window
         if (_gestureReflow && _gestureReflowTarget is { } reflowed)
         {
             double pixelsPerDip = VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip;
-            double width = Math.Max(
-                TextContainerVisual.MinimumWidth * reflowed.VisualScale,
-                worldPoint.X - reflowed.Bounds.Left);
-            double height = TextContainerVisual.MeasureDesiredHeight(
-                reflowed.Text,
-                width,
-                reflowed.VisualScale,
-                pixelsPerDip,
-                reflowed.LanguageId);
+            double width = _gestureHeightOnly
+                ? reflowed.Bounds.Width
+                : Math.Max(
+                    TextContainerVisual.MinimumWidth * reflowed.VisualScale,
+                    worldPoint.X - reflowed.Bounds.Left);
+            double height = _gestureHeightOnly
+                ? Math.Max(32 * reflowed.VisualScale, worldPoint.Y - reflowed.Bounds.Top)
+                : reflowed.Bounds.Height;
             var reflowedBounds = new RectD(reflowed.Bounds.Left, reflowed.Bounds.Top, width, height);
             SceneSurface.HandleLabel = UiStrings.Format("TextContainer_ColumnsHandle", TextContainerVisual.ColumnsFor(
                 width,
@@ -3526,6 +3584,7 @@ public partial class MainWindow : Window
         _gestureIsResize = false;
         _gestureFreeResize = false;
         _gestureReflow = false;
+        _gestureHeightOnly = false;
         _gestureReflowTarget = null;
         _areaActive = false;
         _areaExtends = false;
@@ -4430,6 +4489,60 @@ public partial class MainWindow : Window
     /// label was written in, with its editor open on the empty text. The click
     /// is the top-left of the text, as it is in PowerPoint.
     /// </summary>
+    private void InsertTextBoxAt(PointD? screenPoint)
+    {
+        CommitTextEdit();
+        if (_activeTool != BoardTool.Select)
+        {
+            SetActiveTool(BoardTool.Select);
+        }
+
+        TextBoardObject? previous = _document.Objects
+            .OfType<TextBoardObject>()
+            .OrderByDescending(item => item.ZIndex)
+            .FirstOrDefault();
+        string fontFamily = previous?.FontFamily ?? "Arial";
+        double fontSize = previous is { FontSize: > 0 } ? previous.FontSize : 32;
+        uint argb = previous?.Argb ?? 0xFF000000;
+        bool bold = previous?.Bold ?? false;
+        bool italic = previous?.Italic ?? false;
+        bool underline = previous?.Underline ?? false;
+        double pixelsPerDip = VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip;
+        double width = Math.Min(
+            TextContainerVisual.DefaultWidth(pixelsPerDip),
+            Math.Max(280, _camera.VisibleWorldBounds.Width * 0.45));
+        double height = Math.Max(
+            72,
+            TextContainerVisual.MeasureDesiredHeight(
+                " ",
+                width,
+                1,
+                pixelsPerDip,
+                TextLanguageIds.Plain,
+                fontFamily: fontFamily,
+                fontSize: fontSize,
+                bold: bold,
+                italic: italic));
+        PointD topLeft = screenPoint is { } screen
+            ? _camera.ScreenToWorld(screen)
+            : new PointD(_camera.Center.X - (width / 2), _camera.Center.Y - (height / 2));
+        var textObject = new TextBoardObject(
+            Guid.NewGuid(),
+            _document.NextZIndex,
+            new RectD(topLeft.X, topLeft.Y, width, height),
+            UiStrings.Get("Board_Text"),
+            string.Empty,
+            LanguageId: TextLanguageIds.Plain,
+            FontFamily: fontFamily,
+            FontSize: fontSize,
+            Argb: argb,
+            Bold: bold,
+            Italic: italic,
+            Underline: underline);
+        _history.Execute(new AddObjectCommand(textObject), _document);
+        BeginTextEdit(textObject);
+    }
+
     private void InsertLabelAt(PointD screenPoint)
     {
         CommitTextEdit();
@@ -5122,12 +5235,35 @@ public partial class MainWindow : Window
         SceneSurface.HiddenObjectId = textObject.Id;
 
         _updatingTextEditor = true;
-        _textEditLanguageId = TextLanguageIds.Normalize(textObject.LanguageId);
-        ITextLanguageService language = TextLanguageRegistry.Resolve(_textEditLanguageId);
+        _textEditLanguageId = TextLanguageIds.Plain;
+        _textFontFamily = string.IsNullOrWhiteSpace(textObject.FontFamily) ? "Arial" : textObject.FontFamily;
+        _textFontSize = textObject.FontSize > 0 ? textObject.FontSize : 32;
+        _textArgb = textObject.Argb;
+        _textStyleSpans = textObject.StyleSpans.IsDefault ? [] : textObject.StyleSpans;
+        if (_textStyleSpans.IsDefaultOrEmpty &&
+            textObject.Text.Length > 0 &&
+            (textObject.Bold || textObject.Italic || textObject.Underline))
+        {
+            _textStyleSpans =
+            [
+                new TextStyleSpan(0, textObject.Text.Length, textObject.Bold, textObject.Italic, textObject.Underline),
+            ];
+        }
+
+        _caretBold = false;
+        _caretItalic = false;
+        _caretUnderline = false;
+        _caretArgb = 0;
+        _caretFontFamily = null;
+        _caretFontSize = 0;
+        _textVisualScale = textObject.VisualScale;
+        DetachStyleDocument();
         TextEditor.Document = new TextDocument(textObject.Text);
+        AttachStyleDocument();
+        _textRunColorizer.Update(_textStyleSpans, TextEditor.Text.Length, _textVisualScale);
         TextEditor.CaretOffset = TextEditor.Text.Length;
-        ApplyTextEditorLanguage(language, updateCombo: true);
-        RequestTextEditorAnalysis();
+        ApplyTextEditorLanguage(TextLanguageRegistry.Resolve(TextLanguageIds.Plain), updateCombo: true);
+        SyncTextFormatControls();
         _updatingTextEditor = false;
         EnsureTextEditFits();
 
@@ -5173,7 +5309,15 @@ public partial class MainWindow : Window
         {
             Bounds = afterBounds,
             Text = TextEditor.Text,
-            LanguageId = _textEditLanguageId,
+            LanguageId = TextLanguageIds.Plain,
+            VisualScale = _textVisualScale,
+            FontFamily = _textFontFamily,
+            FontSize = _textFontSize,
+            Argb = _textArgb,
+            Bold = false,
+            Italic = false,
+            Underline = false,
+            StyleSpans = _textStyleSpans.IsDefault ? [] : _textStyleSpans,
         };
         RectD inkBounds = MermaidContainerLayout.InkBoundsAfterEdit(before, after);
         InkStrokeObject[] linkedAfter = before.Bounds == inkBounds
@@ -5214,6 +5358,12 @@ public partial class MainWindow : Window
         _textEditLanguageId = TextLanguageIds.Plain;
         _textColorizer.Update([], new FontFamily("Segoe UI"));
         TextEditorBorder.Visibility = Visibility.Collapsed;
+        TextFormatBar.Visibility = Visibility.Collapsed;
+        TextEditFrame.Visibility = Visibility.Collapsed;
+        TextEditorWidthThumb.Visibility = Visibility.Collapsed;
+        TextEditorHeightThumb.Visibility = Visibility.Collapsed;
+        TextEditorResizeThumb.Visibility = Visibility.Collapsed;
+        DetachStyleDocument();
         SceneSurface.HiddenObjectId = null;
         MermaidContainerLayout.Refresh(_document);
         SelectOnly(selectedObjectId);
@@ -5232,9 +5382,9 @@ public partial class MainWindow : Window
 
         EnsureTextEditFits();
         UpdateTextEditorOverlay();
+        TextEditor.TextArea.TextView.EnsureVisualLines();
+        TextEditor.TextArea.TextView.InvalidateLayer(KnownLayer.Text);
         UpdateTextEditHistoryMenuState();
-        _textHighlightTimer.Stop();
-        _textHighlightTimer.Start();
     }
 
     private void TextEditorLanguageCombo_SelectionChanged(
@@ -5266,14 +5416,16 @@ public partial class MainWindow : Window
         ITextLanguageService language,
         bool updateCombo)
     {
-        TextEditor.FontFamily = new FontFamily(language.FontFamilyName);
-        _promptBulletGenerator.IsEnabled = language.Id == TextLanguageIds.Prompt;
-        TextEditor.TextArea.TextView.Redraw();
-        TextEditor.WordWrap = language.WordWrap;
-        TextEditor.ShowLineNumbers = language.ShowLineNumbers;
-        TextEditor.HorizontalScrollBarVisibility = language.WordWrap
-            ? ScrollBarVisibility.Disabled
-            : ScrollBarVisibility.Auto;
+        var family = new FontFamily(_textFontFamily);
+        if (!string.Equals(TextEditor.FontFamily?.Source, family.Source, StringComparison.Ordinal))
+        {
+            TextEditor.FontFamily = family;
+        }
+
+        _promptBulletGenerator.IsEnabled = false;
+        TextEditor.WordWrap = true;
+        TextEditor.ShowLineNumbers = false;
+        TextEditor.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
         if (updateCombo)
         {
             TextEditorLanguageCombo.SelectedItem = language;
@@ -5484,47 +5636,82 @@ public partial class MainWindow : Window
             _document);
     }
 
-    private void TextEditorResizeThumb_DragDelta(object sender, DragDeltaEventArgs e)
+    private void TextEditorWidthThumb_DragDelta(object sender, DragDeltaEventArgs e)
     {
-        if (_textEditBefore is not { } textObject)
+        if (_textEditBefore is null)
         {
             return;
         }
 
-        double minimumWidth = TextContainerVisual.MinimumWidth * textObject.VisualScale;
+        double minimumWidth = TextContainerVisual.MinimumWidth * _textVisualScale;
         double requestedWidth = Math.Max(
             minimumWidth,
             _textEditBounds.Width + (e.HorizontalChange / _camera.Zoom));
-        double requestedHeight = Math.Max(
-            TextContainerVisual.MeasureDesiredHeight(
-                string.Empty,
-                requestedWidth,
-                textObject.VisualScale,
-                VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip,
-                _textEditLanguageId),
-            _textEditBounds.Height + (e.VerticalChange / _camera.Zoom));
-        _textEditBounds = _textEditBounds.WithSize(requestedWidth, requestedHeight);
+        _textEditBounds = _textEditBounds.WithSize(requestedWidth, _textEditBounds.Height);
         EnsureTextEditFits();
+        UpdateTextEditorOverlay();
+        TextEditor.TextArea.TextView.EnsureVisualLines();
+        TextEditor.TextArea.TextView.InvalidateLayer(KnownLayer.Text);
+    }
+
+    private void TextEditorHeightThumb_DragDelta(object sender, DragDeltaEventArgs e)
+    {
+        if (_textEditBefore is null)
+        {
+            return;
+        }
+
+        double requestedHeight = _textEditBounds.Height + (e.VerticalChange / _camera.Zoom);
+        requestedHeight = Math.Max(TextEditContentMinHeight(), requestedHeight);
+        _textEditBounds = _textEditBounds.WithSize(_textEditBounds.Width, requestedHeight);
+        UpdateTextEditorOverlay();
+    }
+
+    private double TextEditContentMinHeight()
+    {
+        var view = TextEditor.TextArea.TextView;
+        view.EnsureVisualLines();
+        double scale = Math.Max(0.01, _textVisualScale * _camera.Zoom);
+        double padding = TextContainerVisual.ContentPadding * scale * 2;
+        return Math.Max(
+            32 * _textVisualScale,
+            (view.DocumentHeight + padding) / Math.Max(_camera.Zoom, 0.0001));
+    }
+
+    private void TextEditorResizeThumb_DragDelta(object sender, DragDeltaEventArgs e)
+    {
+        if (_textEditBefore is null)
+        {
+            return;
+        }
+
+        double basis = Math.Max(80, _textEditBounds.Width * _camera.Zoom);
+        double factor = 1 + ((e.HorizontalChange + e.VerticalChange) / basis);
+        factor = Math.Clamp(factor, 0.85, 1.15);
+        double nextScale = Math.Clamp(_textVisualScale * factor, 0.25, 8);
+        double applied = nextScale / _textVisualScale;
+        _textVisualScale = nextScale;
+        _textEditBounds = new RectD(
+            _textEditBounds.Left,
+            _textEditBounds.Top,
+            Math.Max(TextContainerVisual.MinimumWidth * _textVisualScale, _textEditBounds.Width * applied),
+            Math.Max(TextEditContentMinHeight(), _textEditBounds.Height * applied));
         UpdateTextEditorOverlay();
     }
 
     private void EnsureTextEditFits()
     {
-        if (_textEditBefore is not { } textObject)
+        if (_textEditBefore is null)
         {
             return;
         }
 
-        double desiredHeight = TextContainerVisual.MeasureDesiredHeight(
-            TextEditor.Text,
-            _textEditBounds.Width,
-            textObject.VisualScale,
-            VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip,
-            _textEditLanguageId,
-            editing: _textEditLanguageId == TextLanguageIds.Markdown);
-        if (desiredHeight > _textEditBounds.Height)
+        // The finished box is this same rectangle, so its height follows the
+        // editor's wrapped lines rather than a second measurement.
+        double neededWorld = TextEditContentMinHeight();
+        if (neededWorld > _textEditBounds.Height + 0.5)
         {
-            _textEditBounds = _textEditBounds.WithSize(_textEditBounds.Width, desiredHeight);
+            _textEditBounds = _textEditBounds.WithSize(_textEditBounds.Width, neededWorld);
         }
     }
 
@@ -5533,6 +5720,11 @@ public partial class MainWindow : Window
         if (_textEditBefore is not { } textObject)
         {
             TextEditorBorder.Visibility = Visibility.Collapsed;
+            TextFormatBar.Visibility = Visibility.Collapsed;
+            TextEditFrame.Visibility = Visibility.Collapsed;
+            TextEditorWidthThumb.Visibility = Visibility.Collapsed;
+            TextEditorHeightThumb.Visibility = Visibility.Collapsed;
+            TextEditorResizeThumb.Visibility = Visibility.Collapsed;
             return;
         }
 
@@ -5542,23 +5734,86 @@ public partial class MainWindow : Window
             new PointD(_textEditBounds.Right, _textEditBounds.Bottom));
         double width = Math.Max(1, bottomRight.X - topLeft.X);
         double height = Math.Max(1, bottomRight.Y - topLeft.Y);
-        double scale = Math.Max(0.01, textObject.VisualScale * _camera.Zoom);
+        double scale = Math.Max(0.01, _textVisualScale * _camera.Zoom);
 
         Canvas.SetLeft(TextEditorBorder, topLeft.X);
         Canvas.SetTop(TextEditorBorder, topLeft.Y);
-        TextEditorBorder.Width = width;
-        TextEditorBorder.Height = height;
-        TextEditorBorder.BorderThickness = new Thickness(
-            Math.Max(0.5, TextContainerVisual.BorderThickness * scale));
-        TextEditorTitleRow.Height = new GridLength(TextContainerVisual.TitleBarHeight * scale);
-        TextEditorTitle.Margin = new Thickness(TextContainerVisual.ContentPadding * scale, 0, 0, 0);
-        TextEditorTitle.FontSize = Math.Max(1, TextContainerVisual.TitleFontSize * scale);
-        TextEditorLanguageCombo.Width = Math.Max(72, 110 * scale);
-        TextEditorLanguageCombo.Height = Math.Max(18, 22 * scale);
-        TextEditorLanguageCombo.Margin = new Thickness(0, 0, 6 * scale, 0);
-        TextEditorLanguageCombo.FontSize = Math.Max(1, 12 * scale);
-        TextEditorBodyBorder.Padding = new Thickness(TextContainerVisual.ContentPadding * scale);
-        TextEditor.FontSize = Math.Max(1, TextContainerVisual.BodyFontSize * scale);
+        if (Math.Abs(TextEditorBorder.Width - width) > 0.5)
+        {
+            TextEditorBorder.Width = width;
+        }
+
+        if (Math.Abs(TextEditorBorder.Height - height) > 0.5)
+        {
+            TextEditorBorder.Height = height;
+        }
+
+        TextEditorBorder.BorderThickness = new Thickness(0);
+        TextEditorBorder.Background = Brushes.Transparent;
+        TextEditor.Background = Brushes.Transparent;
+        TextEditor.TextArea.Background = Brushes.Transparent;
+        TextEditor.WordWrap = true;
+        TextEditor.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+        TextEditor.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled;
+        TextEditor.Options.EnableTextDragDrop = false;
+        double pad = TextContainerVisual.ContentPadding * scale;
+        TextEditorBodyBorder.Padding = new Thickness(pad);
+        double innerWidth = Math.Max(1, width - (pad * 2));
+        double innerHeight = Math.Max(1, height - (pad * 2));
+        TextEditor.Width = innerWidth;
+        TextEditor.Height = innerHeight;
+        TextEditor.MaxWidth = innerWidth;
+        ApplyTextEditorLanguage(TextLanguageRegistry.Resolve(TextLanguageIds.Plain), updateCombo: false);
+        Canvas.SetLeft(TextEditFrame, topLeft.X);
+        Canvas.SetTop(TextEditFrame, topLeft.Y);
+        TextEditFrame.Width = width;
+        TextEditFrame.Height = height;
+        TextEditFrame.Visibility = Visibility.Visible;
+        Canvas.SetLeft(TextEditorWidthThumb, topLeft.X + width - 7);
+        Canvas.SetTop(TextEditorWidthThumb, topLeft.Y + (height / 2) - 11);
+        Canvas.SetLeft(TextEditorHeightThumb, topLeft.X + (width / 2) - 11);
+        Canvas.SetTop(TextEditorHeightThumb, topLeft.Y + height - 7);
+        Canvas.SetLeft(TextEditorResizeThumb, topLeft.X + width - 14);
+        Canvas.SetTop(TextEditorResizeThumb, topLeft.Y + height - 14);
+        TextEditorWidthThumb.Visibility = Visibility.Visible;
+        TextEditorHeightThumb.Visibility = Visibility.Visible;
+        TextEditorResizeThumb.Visibility = Visibility.Visible;
+        const double formatBarHeight = 28;
+        TextFormatBar.Measure(new Size(width, formatBarHeight));
+        Canvas.SetLeft(TextFormatBar, topLeft.X);
+        Canvas.SetTop(TextFormatBar, topLeft.Y - formatBarHeight - 6);
+        TextFormatBar.Visibility = Visibility.Visible;
+        double fontSize = Math.Max(1, _textFontSize * scale);
+        if (Math.Abs(TextEditor.FontSize - fontSize) > 0.1)
+        {
+            TextEditor.FontSize = fontSize;
+            PublishTextStyles();
+        }
+
+        if (TextEditor.FontWeight != FontWeights.Normal)
+        {
+            TextEditor.FontWeight = FontWeights.Normal;
+        }
+
+        if (TextEditor.FontStyle != FontStyles.Normal)
+        {
+            TextEditor.FontStyle = FontStyles.Normal;
+        }
+
+        Color ink = ToColor(_textArgb);
+        if (TextEditor.Foreground is not SolidColorBrush inkBrush || inkBrush.Color != ink)
+        {
+            var brush = new SolidColorBrush(ink);
+            brush.Freeze();
+            TextEditor.Foreground = brush;
+        }
+
+        ShowTextColorDot(ActiveTextColor());
+
+        var caret = new SolidColorBrush(Colors.Black);
+        caret.Freeze();
+        TextEditor.TextArea.Caret.CaretBrush = caret;
+
         TextEditorBorder.Visibility = Visibility.Visible;
     }
 
@@ -5570,6 +5825,431 @@ public partial class MainWindow : Window
         }
 
         SessionBar.SetEditEnabled(TextEditor.CanUndo, TextEditor.CanRedo);
+    }
+
+    private void BuildTextColorSwatches()
+    {
+        TextColorSwatches.Children.Clear();
+        var colors = new List<uint> { 0xFF000000 };
+        foreach (uint argb in InkPalettes.Pen.Select(swatch => swatch.Argb))
+        {
+            // Pure black is the default. Near-black is close enough that a second
+            // swatch reads as the same choice twice.
+            if (argb is 0xFF000000 or 0xFF1F2937 || colors.Contains(argb))
+            {
+                continue;
+            }
+
+            colors.Add(argb);
+        }
+
+        foreach (uint argb in colors)
+        {
+            var choice = argb;
+            var button = new ToggleButton
+            {
+                Style = (Style)FindResource("ColorSwatchButton"),
+                Background = ToFrozenBrush(choice),
+                Focusable = false,
+            };
+            button.Click += (sender, _) =>
+            {
+                if (sender is ToggleButton toggle)
+                {
+                    toggle.IsChecked = false;
+                }
+
+                ChooseTextColor(choice);
+            };
+            TextColorSwatches.Children.Add(button);
+        }
+    }
+
+    private void TextColorButton_Click(object sender, RoutedEventArgs e) => TextColorPopup.IsOpen = true;
+
+    private void TextFontButton_Click(object sender, RoutedEventArgs e)
+    {
+        SyncTextFormatControls();
+        TextFontPopup.IsOpen = true;
+    }
+
+    private void TextStyleButton_Click(object sender, RoutedEventArgs e)
+    {
+        SyncTextFormatControls();
+        TextStylePopup.IsOpen = true;
+    }
+
+    private void ChooseTextColor(uint argb)
+    {
+        if (TextEditor.SelectionLength > 0)
+        {
+            _textStyleSpans = TextStyleSpans.SetColor(
+                _textStyleSpans,
+                TextEditor.Text.Length,
+                TextEditor.SelectionStart,
+                TextEditor.SelectionLength,
+                argb);
+            PublishTextStyles();
+        }
+        else
+        {
+            _caretArgb = argb;
+        }
+
+        ShowTextColorDot(argb);
+        TextColorPopup.IsOpen = false;
+        TextEditor.Focus();
+    }
+
+    private void TextFontFamilyCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updatingTextFormat || _textEditBefore is null || TextFontFamilyCombo.SelectedItem is not string family)
+        {
+            return;
+        }
+
+        if (TextEditor.SelectionLength > 0)
+        {
+            _textStyleSpans = TextStyleSpans.SetFontFamily(
+                _textStyleSpans,
+                TextEditor.Text.Length,
+                TextEditor.SelectionStart,
+                TextEditor.SelectionLength,
+                family);
+            PublishTextStyles();
+            EnsureTextEditFits();
+        }
+        else
+        {
+            _caretFontFamily = family;
+        }
+
+        TextEditor.Focus();
+    }
+
+    private void TextFontSizeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_updatingTextFormat || _textEditBefore is null || TextFontSizeCombo.SelectedItem is not TextSizeChoice choice)
+        {
+            return;
+        }
+
+        if (TextEditor.SelectionLength > 0)
+        {
+            _textStyleSpans = TextStyleSpans.SetFontSize(
+                _textStyleSpans,
+                TextEditor.Text.Length,
+                TextEditor.SelectionStart,
+                TextEditor.SelectionLength,
+                choice.Size);
+            PublishTextStyles();
+            EnsureTextEditFits();
+        }
+        else
+        {
+            _caretFontSize = choice.Size;
+        }
+
+        TextEditor.Focus();
+    }
+
+    private void TextStyleToggle_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not ToggleButton toggle)
+        {
+            return;
+        }
+
+        byte flag = ReferenceEquals(toggle, TextItalicToggle)
+            ? TextStyleSpans.ItalicFlag
+            : ReferenceEquals(toggle, TextUnderlineToggle)
+                ? TextStyleSpans.UnderlineFlag
+                : TextStyleSpans.BoldFlag;
+        bool enabled = toggle.IsChecked == true;
+        if (TextEditor.SelectionLength > 0)
+        {
+            _textStyleSpans = TextStyleSpans.Set(
+                _textStyleSpans,
+                TextEditor.Text.Length,
+                TextEditor.SelectionStart,
+                TextEditor.SelectionLength,
+                flag,
+                enabled);
+            PublishTextStyles();
+        }
+        else if (flag == TextStyleSpans.BoldFlag)
+        {
+            _caretBold = enabled;
+        }
+        else if (flag == TextStyleSpans.ItalicFlag)
+        {
+            _caretItalic = enabled;
+        }
+        else
+        {
+            _caretUnderline = enabled;
+        }
+
+        TextEditor.Focus();
+    }
+
+    private void TextDocument_Changed(object? sender, DocumentChangeEventArgs e)
+    {
+        if (_updatingTextEditor || _textEditBefore is null)
+        {
+            return;
+        }
+
+        int newLength = TextEditor.Document.TextLength;
+        int oldLength = newLength - e.InsertionLength + e.RemovalLength;
+        byte inserted = 0;
+        if (_caretBold)
+        {
+            inserted |= TextStyleSpans.BoldFlag;
+        }
+
+        if (_caretItalic)
+        {
+            inserted |= TextStyleSpans.ItalicFlag;
+        }
+
+        if (_caretUnderline)
+        {
+            inserted |= TextStyleSpans.UnderlineFlag;
+        }
+
+        _textStyleSpans = TextStyleSpans.ApplyEdit(
+            _textStyleSpans,
+            oldLength,
+            e.Offset,
+            e.RemovalLength,
+            e.InsertionLength,
+            inserted,
+            _caretArgb,
+            _caretFontFamily,
+            _caretFontSize);
+        PublishTextStyles();
+    }
+
+    private void SyncStyleTogglesToCaret()
+    {
+        if (_updatingTextFormat || _textEditBefore is null)
+        {
+            return;
+        }
+
+        byte style;
+        if (TextEditor.SelectionLength > 0)
+        {
+            style = 0;
+            if (TextStyleSpans.RangeHas(_textStyleSpans, TextEditor.Text.Length, TextEditor.SelectionStart, TextEditor.SelectionLength, TextStyleSpans.BoldFlag))
+            {
+                style |= TextStyleSpans.BoldFlag;
+            }
+
+            if (TextStyleSpans.RangeHas(_textStyleSpans, TextEditor.Text.Length, TextEditor.SelectionStart, TextEditor.SelectionLength, TextStyleSpans.ItalicFlag))
+            {
+                style |= TextStyleSpans.ItalicFlag;
+            }
+
+            if (TextStyleSpans.RangeHas(_textStyleSpans, TextEditor.Text.Length, TextEditor.SelectionStart, TextEditor.SelectionLength, TextStyleSpans.UnderlineFlag))
+            {
+                style |= TextStyleSpans.UnderlineFlag;
+            }
+        }
+        else
+        {
+            style = TextEditor.CaretOffset > 0
+                ? TextStyleSpans.At(_textStyleSpans, TextEditor.CaretOffset - 1)
+                : CaretStyleByte();
+            _caretBold = (style & TextStyleSpans.BoldFlag) != 0;
+            _caretItalic = (style & TextStyleSpans.ItalicFlag) != 0;
+            _caretUnderline = (style & TextStyleSpans.UnderlineFlag) != 0;
+            _caretArgb = TextEditor.CaretOffset > 0
+                ? TextStyleSpans.ColorAt(_textStyleSpans, TextEditor.CaretOffset - 1)
+                : _caretArgb;
+            if (TextEditor.CaretOffset > 0)
+            {
+                _caretFontFamily = TextStyleSpans.FontFamilyAt(_textStyleSpans, TextEditor.CaretOffset - 1);
+                _caretFontSize = TextStyleSpans.FontSizeAt(_textStyleSpans, TextEditor.CaretOffset - 1);
+            }
+        }
+
+        _updatingTextFormat = true;
+        TextBoldToggle.IsChecked = (style & TextStyleSpans.BoldFlag) != 0;
+        TextItalicToggle.IsChecked = (style & TextStyleSpans.ItalicFlag) != 0;
+        TextUnderlineToggle.IsChecked = (style & TextStyleSpans.UnderlineFlag) != 0;
+        _updatingTextFormat = false;
+        ShowTextColorDot(ActiveTextColor());
+    }
+
+    private byte CaretStyleByte() =>
+        (byte)((_caretBold ? TextStyleSpans.BoldFlag : 0) |
+               (_caretItalic ? TextStyleSpans.ItalicFlag : 0) |
+               (_caretUnderline ? TextStyleSpans.UnderlineFlag : 0));
+
+    private uint ActiveTextColor()
+    {
+        if (TextEditor.SelectionLength > 0)
+        {
+            uint color = TextStyleSpans.ColorAt(_textStyleSpans, TextEditor.SelectionStart);
+            for (int index = 1; index < TextEditor.SelectionLength; index++)
+            {
+                if (TextStyleSpans.ColorAt(_textStyleSpans, TextEditor.SelectionStart + index) != color)
+                {
+                    return _textArgb;
+                }
+            }
+
+            return color == 0 ? _textArgb : color;
+        }
+
+        return _caretArgb == 0 ? _textArgb : _caretArgb;
+    }
+
+    private string ActiveFontFamily()
+    {
+        if (TextEditor.SelectionLength > 0)
+        {
+            string? uniform = null;
+            for (int index = 0; index < TextEditor.SelectionLength; index++)
+            {
+                string? runFamily = TextStyleSpans.FontFamilyAt(
+                    _textStyleSpans,
+                    TextEditor.SelectionStart + index);
+                string effective = string.IsNullOrWhiteSpace(runFamily) ? _textFontFamily : runFamily;
+                uniform ??= effective;
+                if (!string.Equals(uniform, effective, StringComparison.OrdinalIgnoreCase))
+                {
+                    return _textFontFamily;
+                }
+            }
+
+            return uniform ?? _textFontFamily;
+        }
+
+        if (!string.IsNullOrWhiteSpace(_caretFontFamily))
+        {
+            return _caretFontFamily;
+        }
+
+        if (TextEditor.CaretOffset > 0)
+        {
+            string? runFamily = TextStyleSpans.FontFamilyAt(_textStyleSpans, TextEditor.CaretOffset - 1);
+            if (!string.IsNullOrWhiteSpace(runFamily))
+            {
+                return runFamily;
+            }
+        }
+
+        return _textFontFamily;
+    }
+
+    private double ActiveFontSize()
+    {
+        if (TextEditor.SelectionLength > 0)
+        {
+            double uniform = 0;
+            bool hasUniform = false;
+            for (int index = 0; index < TextEditor.SelectionLength; index++)
+            {
+                double runSize = TextStyleSpans.FontSizeAt(
+                    _textStyleSpans,
+                    TextEditor.SelectionStart + index);
+                double effective = runSize > 0 ? runSize : _textFontSize;
+                if (!hasUniform)
+                {
+                    uniform = effective;
+                    hasUniform = true;
+                }
+                else if (Math.Abs(uniform - effective) > 0.01)
+                {
+                    return _textFontSize;
+                }
+            }
+
+            return hasUniform ? uniform : _textFontSize;
+        }
+
+        if (_caretFontSize > 0)
+        {
+            return _caretFontSize;
+        }
+
+        if (TextEditor.CaretOffset > 0)
+        {
+            double runSize = TextStyleSpans.FontSizeAt(_textStyleSpans, TextEditor.CaretOffset - 1);
+            if (runSize > 0)
+            {
+                return runSize;
+            }
+        }
+
+        return _textFontSize;
+    }
+
+    private void ShowTextColorDot(uint argb)
+    {
+        Color ink = ToColor(argb);
+        if (TextColorDot.Fill is SolidColorBrush current && current.Color == ink)
+        {
+            return;
+        }
+
+        var dot = new SolidColorBrush(ink);
+        dot.Freeze();
+        TextColorDot.Fill = dot;
+    }
+
+    private static TextSizeChoice[] TextSizeChoices() =>
+    [
+        new(UiStrings.Get("Text_SizeSmall"), 20),
+        new(UiStrings.Get("Text_SizeMedium"), 32),
+        new(UiStrings.Get("Text_SizeLarge"), 48),
+        new(UiStrings.Get("Text_SizeExtraLarge"), 68),
+    ];
+
+    private sealed record TextSizeChoice(string Label, double Size)
+    {
+        public override string ToString() => Label;
+    }
+
+    private void PublishTextStyles()
+    {
+        _textRunColorizer.Update(_textStyleSpans, TextEditor.Text.Length, _textVisualScale);
+        TextEditor.TextArea.TextView.Redraw();
+    }
+
+    private void AttachStyleDocument()
+    {
+        _styledDocument = TextEditor.Document;
+        _styledDocument.Changed += TextDocument_Changed;
+    }
+
+    private void DetachStyleDocument()
+    {
+        if (_styledDocument is not null)
+        {
+            _styledDocument.Changed -= TextDocument_Changed;
+            _styledDocument = null;
+        }
+    }
+
+    private void SyncTextFormatControls()
+    {
+        _updatingTextFormat = true;
+        string activeFamily = ActiveFontFamily();
+        if (TextFontFamilyCombo.Items.Contains(activeFamily))
+        {
+            TextFontFamilyCombo.SelectedItem = activeFamily;
+        }
+
+        double activeSize = ActiveFontSize();
+        TextFontSizeCombo.SelectedItem = TextFontSizeCombo.Items.OfType<TextSizeChoice>()
+            .OrderBy(choice => Math.Abs(choice.Size - activeSize))
+            .FirstOrDefault();
+        _updatingTextFormat = false;
+        SyncStyleTogglesToCaret();
     }
 
     private void PenToolButton_Click(object sender, RoutedEventArgs e)
@@ -5716,7 +6396,7 @@ public partial class MainWindow : Window
         // The three Insert tools are the design tools themselves, so a mode
         // without them cannot hand one over, whichever button asked.
         if (!_features.DesignTools &&
-            tool is BoardTool.Shape or BoardTool.Connector or BoardTool.Text)
+            tool is BoardTool.Shape or BoardTool.Connector)
         {
             return;
         }
@@ -5748,7 +6428,7 @@ public partial class MainWindow : Window
             SetNibPickerOpen(false);
         }
 
-        if (tool is not (BoardTool.Shape or BoardTool.Connector or BoardTool.Text))
+        if (tool is not (BoardTool.Shape or BoardTool.Connector))
         {
             SetInsertOptionsOpen(false);
         }
@@ -6028,6 +6708,11 @@ public partial class MainWindow : Window
         if (PenChevronButton is not null)
         {
             PenChevronButton.Visibility = useChevron ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        if (CompactTextToolButton is not null)
+        {
+            CompactTextToolButton.Visibility = dual ? Visibility.Collapsed : Visibility.Visible;
         }
 
         if (!useChevron)
@@ -6408,8 +7093,14 @@ public partial class MainWindow : Window
 
     private void UpdateSelectHover(PointD screen)
     {
-        if (_gestureBefore.Length > 0 || _areaActive)
+        if (_gestureBefore.Length > 0 || _areaActive || _textEditBefore is not null)
         {
+            if (_textEditBefore is not null && SceneSurface.HoveredObjectId is not null)
+            {
+                SceneSurface.HoveredObjectId = null;
+                SceneSurface.InvalidateVisual();
+            }
+
             return;
         }
 
@@ -6417,7 +7108,12 @@ public partial class MainWindow : Window
 
         BoardObject? hovered =
             SelectableAt(_camera.ScreenToWorld(screen)) ?? FindTextContainerAtRightEdge(screen);
-        var hoveredId = hovered?.Id;
+        if (hovered is TextBoardObject text && IsPlainTextBox(text))
+        {
+            hovered = null;
+        }
+
+        var hoveredId = hovered?.Id == SceneSurface.HiddenObjectId ? null : hovered?.Id;
         if (SceneSurface.HoveredObjectId == hoveredId)
         {
             return;
@@ -6467,6 +7163,11 @@ public partial class MainWindow : Window
             return Cursors.SizeWE;
         }
 
+        if (FindTextContainerAtBottomEdge(screen) is not null)
+        {
+            return Cursors.SizeNS;
+        }
+
         return SelectableAt(_camera.ScreenToWorld(screen)) is null
             ? Cursors.Arrow
             : Cursors.SizeAll;
@@ -6500,6 +7201,11 @@ public partial class MainWindow : Window
 
         foreach (var text in _document.Objects.OfType<TextBoardObject>().OrderByDescending(item => item.ZIndex))
         {
+            if (IsPlainTextBox(text))
+            {
+                continue;
+            }
+
             var topRight = _camera.WorldToScreen(new PointD(text.Bounds.Right, text.Bounds.Top));
             var bottom = _camera.WorldToScreen(new PointD(text.Bounds.Right, text.Bounds.Bottom)).Y;
             if (Math.Abs(screen.X - topRight.X) <= EdgeHandleTolerance &&
@@ -6513,12 +7219,53 @@ public partial class MainWindow : Window
         return null;
     }
 
+    /// <summary>
+    /// The bottom edge changes only the height of a text box. Font size stays
+    /// put; the corner is what scales the type.
+    /// </summary>
+    private TextBoardObject? FindTextContainerAtBottomEdge(PointD screen)
+    {
+        if (IsOverResizeHandle(screen))
+        {
+            return null;
+        }
+
+        foreach (var text in _document.Objects.OfType<TextBoardObject>().OrderByDescending(item => item.ZIndex))
+        {
+            if (IsPlainTextBox(text))
+            {
+                continue;
+            }
+
+            var bottomLeft = _camera.WorldToScreen(new PointD(text.Bounds.Left, text.Bounds.Bottom));
+            var right = _camera.WorldToScreen(new PointD(text.Bounds.Right, text.Bounds.Bottom)).X;
+            if (Math.Abs(screen.Y - bottomLeft.Y) <= EdgeHandleTolerance &&
+                screen.X >= bottomLeft.X - EdgeHandleTolerance &&
+                screen.X <= right - 16)
+            {
+                return text;
+            }
+        }
+
+        return null;
+    }
+
     // A lone connector has no corner handle, because its box is only a box
     // around a line. Its two ends are its handles instead.
-    private bool IsOverResizeHandle(PointD screen) =>
-        SingleSelected<ConnectorBoardObject>() is null &&
-        SelectionBounds() is RectD bounds &&
-        IsOverHandle(screen, bounds);
+    private bool IsOverResizeHandle(PointD screen)
+    {
+        if (SingleSelected<TextBoardObject>() is { } text && IsPlainTextBox(text))
+        {
+            return false;
+        }
+
+        return SingleSelected<ConnectorBoardObject>() is null &&
+            SelectionBounds() is RectD bounds &&
+            IsOverHandle(screen, bounds);
+    }
+
+    private static bool IsPlainTextBox(TextBoardObject text) =>
+        TextLanguageIds.Normalize(text.LanguageId) == TextLanguageIds.Plain;
 
     private static PenKind ToPenKind(BoardTool tool) => tool switch
     {
@@ -6768,7 +7515,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void UpdateInsertButtonChecks()
     {
-        var on = _activeTool is BoardTool.Shape or BoardTool.Connector or BoardTool.Text ||
+        var on = _activeTool is BoardTool.Shape or BoardTool.Connector ||
                  _isInsertOptionsOpen;
         if (InsertToolButton is not null)
         {
@@ -6855,7 +7602,6 @@ public partial class MainWindow : Window
             Margin = new Thickness(0, 4, 0, 0),
         };
         InsertOptionsHost.Children.Add(row);
-        row.Children.Add(CreateTextToolButton());
     }
 
     private ToggleButton CreateConnectorButton(ConnectorKind kind, string name)
@@ -6878,28 +7624,14 @@ public partial class MainWindow : Window
         return button;
     }
 
-    private ToggleButton CreateTextToolButton()
+    private void TextToolButton_Click(object sender, RoutedEventArgs e)
     {
-        var button = new ToggleButton
+        if (sender is ToggleButton toggle)
         {
-            Style = (Style)FindResource("ToolbarIconButton"),
-            Content = new System.Windows.Shapes.Path
-            {
-                Width = 20,
-                Height = 20,
-                Stretch = Stretch.Uniform,
-                Fill = (Brush)FindResource("ToolbarIconBrush"),
-                Data = (Geometry)FindResource("TextGeometry"),
-            },
-            ToolTip = UiStrings.Get("Board_Text"),
-            IsChecked = _activeTool == BoardTool.Text,
-        };
-        button.Click += (_, _) =>
-        {
-            SetInsertOptionsOpen(false);
-            ChooseTool(BoardTool.Text);
-        };
-        return button;
+            toggle.IsChecked = false;
+        }
+
+        InsertTextBoxAt(null);
     }
 
     private ToggleButton CreateInsertButton(ShapeKind kind)
@@ -7064,7 +7796,6 @@ public partial class MainWindow : Window
             rest.Children.Add(CreateConnectorButton(kind, name));
         }
 
-        rest.Children.Add(CreateTextToolButton());
         InsertPaletteHost.Children.Add(rest);
     }
 
@@ -7429,7 +8160,7 @@ public partial class MainWindow : Window
 
         // The active tool is replaced when the mode has just removed it.
         if (!_features.DesignTools &&
-            _activeTool is BoardTool.Shape or BoardTool.Connector or BoardTool.Text)
+            _activeTool is BoardTool.Shape or BoardTool.Connector)
         {
             ChooseTool(BoardTool.Select);
         }
@@ -7580,7 +8311,7 @@ public partial class MainWindow : Window
                 ReconnectLiveViewMenuItem_Click(this, new RoutedEventArgs());
                 break;
             case SessionCommand.InsertText:
-                ChooseTool(BoardTool.Text);
+                InsertTextBoxAt(null);
                 break;
             case SessionCommand.ToggleInsertPalette:
                 ToggleInsertPalette();
@@ -8090,7 +8821,7 @@ public partial class MainWindow : Window
             IDataObject? clipboard = Clipboard.GetDataObject();
             if (ClipboardPrompt.TryGetText(clipboard, out string prompt))
             {
-                AddText(prompt, languageId: TextLanguageIds.Prompt);
+                AddText(prompt);
                 return;
             }
 
@@ -8121,9 +8852,9 @@ public partial class MainWindow : Window
             }
 
             if (ClipboardMarkdown.TryGetContainerText(clipboard, _settings.SnippetFormatOrder,
-                out string text, out string languageId))
+                out string text, out _))
             {
-                AddText(text, languageId: languageId);
+                AddText(text);
             }
         }
         catch (Exception exception)
@@ -8168,6 +8899,7 @@ public partial class MainWindow : Window
         string? title = null,
         string? languageId = null)
     {
+        _ = languageId;
         if (string.IsNullOrEmpty(text))
         {
             return;
@@ -8178,13 +8910,20 @@ public partial class MainWindow : Window
         double width = Math.Min(
             TextContainerVisual.DefaultWidth(pixelsPerDip),
             Math.Max(320, visibleWidth * 0.7));
-        string resolvedLanguageId = TextLanguageIds.Normalize(languageId);
+        TextBoardObject? previous = _document.Objects
+            .OfType<TextBoardObject>()
+            .OrderByDescending(item => item.ZIndex)
+            .FirstOrDefault();
         double height = TextContainerVisual.MeasureDesiredHeight(
             text,
             width,
             1,
             pixelsPerDip,
-            resolvedLanguageId);
+            TextLanguageIds.Plain,
+            fontFamily: previous?.FontFamily ?? "Arial",
+            fontSize: previous is { FontSize: > 0 } ? previous.FontSize : 32,
+            bold: previous?.Bold ?? false,
+            italic: previous?.Italic ?? false);
         PointD center = worldCenter ?? _camera.Center;
         var textObject = new TextBoardObject(
             Guid.NewGuid(),
@@ -8196,7 +8935,13 @@ public partial class MainWindow : Window
                 height),
             string.IsNullOrWhiteSpace(title) ? UiStrings.Get("Board_Text") : title,
             text,
-            LanguageId: resolvedLanguageId);
+            LanguageId: TextLanguageIds.Plain,
+            FontFamily: previous?.FontFamily ?? "Arial",
+            FontSize: previous is { FontSize: > 0 } ? previous.FontSize : 32,
+            Argb: previous?.Argb ?? 0xFF000000,
+            Bold: previous?.Bold ?? false,
+            Italic: previous?.Italic ?? false,
+            Underline: previous?.Underline ?? false);
 
         _history.Execute(new AddObjectCommand(textObject), _document);
         SelectOnly(textObject.Id);
@@ -8539,61 +9284,7 @@ public partial class MainWindow : Window
 
     private TextBoardObject? GetSelectedText() => SingleSelected<TextBoardObject>();
 
-    private void UpdateLanguageChipOverlay()
-    {
-        TextBoardObject? textObject = GetSelectedText();
-        if (textObject is null || _textEditBefore is not null)
-        {
-            HideLanguageChip();
-            return;
-        }
-
-        PointD topLeft = _camera.WorldToScreen(
-            new PointD(textObject.Bounds.Left, textObject.Bounds.Top));
-        PointD bottomRight = _camera.WorldToScreen(
-            new PointD(textObject.Bounds.Right, textObject.Bounds.Bottom));
-        double width = Math.Max(1, bottomRight.X - topLeft.X);
-        double height = Math.Max(1, bottomRight.Y - topLeft.Y);
-        const double chipWidth = TextContainerVisual.LanguageChipWidth;
-        const double chipHeight = TextContainerVisual.LanguageChipHeight;
-        const double margin = TextContainerVisual.LanguageChipMargin;
-        if (width < chipWidth + (margin * 2) || height < chipHeight)
-        {
-            HideLanguageChip();
-            return;
-        }
-
-        double scale = Math.Max(0.01, textObject.VisualScale * _camera.Zoom);
-        double titleHeight = Math.Min(height, TextContainerVisual.TitleBarHeight * scale);
-        double left = bottomRight.X - margin - chipWidth;
-        double top = topLeft.Y + Math.Max(0, (titleHeight - chipHeight) / 2);
-        if (LanguageChipCombo.IsDropDownOpen &&
-            LanguageChipCombo.Visibility == Visibility.Visible &&
-            (Math.Abs(Canvas.GetLeft(LanguageChipCombo) - left) > 0.5 ||
-             Math.Abs(Canvas.GetTop(LanguageChipCombo) - top) > 0.5))
-        {
-            LanguageChipCombo.IsDropDownOpen = false;
-        }
-
-        Canvas.SetLeft(LanguageChipCombo, left);
-        Canvas.SetTop(LanguageChipCombo, top);
-
-        ITextLanguageService language = TextLanguageRegistry.Resolve(textObject.LanguageId);
-        if (!ReferenceEquals(LanguageChipCombo.SelectedItem, language))
-        {
-            _updatingLanguageChip = true;
-            try
-            {
-                LanguageChipCombo.SelectedItem = language;
-            }
-            finally
-            {
-                _updatingLanguageChip = false;
-            }
-        }
-
-        LanguageChipCombo.Visibility = Visibility.Visible;
-    }
+    private void UpdateLanguageChipOverlay() => HideLanguageChip();
 
     private void HideLanguageChip()
     {

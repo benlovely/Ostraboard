@@ -392,6 +392,14 @@ internal sealed class BoardSurface : FrameworkElement
             return;
         }
 
+        // Plain text is edited in place; outside the editor it is only moved or
+        // opened again, not framed with resize handles.
+        if (selected is [TextBoardObject loneText] && IsPlainTextBox(loneText))
+        {
+            DrawSelection(drawingContext, bounds, camera, includeHandle: false, includeEdgeHandles: false);
+            return;
+        }
+
         // A connector has no corner handle. A lone one shows its two ends, which
         // are what re-route it and re-bind it.
         if (selected is [ConnectorBoardObject connector])
@@ -404,8 +412,16 @@ internal sealed class BoardSurface : FrameworkElement
             return;
         }
 
-        DrawSelection(drawingContext, bounds, camera, includeHandle: true);
+        DrawSelection(
+            drawingContext,
+            bounds,
+            camera,
+            includeHandle: true,
+            includeEdgeHandles: selected is [TextBoardObject text] && !IsPlainTextBox(text));
     }
+
+    private static bool IsPlainTextBox(TextBoardObject text) =>
+        TextLanguageIds.Normalize(text.LanguageId) == TextLanguageIds.Plain;
 
     private void DrawLabel(DrawingContext drawingContext, FreeTextBoardObject label, Camera2D camera)
     {
@@ -855,7 +871,8 @@ internal sealed class BoardSurface : FrameworkElement
         RectD bounds,
         Camera2D camera,
         bool includeHandle,
-        bool includeOutline = true)
+        bool includeOutline = true,
+        bool includeEdgeHandles = false)
     {
         var topLeft = camera.WorldToScreen(new PointD(bounds.Left, bounds.Top));
         var bottomRight = camera.WorldToScreen(new PointD(bounds.Right, bounds.Bottom));
@@ -877,6 +894,18 @@ internal sealed class BoardSurface : FrameworkElement
                 new Point(bottomRight.X, bottomRight.Y),
                 7,
                 7);
+        }
+
+        if (includeEdgeHandles)
+        {
+            drawingContext.DrawRectangle(
+                SelectionHandleBrush,
+                SelectionPen,
+                new Rect(bottomRight.X - 4, topLeft.Y + (rectangle.Height / 2) - 4, 8, 8));
+            drawingContext.DrawRectangle(
+                SelectionHandleBrush,
+                SelectionPen,
+                new Rect(topLeft.X + (rectangle.Width / 2) - 4, bottomRight.Y - 4, 8, 8));
         }
 
         if (includeHandle && HandleLabel is { Length: > 0 } label)

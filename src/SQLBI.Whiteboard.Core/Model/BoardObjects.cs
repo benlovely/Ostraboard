@@ -478,11 +478,20 @@ public record TextBoardObject(
     string Title,
     string Text,
     double VisualScale = 1,
-    string LanguageId = TextLanguageIds.Plain) : BoardObject(Id, ZIndex, Bounds), IBoardContainer
+    string LanguageId = TextLanguageIds.Plain,
+    string FontFamily = "Arial",
+    double FontSize = 32,
+    uint Argb = 0xFF000000,
+    bool Bold = false,
+    bool Italic = false,
+    bool Underline = false) : BoardObject(Id, ZIndex, Bounds), IBoardContainer
 {
     // Derived output travels with copies and undo records, but is reused only
     // when its source matches a diagram in the current Markdown.
     public ImmutableArray<MermaidSnapshot> MermaidSnapshots { get; init; } = [];
+
+    /// <summary>Runs of bold, italic, and underline inside the plain text.</summary>
+    public ImmutableArray<TextStyleSpan> StyleSpans { get; init; } = [];
 
     /// <summary>
     /// The text scales with the box, as it does when the corner handle is

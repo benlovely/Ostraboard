@@ -230,86 +230,227 @@
             <Canvas x:Name="TextEditorLayer"
                     Panel.ZIndex="25"
                     ClipToBounds="True">
+                <Border x:Name="TextFormatBar"
+                        Visibility="Collapsed"
+                        Background="#F2FFFFFF"
+                        BorderBrush="#FFD1D5DB"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="2,1"
+                        SnapsToDevicePixels="True">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Button x:Name="TextColorButton"
+                                    Width="22"
+                                    Height="22"
+                                    Margin="0,0,4,0"
+                                    Padding="0"
+                                    ToolTip="{loc:Text Text_ColorTooltip}"
+                                    Click="TextColorButton_Click">
+                                <Ellipse x:Name="TextColorDot"
+                                         Width="12"
+                                         Height="12"
+                                         Fill="Black"
+                                         Stroke="#33000000"
+                                         StrokeThickness="0.5" />
+                            </Button>
+                            <Button x:Name="TextFontButton"
+                                    Width="28"
+                                    Height="22"
+                                    Margin="0,0,4,0"
+                                    Padding="0"
+                                    ToolTip="{loc:Text Text_FontTooltip}"
+                                    Click="TextFontButton_Click">
+                                <Grid Width="22" Height="16">
+                                    <TextBlock Text="A"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="#FF374151"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Bottom" />
+                                    <TextBlock Text="A"
+                                               FontSize="9"
+                                               Foreground="#FF6B7280"
+                                               HorizontalAlignment="Right"
+                                               VerticalAlignment="Top"
+                                               Margin="0,0,1,0" />
+                                </Grid>
+                            </Button>
+                            <Button x:Name="TextStyleButton"
+                                    Width="22"
+                                    Height="22"
+                                    Padding="0"
+                                    ToolTip="{loc:Text Text_StyleTooltip}"
+                                    Click="TextStyleButton_Click">
+                                <TextBlock Text="B"
+                                           FontSize="14"
+                                           FontWeight="Bold"
+                                           Foreground="#FF374151" />
+                            </Button>
+                        </StackPanel>
+                        <Popup x:Name="TextColorPopup"
+                               PlacementTarget="{Binding ElementName=TextColorButton}"
+                               Placement="Top"
+                               StaysOpen="False">
+                            <Border Padding="6"
+                                    Background="White"
+                                    BorderBrush="#FFD1D5DB"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
+                                <UniformGrid x:Name="TextColorSwatches"
+                                             Columns="4" />
+                            </Border>
+                        </Popup>
+                        <Popup x:Name="TextFontPopup"
+                               PlacementTarget="{Binding ElementName=TextColorButton}"
+                               Placement="Top"
+                               StaysOpen="False">
+                            <Border Padding="8"
+                                    Background="White"
+                                    BorderBrush="#FFD1D5DB"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
+                                <StackPanel>
+                                    <ComboBox x:Name="TextFontFamilyCombo"
+                                              Width="160"
+                                              SelectionChanged="TextFontFamilyCombo_SelectionChanged" />
+                                    <ComboBox x:Name="TextFontSizeCombo"
+                                              Width="160"
+                                              Margin="0,6,0,0"
+                                              SelectionChanged="TextFontSizeCombo_SelectionChanged" />
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                        <Popup x:Name="TextStylePopup"
+                               PlacementTarget="{Binding ElementName=TextColorButton}"
+                               Placement="Top"
+                               StaysOpen="False">
+                            <Border Padding="4"
+                                    Background="White"
+                                    BorderBrush="#FFD1D5DB"
+                                    BorderThickness="1"
+                                    CornerRadius="6">
+                                <StackPanel Orientation="Horizontal">
+                                    <ToggleButton x:Name="TextBoldToggle"
+                                                  Width="28"
+                                                  Content="B"
+                                                  FontWeight="Bold"
+                                                  Focusable="False"
+                                                  Click="TextStyleToggle_Click" />
+                                            <ToggleButton x:Name="TextItalicToggle"
+                                                          Width="28"
+                                                          Content="I"
+                                                          FontStyle="Italic"
+                                                          Focusable="False"
+                                                          Click="TextStyleToggle_Click" />
+                                            <ToggleButton x:Name="TextUnderlineToggle"
+                                                          Width="28"
+                                                          Content="U"
+                                                          Focusable="False"
+                                                          Click="TextStyleToggle_Click" />
+                                </StackPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                </Border>
                 <Border x:Name="TextEditorBorder"
                         Visibility="Collapsed"
-                        Background="#FFFCFCFC"
-                        BorderBrush="#FFD6D9DE"
-                        BorderThickness="1"
+                        Background="Transparent"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        ClipToBounds="True"
+                        FocusVisualStyle="{x:Null}"
                         SnapsToDevicePixels="True"
                         PreviewMouseWheel="TextEditorBorder_PreviewMouseWheel"
                         Stylus.IsPressAndHoldEnabled="False">
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition x:Name="TextEditorTitleRow"
-                                           Height="28" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        <Border Grid.Row="0"
-                                Background="#FFF7F7F7"
-                                BorderBrush="#FFE4E6EA"
-                                BorderThickness="0,0,0,1">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock x:Name="TextEditorTitle"
-                                           Margin="10,0,6,0"
-                                           VerticalAlignment="Center"
-                                           FontFamily="Segoe UI"
-                                           FontSize="13"
-                                           FontWeight="SemiBold"
-                                           Foreground="#FF1F2937"
-                                           TextTrimming="CharacterEllipsis" />
-                                <ComboBox x:Name="TextEditorLanguageCombo"
-                                          Grid.Column="1"
-                                          Style="{StaticResource LanguageComboBox}"
-                                          Width="132"
-                                          Height="22"
-                                          Margin="0,0,6,0"
-                                          VerticalAlignment="Center"
-                                          FontFamily="Segoe UI"
-                                          FontSize="12"
-                                          SelectionChanged="TextEditorLanguageCombo_SelectionChanged" />
-                            </Grid>
-                        </Border>
+                        <TextBlock x:Name="TextEditorTitle"
+                                   Visibility="Collapsed" />
+                        <ComboBox x:Name="TextEditorLanguageCombo"
+                                  Visibility="Collapsed"
+                                  Style="{StaticResource LanguageComboBox}"
+                                  SelectionChanged="TextEditorLanguageCombo_SelectionChanged" />
                         <Border x:Name="TextEditorBodyBorder"
-                                Grid.Row="1"
-                                Padding="10"
-                                Background="#FFFCFCFC">
+                                Padding="0"
+                                Background="Transparent">
                             <avalonEdit:TextEditor x:Name="TextEditor"
+                                                   HorizontalAlignment="Left"
+                                                   VerticalAlignment="Top"
                                                    Background="Transparent"
-                                                   Foreground="#FF1F2937"
-                                                   FontFamily="Segoe UI"
-                                                   FontSize="18"
+                                                   Foreground="Black"
+                                                   FontFamily="Arial"
+                                                   FontSize="32"
                                                    WordWrap="True"
                                                    ShowLineNumbers="False"
                                                    HorizontalScrollBarVisibility="Disabled"
                                                    VerticalScrollBarVisibility="Disabled"
                                                    TextChanged="TextEditor_TextChanged" />
                         </Border>
-                        <Thumb x:Name="TextEditorResizeThumb"
-                               Grid.RowSpan="2"
-                               Width="20"
-                               Height="20"
-                               HorizontalAlignment="Right"
-                               VerticalAlignment="Bottom"
-                               Cursor="SizeNWSE"
-                               DragDelta="TextEditorResizeThumb_DragDelta">
-                            <Thumb.Template>
-                                <ControlTemplate TargetType="Thumb">
-                                    <Grid Background="Transparent">
-                                        <Path Data="M 4,17 L 17,4 M 10,17 L 17,10"
-                                              Stroke="#809CA3AF"
-                                              StrokeThickness="1.5"
-                                              StrokeStartLineCap="Round"
-                                              StrokeEndLineCap="Round" />
-                                    </Grid>
-                                </ControlTemplate>
-                            </Thumb.Template>
-                        </Thumb>
                     </Grid>
                 </Border>
+                <Rectangle x:Name="TextEditFrame"
+                           Canvas.ZIndex="20"
+                           Visibility="Collapsed"
+                           Fill="Transparent"
+                           Stroke="#FF6B7280"
+                           StrokeThickness="1.25"
+                           StrokeDashArray="1.5 1.75"
+                           IsHitTestVisible="False" />
+                <Thumb x:Name="TextEditorWidthThumb"
+                       Canvas.ZIndex="30"
+                       Width="14"
+                       Height="22"
+                       Visibility="Collapsed"
+                       Cursor="SizeWE"
+                       DragDelta="TextEditorWidthThumb_DragDelta">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="White"
+                                    BorderBrush="#FF6B7280"
+                                    BorderThickness="1"
+                                    CornerRadius="2" />
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+                <Thumb x:Name="TextEditorHeightThumb"
+                       Canvas.ZIndex="30"
+                       Width="22"
+                       Height="14"
+                       Visibility="Collapsed"
+                       Cursor="SizeNS"
+                       DragDelta="TextEditorHeightThumb_DragDelta">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="White"
+                                    BorderBrush="#FF6B7280"
+                                    BorderThickness="1"
+                                    CornerRadius="2" />
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+                <Thumb x:Name="TextEditorResizeThumb"
+                       Canvas.ZIndex="31"
+                       Width="16"
+                       Height="16"
+                       Visibility="Collapsed"
+                       Cursor="SizeNWSE"
+                       DragDelta="TextEditorResizeThumb_DragDelta">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Grid Background="Transparent">
+                                <Path Data="M 3,13 L 13,3 M 8,13 L 13,8"
+                                      Stroke="#FF4B5563"
+                                      StrokeThickness="1.6"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
                 <ComboBox x:Name="LanguageChipCombo"
                           Style="{StaticResource LanguageComboBox}"
                           Width="132"
@@ -411,6 +552,17 @@
                                                   Stretch="Uniform"
                                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
                                                   Data="{StaticResource CalligraphyPenGeometry}" />
+                                        </ToggleButton>
+                                        <ToggleButton x:Name="DualTextButton"
+                                                      Style="{StaticResource ToolbarIconButton}"
+                                                      ToolTip="{loc:Text Board_Text}"
+                                                      AutomationProperties.Name="{loc:Text Board_Text}"
+                                                      Click="TextToolButton_Click">
+                                            <Path Width="20"
+                                                  Height="20"
+                                                  Stretch="Uniform"
+                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                                  Data="{StaticResource TextGeometry}" />
                                         </ToggleButton>
                                     </StackPanel>
                                 </Grid>
@@ -537,6 +689,18 @@
                                       Stretch="Uniform"
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
                                       Data="{StaticResource ChevronDownGeometry}" />
+                            </ToggleButton>
+                            <ToggleButton x:Name="CompactTextToolButton"
+                                          Visibility="Collapsed"
+                                          Style="{StaticResource ToolbarIconButton}"
+                                          ToolTip="{loc:Text Board_Text}"
+                                          AutomationProperties.Name="{loc:Text Board_Text}"
+                                          Click="TextToolButton_Click">
+                                <Path Width="20"
+                                      Height="20"
+                                      Stretch="Uniform"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                      Data="{StaticResource TextGeometry}" />
                             </ToggleButton>
                         </StackPanel>
                         <ToggleButton x:Name="HighlighterToolButton"

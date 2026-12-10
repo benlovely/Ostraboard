@@ -207,7 +207,14 @@ public static class BoardArchive
             TextContent: text.Text,
             TextVisualScale: text.VisualScale,
             TextLanguageId: TextLanguageIds.Normalize(text.LanguageId),
-            MermaidSnapshots: text.MermaidSnapshots.IsDefaultOrEmpty ? null : text.MermaidSnapshots.ToArray()),
+            FontFamily: text.FontFamily,
+            FontSize: text.FontSize,
+            Argb: text.Argb,
+            Bold: text.Bold,
+            Italic: text.Italic,
+            Underline: text.Underline,
+            MermaidSnapshots: text.MermaidSnapshots.IsDefaultOrEmpty ? null : text.MermaidSnapshots.ToArray(),
+            StyleSpans: text.StyleSpans.IsDefaultOrEmpty ? null : text.StyleSpans.ToArray()),
         LiveViewBoardObject liveView => new ObjectDto(
             "liveView",
             liveView.Id,
@@ -329,8 +336,15 @@ public static class BoardArchive
                 string.IsNullOrWhiteSpace(dto.TextTitle) ? "Text" : dto.TextTitle,
                 dto.TextContent,
                 NormalizeTextVisualScale(dto.TextVisualScale),
-                TextLanguageIds.Normalize(dto.TextLanguageId))
+                TextLanguageIds.Normalize(dto.TextLanguageId),
+                string.IsNullOrWhiteSpace(dto.FontFamily) ? "Arial" : dto.FontFamily,
+                dto.FontSize is > 0 ? dto.FontSize.Value : 32,
+                dto.Argb ?? 0xFF000000,
+                dto.Bold ?? false,
+                dto.Italic ?? false,
+                dto.Underline ?? false)
             {
+                StyleSpans = TextStyleSpans.Normalize(dto.StyleSpans, dto.TextContent.Length),
                 MermaidSnapshots = (dto.MermaidSnapshots ?? [])
                     .Take(MermaidSnapshot.MaximumCount)
                     .Where(snapshot => snapshot is not null && snapshot.IsWithinLimits())
@@ -544,7 +558,8 @@ public static class BoardArchive
         ConnectorAnchorDto? StartAnchor = null,
         ConnectorAnchorDto? EndAnchor = null,
         bool? AutoRoute = null,
-        MermaidSnapshot[]? MermaidSnapshots = null);
+        MermaidSnapshot[]? MermaidSnapshots = null,
+        TextStyleSpan[]? StyleSpans = null);
 
     private sealed record ConnectorAnchorDto(Guid ObjectId, double U, double V);
 

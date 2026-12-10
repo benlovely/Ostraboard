@@ -101,7 +101,11 @@ internal static class TextContainerVisual
         double visualScale,
         double pixelsPerDip = 1,
         string languageId = TextLanguageIds.Plain,
-        bool editing = false)
+        bool editing = false,
+        string? fontFamily = null,
+        double? fontSize = null,
+        bool bold = false,
+        bool italic = false)
     {
         ITextLanguageService language = TextLanguageRegistry.Resolve(languageId);
         double scale = NormalizeScale(visualScale);
@@ -121,13 +125,21 @@ internal static class TextContainerVisual
         }
         else
         {
-            FormattedText formatted = CreateBodyText(text, BodyFontSize * scale, pixelsPerDip, language);
+            FormattedText formatted = CreateBodyText(
+                text,
+                (fontSize ?? BodyFontSize) * scale,
+                pixelsPerDip,
+                language,
+                fontFamily,
+                bold,
+                italic);
             formatted.MaxTextWidth = Math.Max(1, availableWidth - (editing ? 2 * BorderThickness * scale : 0));
             bodyHeight = formatted.Height;
         }
+        double chrome = language.Id == TextLanguageIds.Plain ? 0 : TitleBarHeight * scale;
         return Math.Max(
             64 * scale,
-            (TitleBarHeight * scale) +
+            chrome +
             (2 * padding) +
             bodyHeight +
             (BodyBottomAllowance * scale));
@@ -144,17 +156,21 @@ internal static class TextContainerVisual
         CachedTextVisual cachedVisual = GetCachedVisual(textObject, language);
         Rect destination = ToScreenRectangle(textObject.Bounds, camera);
         double scale = NormalizeScale(textObject.VisualScale) * camera.Zoom;
-        double titleHeight = Math.Min(destination.Height, TitleBarHeight * scale);
+        bool plain = language.Id == TextLanguageIds.Plain;
+        double titleHeight = plain ? 0 : Math.Min(destination.Height, TitleBarHeight * scale);
         double padding = ContentPadding * scale;
         double borderThickness = Math.Max(0.5, BorderThickness * scale);
 
-        drawingContext.DrawRectangle(BackgroundBrush, null, destination);
-        drawingContext.DrawRectangle(
-            TitleBackgroundBrush,
-            null,
-            new Rect(destination.Left, destination.Top, destination.Width, titleHeight));
+        drawingContext.DrawRectangle(plain ? null : BackgroundBrush, null, destination);
+        if (!plain)
+        {
+            drawingContext.DrawRectangle(
+                TitleBackgroundBrush,
+                null,
+                new Rect(destination.Left, destination.Top, destination.Width, titleHeight));
+        }
 
-        if (destination.Width > 1 && destination.Height > 1)
+        if (!plain && destination.Width > 1 && destination.Height > 1)
         {
             var borderPen = borderThickness == BorderPen.Thickness
                 ? BorderPen
@@ -163,12 +179,17 @@ internal static class TextContainerVisual
                 ? DividerPen
                 : CreateFrozenPen(0xFFE4E6EA, borderThickness);
             drawingContext.DrawRectangle(null, borderPen, destination);
-            drawingContext.DrawLine(
-                dividerPen,
-                new Point(destination.Left, destination.Top + titleHeight),
-                new Point(destination.Right, destination.Top + titleHeight));
+            if (!plain)
+            {
+                drawingContext.DrawLine(
+                    dividerPen,
+                    new Point(destination.Left, destination.Top + titleHeight),
+                    new Point(destination.Right, destination.Top + titleHeight));
+            }
         }
 
+        if (!plain)
+        {
         FormattedText title = new(
             cachedVisual.Title,
             App.DocumentTextCulture,
@@ -187,6 +208,7 @@ internal static class TextContainerVisual
         drawingContext.DrawText(
             title,
             new Point(destination.Left + padding, destination.Top + Math.Max(0, (titleHeight - title.Height) / 2)));
+        }
 
         var bodyRectangle = new Rect(
             destination.Left + padding,
@@ -218,12 +240,18 @@ internal static class TextContainerVisual
 
         FormattedText body = CreateBodyText(
             textObject.Text,
-            Math.Max(1, BodyFontSize * scale),
+            Math.Max(1, textObject.FontSize * scale),
             pixelsPerDip,
-            language);
+            language,
+            textObject.FontFamily,
+            textObject.Bold,
+            textObject.Italic,
+            textObject.Underline,
+            textObject.Argb);
         body.MaxTextWidth = bodyRectangle.Width;
         body.Trimming = TextTrimming.None;
         ApplyStyles(body, textObject.Text, cachedVisual.Spans);
+        ApplyRunStyles(body, textObject.Text, textObject.StyleSpans);
         drawingContext.PushClip(new RectangleGeometry(bodyRectangle));
         drawingContext.DrawText(body, bodyRectangle.TopLeft);
         drawingContext.Pop();
@@ -233,21 +261,93 @@ internal static class TextContainerVisual
         string text,
         double fontSize,
         double pixelsPerDip,
-        ITextLanguageService language) => new(
+        ITextLanguageService language,
+        string? fontFamily = null,
+        bool bold = false,
+        bool italic = false,
+        bool underline = false,
+        uint? argb = null)
+    {
+        Brush brush = TextBrush;
+        if (argb is { } color)
+        {
+            var custom = new SolidColorBrush(Color.FromArgb(
+                (byte)(color >> 24),
+                (byte)(color >> 16),
+                (byte)(color >> 8),
+                (byte)color));
+            custom.Freeze();
+            brush = custom;
+        }
+
+        var formatted = new FormattedText(
             string.IsNullOrEmpty(text) ? " " : text,
             App.DocumentTextCulture,
             FlowDirection.LeftToRight,
             new Typeface(
-                new FontFamily(language.FontFamilyName),
-                FontStyles.Normal,
-                FontWeights.Normal,
+                new FontFamily(string.IsNullOrWhiteSpace(fontFamily) ? language.FontFamilyName : fontFamily),
+                italic ? FontStyles.Italic : FontStyles.Normal,
+                bold ? FontWeights.Bold : FontWeights.Normal,
                 FontStretches.Normal),
             fontSize,
-            TextBrush,
+            brush,
             pixelsPerDip)
         {
             TextAlignment = TextAlignment.Left,
         };
+        if (underline)
+        {
+            formatted.SetTextDecorations(TextDecorations.Underline);
+        }
+
+        return formatted;
+    }
+
+    private static void ApplyRunStyles(
+        FormattedText formatted,
+        string source,
+        IReadOnlyList<TextStyleSpan> spans)
+    {
+        foreach (TextStyleSpan span in spans)
+        {
+            int start = Math.Clamp(span.Start, 0, source.Length);
+            int length = Math.Clamp(span.Length, 0, source.Length - start);
+            if (length == 0)
+            {
+                continue;
+            }
+
+            if (span.Bold)
+            {
+                formatted.SetFontWeight(FontWeights.Bold, start, length);
+            }
+
+            if (span.Italic)
+            {
+                formatted.SetFontStyle(FontStyles.Italic, start, length);
+            }
+
+            if (span.Underline)
+            {
+                formatted.SetTextDecorations(TextDecorations.Underline, start, length);
+            }
+
+            if (span.Argb != 0)
+            {
+                formatted.SetForegroundBrush(CreateFrozenBrush(span.Argb), start, length);
+            }
+
+            if (!string.IsNullOrWhiteSpace(span.FontFamily))
+            {
+                formatted.SetFontFamily(new FontFamily(span.FontFamily), start, length);
+            }
+
+            if (span.FontSize > 0)
+            {
+                formatted.SetFontSize(span.FontSize, start, length);
+            }
+        }
+    }
 
     private static void ApplyStyles(
         FormattedText formatted,
