@@ -393,7 +393,11 @@ public partial class MainWindow : Window
     private bool _isToolPaletteHidden;
     private bool _isInkOptionsOpen;
     private bool _isNibPickerOpen;
+    private long _lastCompactInkActivationMs;
+    private int _lastCompactInkActivationKey;
     private AppSettings _settings = new();
+
+    private const int CompactInkDuplicateWindowMs = 200;
 
     /// <summary>
     /// Which of the design-era controls this mode offers. It is resolved once
@@ -897,6 +901,11 @@ public partial class MainWindow : Window
     // Only pen samples carry a barrel button; Shift applies to either source.
     private void AppendInkPoint(PointD screen, float pressure, bool straightLineButtonDown = false)
     {
+        if (_penInk.Count == 0)
+        {
+            CloseInkToolChromeForDrawing();
+        }
+
         _penStraightLine.Update(straightLineButtonDown, Keyboard.Modifiers.HasFlag(ModifierKeys.Shift));
         var constrained = _penStraightLine.IsActive;
         if (!constrained)
@@ -1188,6 +1197,10 @@ public partial class MainWindow : Window
                 UpdateSelectHover(screen);
                 InkSurface.Cursor = SelectCursorAt(screen);
             }
+        }
+        else if (_stylusAction == PointerAction.Erase)
+        {
+            UsePenCursor();
         }
         else if (_penInContact)
         {
@@ -1844,7 +1857,8 @@ public partial class MainWindow : Window
         // off, every left gesture is this one, except while Space or H holds
         // Pan: those are asked for from the keyboard to pan with the mouse.
         var borrowSelect =
-            (!mouseDraws && EffectiveTool != BoardTool.Pan) ||
+            (!mouseDraws &&
+                EffectiveTool is not (BoardTool.Pan or BoardTool.Eraser)) ||
             Keyboard.Modifiers.HasFlag(ModifierKeys.Control);
 
         if (e.ChangedButton is MouseButton.Middle or MouseButton.Right)
@@ -2137,7 +2151,7 @@ public partial class MainWindow : Window
             HidePointerDot();
             InkSurface.Cursor = GrabCursors.Open(VisualTreeHelper.GetDpi(this).PixelsPerDip);
         }
-        else if (mouseDraws && EffectiveTool == BoardTool.Eraser)
+        else if (EffectiveTool == BoardTool.Eraser)
         {
             // What a click would erase is a patch of board rather than a point,
             // so the patch is shown in place of the arrow.
@@ -2382,17 +2396,20 @@ public partial class MainWindow : Window
         ApplyExtraTools();
     }
 
-    // Finger drawing and mouse drawing are separate settings that need the same
-    // two toolbar buttons, for the same reason: erasing is the pen's reverse end
-    // and panning is touch or Space, and a device with neither has nowhere else
-    // to reach them. The Eraser has a third reason of its own - a pen whose back
-    // end is not an eraser - so it can be asked for on its own, and Pan cannot.
+    // Finger or mouse drawing still surfaces the Eraser when the pen has no
+    // reverse end. Pan is separate and only appears when Show Pan is on.
     private void ApplyExtraTools()
     {
-        var extraTools = IsFingerModeEffective || IsMouseModeEffective;
-        var eraserTool = extraTools || _settings.ShowEraserButton;
+        var eraserTool = IsFingerModeEffective || IsMouseModeEffective || _settings.ShowEraserButton;
+        var panTool = _settings.ShowPanButton;
         var dual = IsDualLayout;
         PlaceEraserButton(dual);
+        PlacePanButton(dual);
+        if (!dual)
+        {
+            ApplyCompactToolbarOrder();
+        }
+
         if (EraserToolButton is not null)
         {
             EraserToolButton.Visibility = eraserTool ? Visibility.Visible : Visibility.Collapsed;
@@ -2400,54 +2417,111 @@ public partial class MainWindow : Window
 
         if (PanToolButton is not null)
         {
-            PanToolButton.Visibility = extraTools ? Visibility.Visible : Visibility.Collapsed;
+            PanToolButton.Visibility = panTool ? Visibility.Visible : Visibility.Collapsed;
         }
 
         if (ExtraToolsRow is not null)
         {
-            // The row is Pan's alone once the Eraser has moved up into the bar,
-            // so it goes away with Pan rather than with either button.
-            var wanted = dual ? eraserTool : extraTools;
-            ExtraToolsRow.Visibility = wanted ? Visibility.Visible : Visibility.Collapsed;
+            ExtraToolsRow.Visibility = Visibility.Collapsed;
         }
 
         if ((!eraserTool && _activeTool is BoardTool.Eraser) ||
-            (!extraTools && _activeTool is BoardTool.Pan))
+            (!panTool && _activeTool is BoardTool.Pan))
         {
             SetActiveTool(_lastDrawingTool);
         }
     }
 
-    // Where the Eraser sits depends on the layout alone, whatever the reason it
-    // is shown. The dual palette is stacked groups already, so a row beneath it
-    // reads as one more group. The compact bar is a single line of tools, and a
-    // second line holding one button would double the toolbar's height.
+    private void ApplyCompactToolbarOrder()
+    {
+        if (ToolButtonsRow is null)
+        {
+            return;
+        }
+
+        UIElement?[] order =
+        [
+            PenFamilyCluster,
+            HighlighterToolButton,
+            CompactTextToolButton,
+            EraserToolButton,
+            SelectFamilyCluster,
+            PanToolButton,
+            InsertToolButton,
+        ];
+        foreach (UIElement? element in order)
+        {
+            if (element is null)
+            {
+                continue;
+            }
+
+            DetachFromParent(element);
+            ToolButtonsRow.Children.Add(element);
+        }
+    }
+
+    private static void DetachFromParent(UIElement element)
+    {
+        if (element is FrameworkElement { Parent: Panel parent })
+        {
+            parent.Children.Remove(element);
+        }
+    }
+
     private void PlaceEraserButton(bool dual)
     {
-        if (EraserToolButton is null || ToolButtonsRow is null || ExtraToolsRow is null)
+        if (EraserToolButton is null)
         {
             return;
         }
 
-        Panel host = dual ? ExtraToolsRow : ToolButtonsRow;
-        if (ReferenceEquals(EraserToolButton.Parent, host))
-        {
-            return;
-        }
-
-        if (EraserToolButton.Parent is Panel previous)
-        {
-            previous.Children.Remove(EraserToolButton);
-        }
-
+        DetachFromParent(EraserToolButton);
         if (dual)
         {
-            // Ahead of Pan, which is the order the two have always been in.
-            host.Children.Insert(0, EraserToolButton);
+            if (DualPenSideRail is null)
+            {
+                return;
+            }
+
+            DualPenSideRail.Children.Insert(0, EraserToolButton);
         }
-        else
+        else if (ToolButtonsRow is not null)
         {
-            host.Children.Add(EraserToolButton);
+            ToolButtonsRow.Children.Add(EraserToolButton);
+        }
+    }
+
+    private void PlacePanButton(bool dual)
+    {
+        if (PanToolButton is null)
+        {
+            return;
+        }
+
+        DetachFromParent(PanToolButton);
+        if (dual)
+        {
+            if (DualPenSideRail is null || DualSelectButton is null)
+            {
+                return;
+            }
+
+            int index = DualPenSideRail.Children.IndexOf(DualSelectButton);
+            if (index < 0)
+            {
+                index = DualPenSideRail.Children.Count;
+            }
+            else
+            {
+                index++;
+            }
+
+            DualPenSideRail.Children.Insert(index, PanToolButton);
+        }
+        else if (ToolButtonsRow is not null)
+        {
+            ToolButtonsRow.Children.Add(PanToolButton);
         }
     }
 
@@ -6260,17 +6334,11 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_activeTool is BoardTool.Pen or BoardTool.Calligraphy)
-        {
-            ToggleInkOptions();
-            ChooseTool(_activeTool);
-            return;
-        }
-
-        ChooseTool(
+        ActivateCompactInkTool(
             _lastDrawingTool == BoardTool.Calligraphy
                 ? BoardTool.Calligraphy
-                : BoardTool.Pen);
+                : BoardTool.Pen,
+            isPenFamily: true);
     }
 
     private void HighlighterToolButton_Click(object sender, RoutedEventArgs e)
@@ -6281,14 +6349,35 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_activeTool == BoardTool.Highlighter)
+        ActivateCompactInkTool(BoardTool.Highlighter, isPenFamily: false);
+    }
+
+    // First tap selects pen or highlighter. A second tap on the same tool toggles
+    // colors and sizes; a third tap closes them again.
+    private void ActivateCompactInkTool(BoardTool tool, bool isPenFamily)
+    {
+        var activationKey = isPenFamily ? 1 : 2;
+        var now = Environment.TickCount64;
+        if (_lastCompactInkActivationKey == activationKey &&
+            now - _lastCompactInkActivationMs < CompactInkDuplicateWindowMs)
         {
-            ToggleInkOptions();
-            ChooseTool(BoardTool.Highlighter);
             return;
         }
 
-        ChooseTool(BoardTool.Highlighter);
+        _lastCompactInkActivationKey = activationKey;
+        _lastCompactInkActivationMs = now;
+
+        var alreadyActive = isPenFamily
+            ? _activeTool is BoardTool.Pen or BoardTool.Calligraphy
+            : _activeTool == tool;
+        if (!alreadyActive)
+        {
+            SetInkOptionsOpen(false);
+            ChooseTool(tool);
+            return;
+        }
+
+        ToggleInkOptions();
     }
 
     private void CalligraphyToolButton_Click(object sender, RoutedEventArgs e) =>
@@ -6313,6 +6402,7 @@ public partial class MainWindow : Window
     {
         LeaveLaserIfActive();
         ChooseTool(BoardTool.Eraser);
+        RefreshMouseCursor();
     }
 
     private void SelectToolButton_Click(object sender, RoutedEventArgs e)
@@ -6401,6 +6491,11 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (tool == BoardTool.Calligraphy && !_settings.ShowCalligraphy)
+        {
+            tool = BoardTool.Pen;
+        }
+
         if (tool is not (BoardTool.Select or BoardTool.Pan or BoardTool.Laser))
         {
             ClearSelection();
@@ -6444,6 +6539,11 @@ public partial class MainWindow : Window
         }
 
         SetSelectOptionsOpen(false);
+
+        if (tool is BoardTool.Eraser or BoardTool.Text or BoardTool.Select or BoardTool.Pan)
+        {
+            SetInkOptionsOpen(false);
+        }
 
         if (tool == BoardTool.Select)
         {
@@ -6531,6 +6631,17 @@ public partial class MainWindow : Window
     }
 
     private void ToggleInkOptions() => SetInkOptionsOpen(!_isInkOptionsOpen);
+
+    private void CloseInkToolChromeForDrawing()
+    {
+        if (!_isInkOptionsOpen && !_isNibPickerOpen)
+        {
+            return;
+        }
+
+        SetInkOptionsOpen(false);
+        SetNibPickerOpen(false);
+    }
 
     private void SetInkOptionsOpen(bool open)
     {
@@ -6628,7 +6739,8 @@ public partial class MainWindow : Window
             SizeChipHost.Children.Add(button);
         }
 
-        if (_settings.CalligraphyAccess == CalligraphyAccess.SizeRow &&
+        if (_settings.ShowCalligraphy &&
+            _settings.CalligraphyAccess == CalligraphyAccess.SizeRow &&
             _penStyle.Kind is PenKind.Pen or PenKind.Calligraphy)
         {
             SizeChipHost.Children.Add(new System.Windows.Shapes.Rectangle
@@ -6657,7 +6769,9 @@ public partial class MainWindow : Window
 
     private void SetNibPickerOpen(bool open)
     {
-        _isNibPickerOpen = open && _settings.CalligraphyAccess == CalligraphyAccess.Chevron;
+        _isNibPickerOpen = open &&
+            _settings.ShowCalligraphy &&
+            _settings.CalligraphyAccess == CalligraphyAccess.Chevron;
         if (NibPickerPanel is not null)
         {
             NibPickerPanel.Visibility = _isNibPickerOpen
@@ -6694,7 +6808,9 @@ public partial class MainWindow : Window
     private void ApplyCalligraphyAccess()
     {
         var dual = IsDualLayout;
-        var useChevron = _settings.CalligraphyAccess == CalligraphyAccess.Chevron;
+        var showCalligraphy = _settings.ShowCalligraphy;
+        var useChevron = showCalligraphy &&
+            _settings.CalligraphyAccess == CalligraphyAccess.Chevron;
         if (DualPalettePanel is not null)
         {
             DualPalettePanel.Visibility = dual ? Visibility.Visible : Visibility.Collapsed;
@@ -6708,6 +6824,33 @@ public partial class MainWindow : Window
         if (PenChevronButton is not null)
         {
             PenChevronButton.Visibility = useChevron ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        if (DualCalligraphyButton is not null)
+        {
+            DualCalligraphyButton.Visibility = dual && showCalligraphy
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+
+        if (PickerCalligraphyButton is not null)
+        {
+            PickerCalligraphyButton.Visibility = showCalligraphy
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+        }
+
+        if (!showCalligraphy)
+        {
+            SetNibPickerOpen(false);
+            if (_activeTool == BoardTool.Calligraphy)
+            {
+                ChooseTool(BoardTool.Pen);
+            }
+            else if (_lastDrawingTool == BoardTool.Calligraphy)
+            {
+                _lastDrawingTool = BoardTool.Pen;
+            }
         }
 
         if (CompactTextToolButton is not null)
@@ -6746,7 +6889,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_settings.CalligraphyAccess == CalligraphyAccess.Chevron)
+        if (_settings.ShowCalligraphy &&
+            _settings.CalligraphyAccess == CalligraphyAccess.Chevron)
         {
             InkOptionsPanel.MinWidth = ChevronInkOptionsWidth;
             InkOptionsPanel.Width = ChevronInkOptionsWidth;
@@ -6967,6 +7111,11 @@ public partial class MainWindow : Window
             : _lastDrawingTool == BoardTool.Calligraphy
                 ? BoardTool.Calligraphy
                 : BoardTool.Pen;
+        if (!_settings.ShowCalligraphy && tool == BoardTool.Calligraphy)
+        {
+            tool = BoardTool.Pen;
+        }
+
         return _styleByKind[ToPenKind(tool)];
     }
 
@@ -7085,7 +7234,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var calligraphy = _activeTool == BoardTool.Calligraphy;
+        var calligraphy = _settings.ShowCalligraphy && _activeTool == BoardTool.Calligraphy;
         PenToolIcon.Data = (Geometry)FindResource(
             calligraphy ? "CalligraphyPenGeometry" : "InkingToolGeometry");
         PenToolButton.ToolTip = calligraphy ? UiStrings.Get("Toolbar_Calligraphy") : UiStrings.Get("Toolbar_Pen");
@@ -7647,6 +7796,7 @@ public partial class MainWindow : Window
             toggle.IsChecked = false;
         }
 
+        SetInkOptionsOpen(false);
         InsertTextBoxAt(null);
     }
 

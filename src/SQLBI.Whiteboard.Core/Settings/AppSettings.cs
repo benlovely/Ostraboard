@@ -245,6 +245,18 @@ public sealed class AppSettings
     /// </summary>
     public bool ShowEraserButton { get; set; }
 
+    /// <summary>
+    /// Whether Calligraphy appears in the pen tool family (chevron, size-row
+    /// nibs, and dual-palette pen row). Off by default to keep the ink UI compact.
+    /// </summary>
+    public bool ShowCalligraphy { get; set; }
+
+    /// <summary>
+    /// Whether the Pan tool stays on the toolbar. Off by default; panning still
+    /// works with Space or touch navigation regardless.
+    /// </summary>
+    public bool ShowPanButton { get; set; }
+
     public GridStyle Grid { get; set; } = GridStyle.Dots;
 
     /// <summary>

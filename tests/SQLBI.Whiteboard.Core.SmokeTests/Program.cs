@@ -1056,12 +1056,12 @@ Assert(
 Assert(
     defaultSettings.Laser.HoldSeconds == LaserSettings.DefaultHoldSeconds &&
     defaultSettings.Laser.FadeSeconds == LaserSettings.DefaultFadeSeconds &&
-    defaultSettings.Laser.HoldMode == LaserHoldMode.Shared,
-    "Missing settings should default laser hold to 2s shared, then fade.");
+    defaultSettings.Laser.HoldMode == LaserHoldMode.PerStroke,
+    "Missing settings should default laser to 1.25 s trail hold, each stroke separately.");
 Assert(
     AppSettingsSerializer.Parse("{ \"laser\": { \"holdMode\": \"Sideways\" } }")
-        .Laser.HoldMode == LaserHoldMode.Shared,
-    "Unknown laser hold modes should fall back to shared.");
+        .Laser.HoldMode == LaserHoldMode.PerStroke,
+    "Unknown laser hold modes should fall back to each stroke separately.");
 Assert(
     defaultSettings.Laser.TrailWeight == LaserTrailWeight.Light,
     "Missing settings should leave the laser trail following pen pressure.");
@@ -1381,6 +1381,12 @@ Assert(
 Assert(
     !defaultSettings.ShowEraserButton,
     "Missing settings should leave the Eraser off the toolbar.");
+Assert(
+    !defaultSettings.ShowCalligraphy,
+    "Missing settings should hide Calligraphy in the pen tool family.");
+Assert(
+    !defaultSettings.ShowPanButton,
+    "Missing settings should hide Pan on the toolbar.");
 Assert(
     !settingsFromVersion12.ShowEraserButton,
     "Settings saved before the Eraser button existed should not grow a toolbar row.");

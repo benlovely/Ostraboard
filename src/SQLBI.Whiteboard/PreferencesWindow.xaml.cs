@@ -813,7 +813,75 @@ public partial class PreferencesWindow : Window
     }
 
     private FrameworkElement CreateEraserButtonChoice(SettingDescriptor setting) =>
-        CreateFollowingChoice(setting, CreateEraserButtonSample);
+        setting.Id switch
+        {
+            SettingsCatalog.Ids.ShowCalligraphy => CreateFollowingChoice(setting, CreateShowCalligraphySample),
+            SettingsCatalog.Ids.ShowPanButton => CreateFollowingChoice(setting, CreateShowPanSample),
+            _ => CreateFollowingChoice(setting, CreateEraserButtonSample),
+        };
+
+    private FrameworkElement CreateShowCalligraphySample(string id)
+    {
+        var shown = id == SettingsCatalog.BooleanChoice.On;
+        var access = _settings.CalligraphyAccess;
+        var rows = new StackPanel
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+
+        switch (access)
+        {
+            case CalligraphyAccess.DualPalette:
+                rows.Children.Add(SampleChipRow(4, chevron: false, nibs: false));
+                rows.Children.Add(SampleChipRow(4, chevron: false, nibs: false));
+                if (shown)
+                {
+                    var calligraphy = new Rectangle
+                    {
+                        Width = 5,
+                        Height = 2,
+                        RadiusX = 1,
+                        RadiusY = 1,
+                        Margin = new Thickness(2, 0, 0, 0),
+                        Fill = SampleInkBrush,
+                    };
+                    ((StackPanel)rows.Children[0]).Children.Add(calligraphy);
+                }
+
+                break;
+            case CalligraphyAccess.Chevron:
+                rows.Children.Add(SampleChipRow(4, chevron: shown, nibs: false));
+                break;
+            default:
+                rows.Children.Add(SampleChipRow(3, chevron: false, nibs: shown));
+                break;
+        }
+
+        return SampleBoard(rows);
+    }
+
+    private FrameworkElement CreateShowPanSample(string id)
+    {
+        var shown = id == SettingsCatalog.BooleanChoice.On;
+        var access = _settings.CalligraphyAccess;
+        var rows = SampleToolbarRows(access);
+        if (shown)
+        {
+            var pan = new Rectangle
+            {
+                Width = 5,
+                Height = 5,
+                RadiusX = 1,
+                RadiusY = 1,
+                Margin = new Thickness(2, 0, 0, 0),
+                Fill = SampleInkBrush,
+            };
+            ((StackPanel)rows.Children[^1]).Children.Add(pan);
+        }
+
+        return SampleBoard(rows);
+    }
 
     /// <summary>
     /// A drawn choice whose pictures hold a toolbar, and are therefore stale as
@@ -1162,6 +1230,8 @@ public partial class PreferencesWindow : Window
             SettingsCatalog.Ids.RestoreLastSession => _settings.RestoreLastSession,
             SettingsCatalog.Ids.SuggestMouseMode => _settings.SuggestMouseMode,
             SettingsCatalog.Ids.ShowEraserButton => _settings.ShowEraserButton,
+            SettingsCatalog.Ids.ShowCalligraphy => _settings.ShowCalligraphy,
+            SettingsCatalog.Ids.ShowPanButton => _settings.ShowPanButton,
             SettingsCatalog.Ids.InsertOnToolbar => _settings.InsertOnToolbar,
             SettingsCatalog.Ids.InsertPalette => _settings.InsertPaletteShown,
             SettingsCatalog.Ids.CheckForUpdates => _settings.CheckForUpdates,
@@ -1242,6 +1312,14 @@ public partial class PreferencesWindow : Window
         else if (setting.Id == SettingsCatalog.Ids.ShowEraserButton)
         {
             _settings.ShowEraserButton = value;
+        }
+        else if (setting.Id == SettingsCatalog.Ids.ShowCalligraphy)
+        {
+            _settings.ShowCalligraphy = value;
+        }
+        else if (setting.Id == SettingsCatalog.Ids.ShowPanButton)
+        {
+            _settings.ShowPanButton = value;
         }
         else if (setting.Id == SettingsCatalog.Ids.InsertOnToolbar)
         {

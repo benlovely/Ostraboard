@@ -167,6 +167,8 @@ internal static class SettingsCatalog
         public const string ToolbarPlacement = "toolbar.placement";
         public const string ToolbarLayout = "toolbar.layout";
         public const string ShowEraserButton = "toolbar.eraserButton";
+        public const string ShowCalligraphy = "toolbar.calligraphy";
+        public const string ShowPanButton = "toolbar.panButton";
         public const string InsertOnToolbar = "toolbar.insert";
         public const string InsertPalette = "toolbar.insertPalette";
         public const string AfterInsert = "toolbar.afterInsert";
@@ -624,6 +626,36 @@ internal static class SettingsCatalog
                 new() { Id = nameof(CalligraphyAccess.DualPalette), TitleKey = "Settings_ToolbarLayout_Choice_DualPalette" },
                 new() { Id = nameof(CalligraphyAccess.Chevron), TitleKey = "Settings_ToolbarLayout_Choice_Chevron" },
                 new() { Id = nameof(CalligraphyAccess.SizeRow), TitleKey = "Settings_ToolbarLayout_Choice_SizeRow" },
+            ],
+        },
+        new()
+        {
+            Id = Ids.ShowCalligraphy,
+            Category = Toolbar,
+            TitleKey = "Settings_ShowCalligraphy_Title",
+            SummaryKey = "Settings_ShowCalligraphy_Summary",
+            DescriptionKey = "Settings_ShowCalligraphy_Description",
+            KeywordsKey = "Settings_ShowCalligraphy_Keywords",
+            Editor = SettingEditorKind.EraserButtonChoice,
+            Choices =
+            [
+                new() { Id = BooleanChoice.Off, TitleKey = "Settings_ShowCalligraphy_Choice_Off" },
+                new() { Id = BooleanChoice.On, TitleKey = "Settings_ShowCalligraphy_Choice_On" },
+            ],
+        },
+        new()
+        {
+            Id = Ids.ShowPanButton,
+            Category = Toolbar,
+            TitleKey = "Settings_ShowPanButton_Title",
+            SummaryKey = "Settings_ShowPanButton_Summary",
+            DescriptionKey = "Settings_ShowPanButton_Description",
+            KeywordsKey = "Settings_ShowPanButton_Keywords",
+            Editor = SettingEditorKind.EraserButtonChoice,
+            Choices =
+            [
+                new() { Id = BooleanChoice.Off, TitleKey = "Settings_ShowPanButton_Choice_Off" },
+                new() { Id = BooleanChoice.On, TitleKey = "Settings_ShowPanButton_Choice_On" },
             ],
         },
         new()

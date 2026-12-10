@@ -518,12 +518,21 @@
                         Visibility="Collapsed"
                         Stylus.IsPressAndHoldEnabled="False">
                     <Grid Grid.IsSharedSizeScope="True">
-                    <StackPanel>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <Border x:Name="DualPenGroup"
+                                Grid.Column="0"
+                                Grid.Row="0"
                                 Padding="4"
                                 CornerRadius="8">
                             <StackPanel>
-                                <Grid>
+                                <Grid Grid.IsSharedSizeScope="True">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition SharedSizeGroup="DualColors"
                                                           Width="Auto" />
@@ -553,6 +562,59 @@
                                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
                                                   Data="{StaticResource CalligraphyPenGeometry}" />
                                         </ToggleButton>
+                                    </StackPanel>
+                                </Grid>
+                                <StackPanel x:Name="DualPenSizes"
+                                            Margin="0,2,0,0"
+                                            Orientation="Horizontal" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="DualHighlighterGroup"
+                                Grid.Column="0"
+                                Grid.Row="1"
+                                Margin="0,4,0,0"
+                                Padding="4"
+                                CornerRadius="8">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition SharedSizeGroup="DualColors"
+                                                          Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <DockPanel Grid.Column="0">
+                                        <ToggleButton x:Name="DualInsertButton"
+                                                      DockPanel.Dock="Right"
+                                                      Style="{StaticResource ToolbarIconButton}"
+                                                      ToolTip="{loc:Text Toolbar_InsertTooltip}"
+                                                      Visibility="Collapsed"
+                                                      Click="InsertToolButton_Click">
+                                            <Path Width="20"
+                                                  Height="20"
+                                                  Stretch="Uniform"
+                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                                  Data="{StaticResource ShapesGeometry}" />
+                                        </ToggleButton>
+                                        <StackPanel x:Name="DualHighlighterColors"
+                                                    HorizontalAlignment="Left"
+                                                    Orientation="Horizontal" />
+                                    </DockPanel>
+                                    <ToggleButton x:Name="DualHighlighterButton"
+                                                  Grid.Column="1"
+                                                  Style="{StaticResource ToolbarIconButton}"
+                                                  ToolTip="{loc:Text Toolbar_Highlighter}"
+                                                  Click="DualHighlighterButton_Click">
+                                        <Path Width="20"
+                                              Height="20"
+                                              Stretch="Uniform"
+                                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                              Data="{StaticResource HighlightGeometry}" />
+                                    </ToggleButton>
+                                    <StackPanel x:Name="DualHighlighterExtraTools"
+                                                Grid.Column="3"
+                                                Orientation="Horizontal">
                                         <ToggleButton x:Name="DualTextButton"
                                                       Style="{StaticResource ToolbarIconButton}"
                                                       ToolTip="{loc:Text Board_Text}"
@@ -566,95 +628,54 @@
                                         </ToggleButton>
                                     </StackPanel>
                                 </Grid>
-                                <StackPanel x:Name="DualPenSizes"
-                                            Margin="0,2,0,0"
-                                            Orientation="Horizontal" />
-                            </StackPanel>
-                        </Border>
-                        <Border x:Name="DualHighlighterGroup"
-                                Margin="0,4,0,0"
-                                Padding="4"
-                                CornerRadius="8">
-                            <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition SharedSizeGroup="DualColors"
-                                                          Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <!-- The highlighter has four swatches where the pen has six,
-                                         so the select button sits in the room the two missing
-                                         swatches leave. That keeps this row, the widest in the
-                                         palette, to the same two tool buttons as the pen row. -->
-                                    <DockPanel>
-                                        <ToggleButton x:Name="DualInsertButton"
-                                                      DockPanel.Dock="Right"
-                                                      Style="{StaticResource ToolbarIconButton}"
-                                                      ToolTip="{loc:Text Toolbar_InsertTooltip}"
-                                                      Visibility="Collapsed"
-                                                      Click="InsertToolButton_Click">
-                                            <Path Width="20"
-                                                  Height="20"
-                                                  Stretch="Uniform"
-                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                                  Data="{StaticResource ShapesGeometry}" />
-                                        </ToggleButton>
-                                        <ToggleButton x:Name="DualSelectButton"
-                                                      DockPanel.Dock="Right"
-                                                      Style="{StaticResource ToolbarIconButton}"
-                                                      ToolTip="{loc:Text Toolbar_SelectToolTooltip}"
-                                                      AutomationProperties.Name="{loc:Text Toolbar_SelectToolName}"
-                                                      Click="SelectToolButton_Click"
-                                                      PreviewMouseLeftButtonDown="SelectButton_PreviewMouseLeftButtonDown"
-                                                      PreviewMouseLeftButtonUp="SelectButton_PreviewMouseLeftButtonUp"
-                                                      MouseLeave="SelectButton_MouseLeave"
-                                                      LostMouseCapture="SelectButton_LostMouseCapture">
-                                            <Path x:Name="DualSelectIcon"
-                                                  Width="20"
-                                                  Height="20"
-                                                  Stretch="Uniform"
-                                                  Fill="Transparent"
-                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                                  StrokeThickness="1.35"
-                                                  StrokeLineJoin="Round"
-                                                  StrokeStartLineCap="Round"
-                                                  StrokeEndLineCap="Round"
-                                                  Data="{StaticResource ImageSelectGeometry}" />
-                                        </ToggleButton>
-                                        <StackPanel x:Name="DualHighlighterColors"
-                                                    HorizontalAlignment="Left"
-                                                    Orientation="Horizontal" />
-                                    </DockPanel>
-                                    <StackPanel Grid.Column="1"
-                                                Orientation="Horizontal">
-                                        <ToggleButton x:Name="DualHighlighterButton"
-                                                      Style="{StaticResource ToolbarIconButton}"
-                                                      ToolTip="{loc:Text Toolbar_Highlighter}"
-                                                      Click="DualHighlighterButton_Click">
-                                            <Path Width="20"
-                                                  Height="20"
-                                                  Stretch="Uniform"
-                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                                  Data="{StaticResource HighlightGeometry}" />
-                                        </ToggleButton>
-                                        <ToggleButton x:Name="DualLaserButton"
-                                                      Style="{StaticResource ToolbarIconButton}"
-                                                      ToolTip="{loc:Text Toolbar_LaserPointer}"
-                                                      Click="LaserToolButton_Click">
-                                            <Path Width="20"
-                                                  Height="20"
-                                                  Stretch="Uniform"
-                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                                  Data="{StaticResource LaserPointerGeometry}" />
-                                        </ToggleButton>
-                                    </StackPanel>
-                                </Grid>
                                 <StackPanel x:Name="DualHighlighterSizes"
                                             Margin="0,2,0,0"
                                             Orientation="Horizontal" />
                             </StackPanel>
                         </Border>
-                    </StackPanel>
+                        <Border x:Name="DualPenSideRailChrome"
+                                Grid.Column="1"
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Margin="4,0,0,0"
+                                Padding="4"
+                                VerticalAlignment="Stretch"
+                                CornerRadius="8">
+                            <StackPanel x:Name="DualPenSideRail"
+                                        VerticalAlignment="Top">
+                                <ToggleButton x:Name="DualSelectButton"
+                                              Style="{StaticResource ToolbarIconButton}"
+                                              ToolTip="{loc:Text Toolbar_SelectToolTooltip}"
+                                              AutomationProperties.Name="{loc:Text Toolbar_SelectToolName}"
+                                              Click="SelectToolButton_Click"
+                                              PreviewMouseLeftButtonDown="SelectButton_PreviewMouseLeftButtonDown"
+                                              PreviewMouseLeftButtonUp="SelectButton_PreviewMouseLeftButtonUp"
+                                              MouseLeave="SelectButton_MouseLeave"
+                                              LostMouseCapture="SelectButton_LostMouseCapture">
+                                    <Path x:Name="DualSelectIcon"
+                                          Width="20"
+                                          Height="20"
+                                          Stretch="Uniform"
+                                          Fill="Transparent"
+                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                          StrokeThickness="1.35"
+                                          StrokeLineJoin="Round"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Data="{StaticResource ImageSelectGeometry}" />
+                                </ToggleButton>
+                                <ToggleButton x:Name="DualLaserButton"
+                                              Style="{StaticResource ToolbarIconButton}"
+                                              ToolTip="{loc:Text Toolbar_LaserPointer}"
+                                              Click="LaserToolButton_Click">
+                                    <Path Width="20"
+                                          Height="20"
+                                          Stretch="Uniform"
+                                          Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                          Data="{StaticResource LaserPointerGeometry}" />
+                                </ToggleButton>
+                            </StackPanel>
+                        </Border>
                     </Grid>
                 </Border>
                 <DockPanel x:Name="CompactToolbarHost">
@@ -695,19 +716,19 @@
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
                                       Data="{StaticResource ChevronDownGeometry}" />
                             </ToggleButton>
-                            <ToggleButton x:Name="CompactTextToolButton"
-                                          Visibility="Collapsed"
-                                          Style="{StaticResource ToolbarIconButton}"
-                                          ToolTip="{loc:Text Board_Text}"
-                                          AutomationProperties.Name="{loc:Text Board_Text}"
-                                          Click="TextToolButton_Click">
-                                <Path Width="20"
-                                      Height="20"
-                                      Stretch="Uniform"
-                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                      Data="{StaticResource TextGeometry}" />
-                            </ToggleButton>
                         </StackPanel>
+                        <ToggleButton x:Name="CompactTextToolButton"
+                                      Visibility="Collapsed"
+                                      Style="{StaticResource ToolbarIconButton}"
+                                      ToolTip="{loc:Text Board_Text}"
+                                      AutomationProperties.Name="{loc:Text Board_Text}"
+                                      Click="TextToolButton_Click">
+                            <Path Width="20"
+                                  Height="20"
+                                  Stretch="Uniform"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                  Data="{StaticResource TextGeometry}" />
+                        </ToggleButton>
                         <ToggleButton x:Name="HighlighterToolButton"
                                       Style="{StaticResource ToolbarIconButton}"
                                       ToolTip="{loc:Text Toolbar_Highlighter}"

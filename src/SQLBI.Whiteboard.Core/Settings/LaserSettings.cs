@@ -21,7 +21,7 @@ public enum LaserTrailWeight
 
 public sealed class LaserSettings
 {
-    public const double DefaultHoldSeconds = 2;
+    public const double DefaultHoldSeconds = 1.25;
     public const double DefaultFadeSeconds = 0.85;
     public const double MinimumHoldSeconds = 0;
     public const double MaximumHoldSeconds = 30;
@@ -47,7 +47,7 @@ public sealed class LaserSettings
 
     public double FadeSeconds { get; set; } = DefaultFadeSeconds;
 
-    public LaserHoldMode HoldMode { get; set; } = LaserHoldMode.Shared;
+    public LaserHoldMode HoldMode { get; set; } = LaserHoldMode.PerStroke;
 
     public LaserTrailWeight TrailWeight { get; set; } = LaserTrailWeight.Light;
 
@@ -89,7 +89,7 @@ public sealed class LaserSettings
             DefaultFadeSeconds);
         if (!Enum.IsDefined(result.HoldMode))
         {
-            result.HoldMode = LaserHoldMode.Shared;
+            result.HoldMode = LaserHoldMode.PerStroke;
         }
 
         if (!Enum.IsDefined(result.TrailWeight))

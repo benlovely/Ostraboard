@@ -1515,6 +1515,48 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>Reopen the last board</value>
   </data>
+  <data name="Settings_ShowCalligraphy_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>Option of the "Show Calligraphy" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowCalligraphy_Choice_On" xml:space="preserve">
+    <value>On</value>
+    <comment>Option of the "Show Calligraphy" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowCalligraphy_Description" xml:space="preserve">
+    <value>Off hides Calligraphy in every pen tool layout: the chevron nib picker, the pen icons beside the size chips, and the second pen button in Dual palette. On brings those controls back. The pen's ordinary ink is unchanged.</value>
+  </data>
+  <data name="Settings_ShowCalligraphy_Keywords" xml:space="preserve">
+    <value>calligraphy&#10;pen&#10;nib&#10;toolbar&#10;ink&#10;chevron&#10;dual palette</value>
+    <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
+  </data>
+  <data name="Settings_ShowCalligraphy_Summary" xml:space="preserve">
+    <value>Offer Calligraphy beside the pen</value>
+  </data>
+  <data name="Settings_ShowCalligraphy_Title" xml:space="preserve">
+    <value>Show Calligraphy</value>
+  </data>
+  <data name="Settings_ShowPanButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>Option of the "Show Pan" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowPanButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+    <comment>Option of the "Show Pan" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowPanButton_Description" xml:space="preserve">
+    <value>Off hides the Pan button on the toolbar in every ink layout. Pan still works with Space and with touch navigation. Turning on mouse or finger drawing does not show Pan unless this is On.</value>
+  </data>
+  <data name="Settings_ShowPanButton_Keywords" xml:space="preserve">
+    <value>pan&#10;hand&#10;toolbar&#10;move&#10;navigate&#10;mouse drawing</value>
+    <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
+  </data>
+  <data name="Settings_ShowPanButton_Summary" xml:space="preserve">
+    <value>Keep Pan on the toolbar</value>
+  </data>
+  <data name="Settings_ShowPanButton_Title" xml:space="preserve">
+    <value>Show Pan</value>
+  </data>
   <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
     <value>Off</value>
     <comment>Option of the "Always show the Eraser" setting in Preferences.</comment>
