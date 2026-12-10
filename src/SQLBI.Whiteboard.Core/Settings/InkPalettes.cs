@@ -10,8 +10,10 @@ public readonly record struct InkSwatch(string Name, uint Argb)
         "Near-black" => UiStrings.Get("InkColor_NearBlack"),
         "Vermillion" => UiStrings.Get("InkColor_Vermillion"),
         "Orange" => UiStrings.Get("InkColor_Orange"),
+        "Blue" => UiStrings.Get("InkColor_Blue"),
         "Sky" => UiStrings.Get("InkColor_Sky"),
         "Teal" => UiStrings.Get("InkColor_Teal"),
+        "Grey" => UiStrings.Get("InkColor_Grey"),
         "Magenta" => UiStrings.Get("InkColor_Magenta"),
         "Yellow" => UiStrings.Get("InkColor_Yellow"),
         "Pink" => UiStrings.Get("InkColor_Pink"),
@@ -40,8 +42,9 @@ public static class InkPalettes
     [
         new("Near-black", 0xFF1F2937),
         new("Vermillion", 0xFFE64B3D),
-        new("Sky", 0xFF56B4E9),
+        new("Blue", 0xFF0070C0),
         new("Teal", 0xFF009E73),
+        new("Grey", 0xFFD9D9D9),
         new("Orange", 0xFFE69F00),
         new("Magenta", 0xFFCC79A7),
     ];

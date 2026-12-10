@@ -47,6 +47,16 @@ foreach (var shortcut in Enum.GetValues<LiveViewShortcut>())
         "Every LiveView shortcut preset must round-trip.");
 }
 
+AssertNear(1, Math.Sqrt(Camera2D.MinimumZoom * Camera2D.MaximumZoom),
+    "100% zoom is the geometric midpoint of the zoom range.");
+AssertNear(3, Camera2D.MaximumZoom, "Zoom stops at 300%.");
+AssertNear(1, Camera2D.StopAtHundredPercent(1.25, 0.8),
+    "A wheel step that crosses 100% stops at 100%.");
+AssertNear(1, Camera2D.StopAtHundredPercent(1.02, 0.99),
+    "A small wheel step that settles beside 100% stops at 100%.");
+Assert(Camera2D.StopAtHundredPercent(1, 1.2) > 1,
+    "Zooming in from 100% leaves 100%.");
+
 var camera = new Camera2D();
 camera.Resize(1000, 800);
 var anchor = new PointD(720, 310);
@@ -72,7 +82,7 @@ Assert(framedTopLeft.Y >= 49.999999, "Framing must preserve the vertical margin.
     AssertNear(40, GridGeometry.SpacingFor(1), "At zoom 1 the grid is the base 40 board pixels.");
     AssertNear(40, GridGeometry.SpacingFor(16), "Zoomed all the way in the grid stays at 40: it is already wide enough on screen.");
     AssertNear(160, GridGeometry.SpacingFor(0.25), "40 at quarter zoom is 10 screen pixels, which is under the floor, so the spacing steps by four.");
-    AssertNear(640, GridGeometry.SpacingFor(0.05), "At the minimum zoom the spacing steps twice rather than crowding.");
+    AssertNear(640, GridGeometry.SpacingFor(0.05), "At 5% zoom the spacing steps twice rather than crowding.");
 
     // Exactly at the floor the spacing holds, because the step applies only to
     // lines that would be closer than the floor.
@@ -989,12 +999,12 @@ AssertNear(
     CalligraphyDynamics.AdjustPressure(1, 4),
     "Calligraphy speed should use the selected full-strength response.");
 
-Assert(InkPalettes.Pen.Count == 6, "Pen palette should publish six teaching colors.");
+Assert(InkPalettes.Pen.Count == 7, "Pen palette should publish seven teaching colors.");
 Assert(InkPalettes.Highlighter.Count == 4, "Highlighter palette should publish four light colors.");
 Assert(
-    InkPalettes.Pen.Select(swatch => swatch.Argb).ToHashSet().SetEquals(
-        new uint[] { 0xFF1F2937, 0xFFE64B3D, 0xFFE69F00, 0xFF56B4E9, 0xFF009E73, 0xFFCC79A7 }),
-    "Pen palette should use the published color-blind-aware hex values.");
+    InkPalettes.Pen.Select(swatch => swatch.Argb).SequenceEqual(
+        new uint[] { 0xFF1F2937, 0xFFE64B3D, 0xFF0070C0, 0xFF009E73, 0xFFD9D9D9, 0xFFE69F00, 0xFFCC79A7 }),
+    "Pen colors run black, red, blue, green, grey, orange, purple.");
 Assert(
     InkPalettes.Highlighter.Select(swatch => swatch.Argb).ToHashSet().SetEquals(
         new uint[] { 0xFFFACC15, 0xFFF472B6, 0xFF38BDF8, 0xFF2DD4BF }),

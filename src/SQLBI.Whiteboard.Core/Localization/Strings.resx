@@ -862,6 +862,14 @@
     <value>{0} slide</value>
     <comment>{0} is the number of slides.</comment>
   </data>
+  <data name="InkColor_Blue" xml:space="preserve">
+    <value>Blue</value>
+    <comment>Name of an ink color in the palette.</comment>
+  </data>
+  <data name="InkColor_Grey" xml:space="preserve">
+    <value>Grey</value>
+    <comment>Name of an ink color in the palette.</comment>
+  </data>
   <data name="InkColor_Magenta" xml:space="preserve">
     <value>Magenta</value>
     <comment>Name of an ink color in the palette.</comment>
@@ -2371,5 +2379,15 @@
   <data name="Pattern_ValueUnit" xml:space="preserve">
     <value>{0} {1}</value>
     <comment>{0} is a number, {1} is its unit, such as px or s.</comment>
+  </data>
+  <data name="Zoom_OutTooltip" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Zoom_InTooltip" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Zoom_LevelName" xml:space="preserve">
+    <value>Zoom {0}</value>
+    <comment>Accessible name of the zoom control. {0} is the percentage, such as 100%.</comment>
   </data>
 </root>

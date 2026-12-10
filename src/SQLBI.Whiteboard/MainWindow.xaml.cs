@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Automation;
@@ -2302,7 +2303,7 @@ public partial class MainWindow : Window
             ? 0.0005
             : 0.0015;
         var factor = Math.Pow(1 + sensitivity, e.Delta);
-        _camera.ZoomAt(screen, _camera.Zoom * factor);
+        _camera.ZoomAt(screen, Camera2D.StopAtHundredPercent(_camera.Zoom, _camera.Zoom * factor));
         CameraChanged();
         e.Handled = true;
     }
@@ -2608,6 +2609,34 @@ public partial class MainWindow : Window
         UpdateTextEditorOverlay();
         UpdateLabelEditorOverlay();
         UpdateSelectionPropertyBar();
+        UpdateZoomReadout();
+    }
+
+    private void ZoomOutButton_Click(object sender, RoutedEventArgs e) => StepZoom(-1);
+
+    private void ZoomInButton_Click(object sender, RoutedEventArgs e) => StepZoom(1);
+
+    private void StepZoom(int steps)
+    {
+        var anchor = new PointD(Math.Max(1, InkSurface.ActualWidth) / 2, Math.Max(1, InkSurface.ActualHeight) / 2);
+        var requested = _camera.Zoom * Math.Pow(Camera2D.ZoomStep, steps);
+        _camera.ZoomAt(anchor, Camera2D.StopAtHundredPercent(_camera.Zoom, requested));
+        CameraChanged();
+    }
+
+    private void UpdateZoomReadout()
+    {
+        if (ZoomPercentText is null)
+        {
+            return;
+        }
+
+        var percent = (_camera.Zoom * 100).ToString("0.#", CultureInfo.CurrentCulture);
+        var label = percent + "%";
+        ZoomPercentText.Text = label;
+        AutomationProperties.SetName(ZoomChrome, UiStrings.Format("Zoom_LevelName", label));
+        ZoomOutButton.IsEnabled = _camera.Zoom > Camera2D.MinimumZoom * 1.01;
+        ZoomInButton.IsEnabled = _camera.Zoom < Camera2D.MaximumZoom / 1.01;
     }
 
     private void ClearSelection()

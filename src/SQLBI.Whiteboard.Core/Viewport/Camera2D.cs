@@ -4,8 +4,38 @@ namespace SQLBI.Whiteboard.Core.Viewport;
 
 public sealed class Camera2D
 {
-    public const double MinimumZoom = 0.05;
-    public const double MaximumZoom = 16;
+    /// <summary>
+    /// 100% is the geometric midpoint. The far end is 300%.
+    /// </summary>
+    public const double MinimumZoom = 1d / 3;
+    public const double MaximumZoom = 3;
+    public const double ZoomStep = 1.4142135623730951;
+
+    /// <summary>
+    /// A zoom change that passes through 100%, or that comes within a small
+    /// step of it while moving toward it, stops at 100%.
+    /// </summary>
+    public static double StopAtHundredPercent(double current, double requested)
+    {
+        if (!double.IsFinite(current) || !double.IsFinite(requested))
+        {
+            return 1;
+        }
+
+        requested = Math.Clamp(requested, MinimumZoom, MaximumZoom);
+        if ((current < 1 && requested >= 1) || (current > 1 && requested <= 1))
+        {
+            return 1;
+        }
+
+        var movingTowardHundred = (requested - current) * (1 - current) > 0;
+        if (movingTowardHundred && Math.Abs(requested - 1) <= 0.03)
+        {
+            return 1;
+        }
+
+        return requested;
+    }
 
     public PointD Center { get; private set; }
     public double Zoom { get; private set; } = 1;
