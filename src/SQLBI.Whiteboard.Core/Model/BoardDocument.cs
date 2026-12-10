@@ -158,16 +158,13 @@ public sealed class BoardDocument
             .FirstOrDefault();
 
     /// <summary>
-    /// The topmost thing a select gesture lands on, whatever it is: a container
-    /// anywhere inside it, a frame by its edge or tab, a stroke within a band
-    /// of the line itself. Each object runs its own hit test, and the zoom sizes
-    /// the bands so they stay the same size under the pen at any zoom.
+    /// The topmost thing a select gesture lands on: a container anywhere inside
+    /// it, a frame by its edge or tab, and so on. Loose ink is not selectable;
+    /// each object runs its own hit test.
     /// </summary>
     /// <param name="accepts">
-    /// Which kinds of object the caller can take hold of at all. A mode that
-    /// leaves out stroke selection skips strokes here, the way an area skips
-    /// frames. The ink stays on the board, and the gesture reaches the object
-    /// under it instead of reaching nothing.
+    /// Which kinds of object the caller can take hold of at all. The window
+    /// passes one that leaves out ink strokes so a tap reaches what is under them.
     /// </param>
     public BoardObject? HitTestTopSelectable(
         PointD worldPoint,
@@ -201,15 +198,11 @@ public sealed class BoardDocument
     }
 
     /// <summary>
-    /// What select-all takes, in z-order: everything an area could take, or the
-    /// ink strokes alone. It applies the area's rule without an area, so frames
-    /// are left out, because a band drawn over a slide is meant to select the
-    /// things on it.
+    /// What Ctrl+Shift+A selects: every object on the board except frames,
+    /// including loose ink and text.
     /// </summary>
-    public IReadOnlyList<BoardObject> AllSelectable(bool strokesOnly) =>
-        _objects
-            .Where(item => item.IsAreaSelectable && (!strokesOnly || item is InkStrokeObject))
-            .ToArray();
+    public IReadOnlyList<BoardObject> AllSelectable() =>
+        _objects.Where(item => item is not FrameBoardObject).ToArray();
 
     /// <summary>
     /// The objects whose geometry meets this one's box. It is the partly-inside

@@ -3773,22 +3773,34 @@ public partial class MainWindow : Window
     private bool IsLassoArea =>
         _features.ExtendedSelection && _settings.AreaSelectionTool == AreaSelectionTool.Lasso;
 
-    /// <summary>
-    /// Ctrl+A takes everything an area could take; Ctrl+Shift+A takes the ink
-    /// strokes alone. It goes through the same set the area gestures fill, so
-    /// the property bar, Delete, Copy, the z-order commands, and the group
-    /// gesture all follow without being told about it. Asking for the set with
-    /// another tool in hand is asking for those gestures too, so the tool comes
-    /// back to Select first.
-    /// </summary>
-    private void SelectAll(bool strokesOnly)
+    private void EnsureSelectToolForSelectAll()
     {
         if (_activeTool != BoardTool.Select)
         {
             ChooseTool(BoardTool.Select);
         }
+    }
 
-        SelectMany(_document.AllSelectable(strokesOnly).Select(item => item.Id), extend: false);
+    /// <summary>
+    /// Ctrl+A highlights every ink stroke, including strokes linked to a container.
+    /// </summary>
+    private void SelectAllInk()
+    {
+        EnsureSelectToolForSelectAll();
+        SelectMany(
+            _document.Objects.OfType<InkStrokeObject>().Select(stroke => stroke.Id),
+            extend: false);
+        SceneSurface.InvalidateVisual();
+        UpdateLiveViewActionOverlay();
+    }
+
+    /// <summary>
+    /// Ctrl+Shift+A highlights every object on the board except frames.
+    /// </summary>
+    private void SelectAllBoardContent()
+    {
+        EnsureSelectToolForSelectAll();
+        SelectMany(_document.AllSelectable().Select(item => item.Id), extend: false);
         SceneSurface.InvalidateVisual();
         UpdateLiveViewActionOverlay();
     }
@@ -7323,16 +7335,14 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// What a tap with Select can take hold of. Without Extended selection a
-    /// stroke is passed over the way a frame is passed over by an area: the ink
-    /// is still drawn, still erased, still taken by a band, and a tap on it
-    /// reaches whatever is under it rather than picking the stroke up.
+    /// What a tap with Select can take hold of. Loose ink is not selectable; a
+    /// tap on a stroke reaches whatever is under it.
     /// </summary>
     private BoardObject? SelectableAt(PointD worldPoint) =>
         _document.HitTestTopSelectable(
             worldPoint,
             _camera.Zoom,
-            _features.ExtendedSelection ? null : static item => item is not InkStrokeObject);
+            static item => item is not InkStrokeObject);
 
     /// <summary>
     /// The right edge of a text container is its width handle: dragging it
@@ -10777,7 +10787,15 @@ public partial class MainWindow : Window
         }
         else if (controlDown && e.Key == Key.A)
         {
-            SelectAll(strokesOnly: shiftDown);
+            if (shiftDown)
+            {
+                SelectAllBoardContent();
+            }
+            else
+            {
+                SelectAllInk();
+            }
+
             e.Handled = true;
         }
         else if (controlDown && e.Key == Key.C)

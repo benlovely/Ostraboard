@@ -173,8 +173,17 @@ public sealed record InkStrokeObject(
 
     public override BoardObject WithZIndex(int zIndex) => this with { ZIndex = zIndex };
 
-    public override bool HitTest(PointD worldPoint, double zoom) =>
-        HitTestWithin(worldPoint, HitBand / Math.Max(zoom, 0.000001));
+    /// <summary>
+    /// Ink is committed to the board and erased, not picked up with Select.
+    /// <see cref="HitTestWithin"/> is what the eraser and geometry tests use.
+    /// </summary>
+    public override bool HitTest(PointD worldPoint, double zoom) => false;
+
+    /// <summary>
+    /// An area band cannot take loose ink. It moves only with a container it is
+    /// linked to, the way ink drawn on a slide travels with the slide.
+    /// </summary>
+    public override bool IsAreaSelectable => false;
 
     /// <summary>
     /// A stroke is a line through a mostly empty box, so an area tests its

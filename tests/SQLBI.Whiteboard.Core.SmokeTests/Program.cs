@@ -495,6 +495,8 @@ Assert(document.Objects.Count == 0, "Undo should remove the object.");
 history.Redo(document);
 Assert(document.Objects.Count == 1, "Redo should restore the object.");
 Assert(stroke.HitTestWithin(new PointD(10, 9), 4), "Stroke hit testing should find a nearby point.");
+Assert(!stroke.HitTest(new PointD(10, 9), 1), "Loose ink should not answer a select tap.");
+Assert(!stroke.IsAreaSelectable, "Loose ink should not be taken by an area band.");
 Assert(document.ContentBounds == stroke.Bounds, "A single object should define the content bounds.");
 
 var boundsDocument = new BoardDocument();
@@ -2627,8 +2629,8 @@ Assert(
         .Select(item => item.Id)
         .ToHashSet();
     Assert(
-        partly.SetEquals(new[] { picture.Id, crossingStroke.Id }),
-        "A band takes what it meets, and leaves what it does not.");
+        partly.SetEquals(new[] { picture.Id }),
+        "A band takes what it meets. Loose ink is not area-selectable.");
     Assert(
         !partly.Contains(slide.Id),
         "A frame is never taken by an area: the band means what is on the slide.");
@@ -2637,15 +2639,14 @@ Assert(
         .ToHashSet();
     Assert(
         fully.SetEquals(new[] { picture.Id }),
-        "Fully inside drops the stroke that leaves the band, and keeps the picture inside it.");
+        "Fully inside keeps the picture inside the band.");
 
     Assert(
         areaBoard.ObjectsInArea(
             SelectionArea.Rectangle(new RectD(500, 500, 400, 400)),
             AreaSelection.FullyInside)
-            .Select(item => item.Id)
-            .SequenceEqual([farStroke.Id]),
-        "A band around a whole stroke takes it under either rule.");
+            .Count == 0,
+        "A band around loose ink alone takes nothing.");
 
     // The same two questions asked of a lasso, drawn as a diamond around the
     // same corner of the board.
@@ -2660,8 +2661,8 @@ Assert(
         areaBoard.ObjectsInArea(lasso, AreaSelection.PartlyInside)
             .Select(item => item.Id)
             .ToHashSet()
-            .SetEquals(new[] { picture.Id, crossingStroke.Id }),
-        "A lasso takes what its outline encloses or crosses.");
+            .SetEquals(new[] { picture.Id }),
+        "A lasso takes what its outline encloses or crosses. Loose ink is skipped.");
     Assert(
         areaBoard.ObjectsInArea(lasso, AreaSelection.FullyInside)
             .Select(item => item.Id)
@@ -4463,6 +4464,14 @@ Assert(
         PenStyle.Default,
         allBoard.NextZIndex);
     allBoard.AddObject(allStroke);
+    var allText = new TextBoardObject(
+        Guid.NewGuid(),
+        allBoard.NextZIndex,
+        new RectD(400, 0, 200, 120),
+        "Note",
+        "Hello",
+        LanguageId: TextLanguageIds.Plain);
+    allBoard.AddObject(allText);
     var allFrame = new FrameBoardObject(
         Guid.NewGuid(),
         allBoard.NextZIndex,
@@ -4471,21 +4480,16 @@ Assert(
     allBoard.AddObject(allFrame);
 
     Assert(
-        allBoard.AllSelectable(strokesOnly: false)
+        allBoard.AllSelectable()
             .Select(item => item.Id)
             .ToHashSet()
-            .SetEquals(new[] { allPicture.Id, allShape.Id, allStroke.Id }),
-        "Ctrl+A takes everything an area could take.");
+            .SetEquals(new[] { allPicture.Id, allShape.Id, allText.Id, allStroke.Id }),
+        "Ctrl+Shift+A selects board content and loose ink, but not frames.");
     Assert(
-        allBoard.AllSelectable(strokesOnly: false).All(item => item is not FrameBoardObject),
+        allBoard.AllSelectable().All(item => item is not FrameBoardObject),
         "A frame is no more taken by select-all than by a band drawn over it.");
     Assert(
-        allBoard.AllSelectable(strokesOnly: true)
-            .Select(item => item.Id)
-            .SequenceEqual([allStroke.Id]),
-        "Ctrl+Shift+A takes the ink and nothing else.");
-    Assert(
-        new BoardDocument().AllSelectable(strokesOnly: false).Count == 0,
+        new BoardDocument().AllSelectable().Count == 0,
         "Select-all on an empty board takes nothing rather than failing.");
 }
 
