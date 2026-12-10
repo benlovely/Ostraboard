@@ -613,7 +613,12 @@
                                                   Width="20"
                                                   Height="20"
                                                   Stretch="Uniform"
-                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                                  Fill="Transparent"
+                                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                                  StrokeThickness="1.35"
+                                                  StrokeLineJoin="Round"
+                                                  StrokeStartLineCap="Round"
+                                                  StrokeEndLineCap="Round"
                                                   Data="{StaticResource ImageSelectGeometry}" />
                                         </ToggleButton>
                                         <StackPanel x:Name="DualHighlighterColors"
@@ -739,7 +744,12 @@
                                       Width="20"
                                       Height="20"
                                       Stretch="Uniform"
-                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                      Fill="Transparent"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                      StrokeThickness="1.35"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
                                       Data="{StaticResource ImageSelectGeometry}" />
                             </ToggleButton>
                             <!-- Both of these exist only while Insert and Lasso on

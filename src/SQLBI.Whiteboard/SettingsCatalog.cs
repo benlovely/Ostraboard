@@ -431,16 +431,6 @@ internal static class SettingsCatalog
         },
         new()
         {
-            Id = Ids.SnippetFormatOrder,
-            Category = Input,
-            TitleKey = "Settings_SnippetFormatOrder_Title",
-            SummaryKey = "Settings_SnippetFormatOrder_Summary",
-            DescriptionKey = "Settings_SnippetFormatOrder_Description",
-            KeywordsKey = "Settings_SnippetFormatOrder_Keywords",
-            Editor = SettingEditorKind.OrderedList,
-        },
-        new()
-        {
             Id = Ids.AreaSelection,
             Category = Selection,
             TitleKey = "Settings_AreaSelection_Title",

@@ -1044,11 +1044,11 @@ Assert(
     })).Import is { HorizontalSpacing: 32, VerticalSpacing: 32 },
     "Non-finite spacing should fall back to the defaults before saving JSON.");
 Assert(
-    defaultSettings.ToolbarPlacement == ToolbarPlacement.TopRight,
-    "Missing settings should default the toolbar to top-right.");
+    defaultSettings.ToolbarPlacement == ToolbarPlacement.BottomCenter,
+    "Missing settings should default the toolbar to bottom-center.");
 Assert(
-    defaultSettings.CalligraphyAccess == CalligraphyAccess.DualPalette,
-    "Missing settings should default the toolbar to the dual palette.");
+    defaultSettings.CalligraphyAccess == CalligraphyAccess.SizeRow,
+    "Missing settings should default the toolbar to icons beside the size chips.");
 Assert(
     defaultSettings.Pen.Argb == InkPalettes.DefaultPen.Argb &&
     defaultSettings.Highlighter.Thickness == 6,
@@ -1118,23 +1118,23 @@ Assert(
     "Settings JSON should round-trip toolbar placement, calligraphy access, and per-tool ink.");
 Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Sideways\" }").CalligraphyAccess ==
-    CalligraphyAccess.DualPalette,
-    "Unknown toolbar layouts should fall back to the dual palette.");
+    CalligraphyAccess.SizeRow,
+    "Unknown toolbar layouts should fall back to icons beside the size chips.");
 Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Chevron\" }").CalligraphyAccess ==
     CalligraphyAccess.Chevron,
     "Previously saved chevron layout should still load.");
 Assert(
-    AppSettingsSerializer.Parse("{ }").ToolbarPlacement == ToolbarPlacement.TopRight,
-    "Partial settings should keep the top-right default.");
+    AppSettingsSerializer.Parse("{ }").ToolbarPlacement == ToolbarPlacement.BottomCenter,
+    "Partial settings should keep the bottom-center default.");
 Assert(
     AppSettingsSerializer.Parse("{ \"toolbarPlacement\": \"Sideways\" }").ToolbarPlacement ==
-    ToolbarPlacement.TopRight,
-    "Unknown toolbar placements should fall back to top-right.");
+    ToolbarPlacement.BottomCenter,
+    "Unknown toolbar placements should fall back to bottom-center.");
 Assert(
     AppSettingsSerializer.Parse("{ \"toolbarPlacement\": 99 }").ToolbarPlacement ==
-    ToolbarPlacement.TopRight,
-    "Out-of-range toolbar placements should fall back to top-right.");
+    ToolbarPlacement.BottomCenter,
+    "Out-of-range toolbar placements should fall back to bottom-center.");
 Assert(
     AppSettingsSerializer.Parse(
         "{ \"pen\": { \"argb\": 1, \"thickness\": 99 } }").Pen.Argb ==
@@ -1392,11 +1392,11 @@ Assert(
 // The grid is an application preference, never part of a board, so what a person
 // chose is what they get back at the next start.
 Assert(
-    defaultSettings.Grid == GridStyle.Off && defaultSettings.LastGridStyle == GridStyle.Lines,
-    "A new setup draws no grid, and the first toggle from Off gives lines.");
+    defaultSettings.Grid == GridStyle.Dots && defaultSettings.LastGridStyle == GridStyle.Dots,
+    "A new setup draws a dot grid, and turning the grid off brings dots back.");
 Assert(
-    settingsFromVersion12.Grid == GridStyle.Off,
-    "Settings saved before the grid existed should not grow one.");
+    settingsFromVersion12.Grid == GridStyle.Dots,
+    "Settings saved before the grid property existed take the current default grid.");
 var gridRoundTrip = AppSettingsSerializer.Parse(
     AppSettingsSerializer.Format(new AppSettings
     {
@@ -1407,14 +1407,17 @@ Assert(
     gridRoundTrip is { Grid: GridStyle.Dots, LastGridStyle: GridStyle.Dots },
     "Settings JSON should round-trip the grid and the style the toggle brings back.");
 Assert(
-    AppSettingsSerializer.Parse("{ \"grid\": \"Squares\" }").Grid == GridStyle.Off,
-    "A grid style nothing draws reads as no grid.");
+    AppSettingsSerializer.Parse("{ \"grid\": \"Squares\" }").Grid == GridStyle.Dots,
+    "An unknown grid style falls back to the default dot grid.");
 Assert(
-    AppSettingsSerializer.Parse("{ \"lastGridStyle\": \"Off\" }").LastGridStyle == GridStyle.Lines,
-    "Off as the remembered style would leave the toggle nothing to turn on, so it reads as lines.");
+    AppSettingsSerializer.Parse("{ \"lastGridStyle\": \"Off\" }").LastGridStyle == GridStyle.Dots,
+    "Off as the remembered style would leave the toggle nothing to turn on, so it reads as dots.");
 Assert(
-    defaultSettings.SnippetFormatOrder is ["dax", "sqlserver", "kql", "markdown", "plain"],
-    "A new setup tries every language before plain text, so pasted code is code without a setting.");
+    defaultSettings.SnippetFormatOrder is [TextLanguageIds.Plain],
+    "A new setup keeps pasted text as plain text.");
+Assert(
+    defaultSettings.AreaSelection == AreaSelection.FullyInside,
+    "A new setup selects only objects fully inside the area.");
 Assert(
     TextLanguageIds.NormalizeOrder(["sqlserver", "plain", "dax", "plain", "not-a-language"]) is
         ["sqlserver", "kql", "markdown", "plain", "dax"],
@@ -1425,29 +1428,20 @@ var snippetOrderRoundTrip = AppSettingsSerializer.Parse(
         SnippetFormatOrder = ["dax", "sqlserver", "plain"],
     }));
 Assert(
-    snippetOrderRoundTrip.SnippetFormatOrder is ["dax", "sqlserver", "kql", "markdown", "plain"],
-    "A language added by an upgrade joins in front of plain text when plain text is not first.");
+    snippetOrderRoundTrip.SnippetFormatOrder is [TextLanguageIds.Plain],
+    "Saved snippet order is normalized to plain text only.");
 Assert(
     TextLanguageIds.NormalizeOrder(["plain", "dax"]) is ["plain", "dax", "sqlserver", "kql", "markdown"],
     "An order that starts with plain text keeps pastes plain: added languages go last.");
 Assert(
-    AppSettingsSerializer.Parse("{ }").SnippetFormatOrder is
-        ["dax", "sqlserver", "kql", "markdown", "plain"],
-    "Partial settings should fill the default snippet format order.");
+    AppSettingsSerializer.Parse("{ }").SnippetFormatOrder is [TextLanguageIds.Plain],
+    "Partial settings should keep plain text as the only paste format.");
 Assert(
-    AppSettingsSerializer.Parse("""{ "version": 15, "snippetFormatOrder": ["plain", "dax", "sqlserver"] }""").SnippetFormatOrder is
-        ["dax", "sqlserver", "kql", "markdown", "plain"] &&
-    AppSettingsSerializer.Parse("""{ "version": 15, "snippetFormatOrder": ["plain", "dax", "sqlserver", "kql"] }""").SnippetFormatOrder is
-        ["dax", "sqlserver", "kql", "markdown", "plain"],
-    "An older file still holding a shipped default was never customized and takes the new default.");
-Assert(
-    AppSettingsSerializer.Parse("""{ "version": 15, "snippetFormatOrder": ["sqlserver", "plain", "dax"] }""").SnippetFormatOrder is
-        ["sqlserver", "kql", "markdown", "plain", "dax"],
-    "An older file with a chosen order keeps it, with the new language in front of plain text.");
-Assert(
-    AppSettingsSerializer.Parse("""{ "version": 16, "snippetFormatOrder": ["plain", "dax", "sqlserver", "kql"] }""").SnippetFormatOrder is
-        ["plain", "dax", "sqlserver", "kql", "markdown"],
-    "A current file that puts plain text first chose to, and is left alone.");
+    AppSettingsSerializer.Parse("""{ "version": 19, "snippetFormatOrder": ["plain", "dax", "sqlserver"] }""").SnippetFormatOrder is
+        [TextLanguageIds.Plain] &&
+    AppSettingsSerializer.Parse("""{ "version": 19, "snippetFormatOrder": ["sqlserver", "plain", "dax"] }""").SnippetFormatOrder is
+        [TextLanguageIds.Plain],
+    "Older snippet format orders upgrade to plain text only.");
 
 // Choosing a language and recognizing one are two lists. Everything the selector offers
 // is saved and restored; only those that can read a snippet claim a paste, so a
@@ -1476,9 +1470,9 @@ Assert(
         ["plain", "dax", "sqlserver", "kql", "markdown"],
     "A name that is no language still reads as plain text, so an order beginning with one keeps pastes plain.");
 Assert(
-    AppSettingsSerializer.Parse("""{ "version": 16, "snippetFormatOrder": ["python", "dax", "rust", "plain"] }""")
-        .SnippetFormatOrder is ["dax", "sqlserver", "kql", "markdown", "plain"],
-    "A manual-only language written into settings is dropped from the saved order.");
+    AppSettingsSerializer.Parse("""{ "version": 19, "snippetFormatOrder": ["python", "dax", "rust", "plain"] }""")
+        .SnippetFormatOrder is [TextLanguageIds.Plain],
+    "A saved snippet order with code languages is normalized to plain text only.");
 
 // F6 answers a language it cannot format by asking for a vote, and the issue it opens
 // is fixed per language rather than assembled from anything on the board.
@@ -2866,7 +2860,7 @@ Assert(
     Assert(
         AppSettingsSerializer.Parse("{ }") is
         {
-            AreaSelection: AreaSelection.PartlyInside,
+            AreaSelection: AreaSelection.FullyInside,
             ExtendSelection: ExtendSelection.Ignore,
             AreaSelectionTool: AreaSelectionTool.Rectangle,
         },
@@ -2874,13 +2868,13 @@ Assert(
     Assert(
         AppSettingsSerializer.Parse("{ \"areaSelection\": 99, \"extendSelection\": 99 }") is
         {
-            AreaSelection: AreaSelection.PartlyInside,
+            AreaSelection: AreaSelection.FullyInside,
             ExtendSelection: ExtendSelection.Ignore,
         },
         "A selection value that is not one of the choices normalizes to the default.");
     Assert(
-        AppSettingsSerializer.Parse("{ }").Version == 19,
-        "Settings are written as version 19.");
+        AppSettingsSerializer.Parse("{ }").Version == 20,
+        "Settings are written as version 20.");
 }
 
 // Shapes: the outline every kind is made of, what a tap on one reaches, how a

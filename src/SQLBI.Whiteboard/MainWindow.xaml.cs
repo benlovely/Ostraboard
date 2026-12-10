@@ -7330,6 +7330,7 @@ public partial class MainWindow : Window
         var name = lasso ? UiStrings.Get("Toolbar_Lasso") : UiStrings.Get("Toolbar_Select");
         if (SelectToolIcon is not null)
         {
+            ApplySelectToolIconAppearance(SelectToolIcon, lasso);
             SelectToolIcon.Data = geometry;
             SelectToolButton.ToolTip = tooltip;
             AutomationProperties.SetName(SelectToolButton, name);
@@ -7337,9 +7338,24 @@ public partial class MainWindow : Window
 
         if (DualSelectIcon is not null)
         {
+            ApplySelectToolIconAppearance(DualSelectIcon, lasso);
             DualSelectIcon.Data = geometry;
             DualSelectButton.ToolTip = tooltip;
             AutomationProperties.SetName(DualSelectButton, name);
+        }
+    }
+
+    private static void ApplySelectToolIconAppearance(System.Windows.Shapes.Path icon, bool lasso)
+    {
+        if (lasso)
+        {
+            icon.Fill = icon.Stroke;
+            icon.StrokeThickness = 0;
+        }
+        else
+        {
+            icon.Fill = Brushes.Transparent;
+            icon.StrokeThickness = 1.35;
         }
     }
 

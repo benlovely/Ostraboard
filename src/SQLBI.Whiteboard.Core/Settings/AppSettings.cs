@@ -207,15 +207,15 @@ public sealed class AppSettings
 
     public bool DepthAndDuplicate { get; set; } = true;
 
-    public AreaSelection AreaSelection { get; set; } = AreaSelection.PartlyInside;
+    public AreaSelection AreaSelection { get; set; } = AreaSelection.FullyInside;
 
     public ExtendSelection ExtendSelection { get; set; } = ExtendSelection.Ignore;
 
     public AreaSelectionTool AreaSelectionTool { get; set; } = AreaSelectionTool.Rectangle;
 
-    public ToolbarPlacement ToolbarPlacement { get; set; } = ToolbarPlacement.TopRight;
+    public ToolbarPlacement ToolbarPlacement { get; set; } = ToolbarPlacement.BottomCenter;
 
-    public CalligraphyAccess CalligraphyAccess { get; set; } = CalligraphyAccess.DualPalette;
+    public CalligraphyAccess CalligraphyAccess { get; set; } = CalligraphyAccess.SizeRow;
 
     public StartupMonitorKind StartupMonitor { get; set; } = StartupMonitorKind.WacomIfPresent;
 
@@ -245,14 +245,14 @@ public sealed class AppSettings
     /// </summary>
     public bool ShowEraserButton { get; set; }
 
-    public GridStyle Grid { get; set; } = GridStyle.Off;
+    public GridStyle Grid { get; set; } = GridStyle.Dots;
 
     /// <summary>
     /// What the View row's Grid button turns back on. Someone who prefers dots
     /// gets dots back, and a first toggle from the default gives lines rather
     /// than nothing at all.
     /// </summary>
-    public GridStyle LastGridStyle { get; set; } = GridStyle.Lines;
+    public GridStyle LastGridStyle { get; set; } = GridStyle.Dots;
 
     /// <summary>
     /// Whether the floating toolbar carries an Insert button and a Lasso
@@ -296,7 +296,7 @@ public sealed class AppSettings
     /// </summary>
     public LabelSettings Label { get; set; } = new();
 
-    public List<string> SnippetFormatOrder { get; set; } = [.. TextLanguageIds.DetectionOrder];
+    public List<string> SnippetFormatOrder { get; set; } = [TextLanguageIds.Plain];
 
     public InkToolSettings Pen { get; set; } = InkToolSettings.From(InkPalettes.DefaultPen);
 
@@ -370,7 +370,12 @@ internal sealed class InterfaceLanguageConverter : JsonConverter<string?>
 
 public static class AppSettingsSerializer
 {
-    public const int CurrentVersion = 19;
+    public const int CurrentVersion = 20;
+
+    /// <summary>
+    /// Pasted text is always plain; snippet format order is no longer configurable.
+    /// </summary>
+    private const int VersionWithPlainOnlyPaste = 20;
 
     /// <summary>
     /// The version that moved plain text to the end of the default snippet
@@ -450,12 +455,12 @@ public static class AppSettingsSerializer
 
         if (!Enum.IsDefined(settings.ToolbarPlacement))
         {
-            settings.ToolbarPlacement = ToolbarPlacement.TopRight;
+            settings.ToolbarPlacement = ToolbarPlacement.BottomCenter;
         }
 
         if (!Enum.IsDefined(settings.CalligraphyAccess))
         {
-            settings.CalligraphyAccess = CalligraphyAccess.DualPalette;
+            settings.CalligraphyAccess = CalligraphyAccess.SizeRow;
         }
 
         if (!Enum.IsDefined(settings.StartupMonitor))
@@ -475,7 +480,7 @@ public static class AppSettingsSerializer
 
         if (!Enum.IsDefined(settings.AreaSelection))
         {
-            settings.AreaSelection = AreaSelection.PartlyInside;
+            settings.AreaSelection = AreaSelection.FullyInside;
         }
 
         if (!Enum.IsDefined(settings.ExtendSelection))
@@ -490,13 +495,13 @@ public static class AppSettingsSerializer
 
         if (!Enum.IsDefined(settings.Grid))
         {
-            settings.Grid = GridStyle.Off;
+            settings.Grid = GridStyle.Dots;
         }
 
         // Off here would leave the View row's toggle with nothing to turn on.
         if (!Enum.IsDefined(settings.LastGridStyle) || settings.LastGridStyle == GridStyle.Off)
         {
-            settings.LastGridStyle = GridStyle.Lines;
+            settings.LastGridStyle = GridStyle.Dots;
         }
 
         if (!Enum.IsDefined(settings.AfterInsert))
@@ -541,13 +546,12 @@ public static class AppSettingsSerializer
         settings.Export = ExportSettings.Normalize(settings.Export);
         settings.Import = ImportSettings.Normalize(settings.Import);
         settings.PowerPointImport = PowerPointImportSettings.Normalize(settings.PowerPointImport);
-        if (settings.Version < VersionWithPlainTextLast &&
-            TextLanguageIds.IsLegacyDefaultOrder(settings.SnippetFormatOrder))
+        if (settings.Version < VersionWithPlainOnlyPaste)
         {
-            settings.SnippetFormatOrder = [.. TextLanguageIds.DetectionOrder];
+            settings.SnippetFormatOrder = [TextLanguageIds.Plain];
         }
 
-        settings.SnippetFormatOrder = [.. TextLanguageIds.NormalizeOrder(settings.SnippetFormatOrder)];
+        settings.SnippetFormatOrder = [TextLanguageIds.Plain];
         settings.LatestKnownVersion = NormalizeVersionId(settings.LatestKnownVersion);
         settings.LastDismissedVersion = NormalizeVersionId(settings.LastDismissedVersion);
         if (string.IsNullOrWhiteSpace(settings.UpdateCheckETag))
