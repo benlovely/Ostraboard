@@ -60,7 +60,7 @@ Two download channels, and they are separate products so both can be installed a
 | | Released | Pre-release |
 | --- | --- | --- |
 | Product name | Ostraboard | Ostraboard (Dev) |
-| Install folder | `…\Ben Lovely\Ostraboard` | `…\Ben Lovely\Ostraboard Dev` |
+| Install folder | `…\Ostraboard` | `…\Ostraboard Dev` |
 | Settings | `%APPDATA%\Ostraboard` | `%APPDATA%\Ostraboard Dev` |
 | Registers `.wboard` and `.wimport` | yes | no |
 | Marker file | none | `channel.txt` beside the executable |

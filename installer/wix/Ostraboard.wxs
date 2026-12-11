@@ -16,7 +16,6 @@
   <?define AppName = "Ostraboard" ?>
   <?define AppExecutableName = "Ostraboard.exe" ?>
   <?define AppManufacturer = "Ben Lovely" ?>
-  <?define AppInstallFolder = "Ben Lovely" ?>
   <?define AppInstallSubfolder = "Ostraboard" ?>
   <?define AppUrlInfoAbout = "mailto:benlovely@gmail.com" ?>
   <?define BoardExtension = "wboard" ?>
@@ -142,16 +141,12 @@
     <?if $(var.Scope) = perUser ?>
       <StandardDirectory Id="LocalAppDataFolder">
         <Directory Id="ProgramsFolder" Name="Programs">
-          <Directory Id="AppManufacturerFolder" Name="$(var.AppInstallFolder)">
-            <Directory Id="INSTALLFOLDER" Name="$(var.InstallSubfolder)" />
-          </Directory>
+          <Directory Id="INSTALLFOLDER" Name="$(var.InstallSubfolder)" />
         </Directory>
       </StandardDirectory>
     <?else?>
       <StandardDirectory Id="ProgramFiles6432Folder">
-        <Directory Id="AppManufacturerFolder" Name="$(var.AppInstallFolder)">
-          <Directory Id="INSTALLFOLDER" Name="$(var.InstallSubfolder)" />
-        </Directory>
+        <Directory Id="INSTALLFOLDER" Name="$(var.InstallSubfolder)" />
       </StandardDirectory>
     <?endif?>
 
@@ -243,7 +238,7 @@
         <?endif?>
         <RegistryValue
             Root="HKMU"
-            Key="Software\$(var.AppManufacturer)\$(var.InstallSubfolder)"
+            Key="Software\$(var.InstallSubfolder)"
             Name="installFolder"
             Value="[INSTALLFOLDER]"
             Type="string" />
@@ -274,7 +269,7 @@
         <RemoveFolder Id="RemoveProgramMenuShortcut" On="uninstall" />
         <RegistryValue
             Root="HKMU"
-            Key="Software\$(var.AppManufacturer)\$(var.InstallSubfolder)"
+            Key="Software\$(var.InstallSubfolder)"
             Name="programMenuShortcut"
             Value="1"
             Type="integer"
@@ -292,7 +287,7 @@
             WorkingDirectory="INSTALLFOLDER" />
         <RegistryValue
             Root="HKMU"
-            Key="Software\$(var.AppManufacturer)\$(var.InstallSubfolder)"
+            Key="Software\$(var.InstallSubfolder)"
             Name="desktopShortcut"
             Value="1"
             Type="integer"

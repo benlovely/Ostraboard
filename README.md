@@ -80,10 +80,10 @@ selected with the `Channel` and `Scope` preprocessor variables:
 
 | Artifact | Installs to |
 | --- | --- |
-| `Ostraboard.<version>.x64.msi` | `Program Files\Ben Lovely\Ostraboard` |
-| `Ostraboard.<version>.x64-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ben Lovely\Ostraboard`, no elevation |
-| `Ostraboard.<version>.x64-dev.msi` | `Program Files\Ben Lovely\Ostraboard Dev` |
-| `Ostraboard.<version>.x64-dev-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ben Lovely\Ostraboard Dev`, no elevation |
+| `Ostraboard.<version>.x64.msi` | `Program Files\Ostraboard` |
+| `Ostraboard.<version>.x64-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ostraboard`, no elevation |
+| `Ostraboard.<version>.x64-dev.msi` | `Program Files\Ostraboard Dev` |
+| `Ostraboard.<version>.x64-dev-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ostraboard Dev`, no elevation |
 | `Ostraboard.<version>.x64-portable.zip` | runs without installing |
 | `Ostraboard.<version>.x64-dev-portable.zip` | runs without installing, as the pre-release channel |
 | `Ostraboard.<version>.x64.msix` | unsigned Store package (display names rebranded; Partner Center identity may still differ) |

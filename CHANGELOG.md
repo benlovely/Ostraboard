@@ -58,7 +58,7 @@ release feed exists.
 Product name **Ostraboard**, version **2.0.0**, copyright **Ben Lovely**, contact
 [benlovely@gmail.com](mailto:benlovely@gmail.com) on About, with acknowledgment of the SQLBI
 Whiteboard 1.8.0 fork. Installers and portable packages are named `Ostraboard.*` and install
-under `Ben Lovely\Ostraboard`.
+under `Program Files\Ostraboard` (or `%LOCALAPPDATA%\Programs\Ostraboard` for the per-user MSI).
 
 ## 1.8.0 - 5 December 2026
 
