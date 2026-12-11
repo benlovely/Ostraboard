@@ -45,7 +45,7 @@
   <Applications>
     <Application
         Id="App"
-        Executable="SQLBI.Whiteboard.exe"
+        Executable="Ostraboard.exe"
         EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
           DisplayName="Ostraboard"
@@ -83,7 +83,7 @@
             <com:SurrogateServer DisplayName="Ostraboard thumbnail">
               <com:Class
                   Id="7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715"
-                  Path="SQLBI.Whiteboard.ThumbnailHandler.dll"
+                  Path="Ostraboard.ThumbnailHandler.dll"
                   ThreadingModel="STA" />
             </com:SurrogateServer>
           </com:ComServer>

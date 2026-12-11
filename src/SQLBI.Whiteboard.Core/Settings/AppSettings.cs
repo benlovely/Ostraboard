@@ -215,7 +215,7 @@ public sealed class AppSettings
 
     public ToolbarPlacement ToolbarPlacement { get; set; } = ToolbarPlacement.BottomCenter;
 
-    public CalligraphyAccess CalligraphyAccess { get; set; } = CalligraphyAccess.SizeRow;
+    public CalligraphyAccess CalligraphyAccess { get; set; } = CalligraphyAccess.Chevron;
 
     public StartupMonitorKind StartupMonitor { get; set; } = StartupMonitorKind.WacomIfPresent;
 
@@ -471,7 +471,7 @@ public static class AppSettingsSerializer
 
         if (!Enum.IsDefined(settings.CalligraphyAccess))
         {
-            settings.CalligraphyAccess = CalligraphyAccess.SizeRow;
+            settings.CalligraphyAccess = CalligraphyAccess.Chevron;
         }
 
         if (!Enum.IsDefined(settings.StartupMonitor))

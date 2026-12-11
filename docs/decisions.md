@@ -928,7 +928,7 @@ came from drawing one diagram with it, not from a review of the code.
   and the palette reuses the same button list, so a shape button exists in one place.
   Where it is left is kept as a fraction of the window, so another size puts it back.
 
-- **Ctrl+A selects everything an area could take; Ctrl+Shift+A the ink alone.** The second
+- **Ctrl+A selects everything on the board except frames; Ctrl+Shift+A the ink alone.** The second
   shortcut was nearly Ctrl+S, which reads as "strokes" and is Save in every Windows
   application, and in this one since 1.0. A Save that instead selected ink would cost
   somebody their work, so the ink went behind Shift and Ctrl+S was left where it is.

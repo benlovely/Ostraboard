@@ -18,10 +18,10 @@ internal static class AppChannel
     /// <summary>Channel name, or null when this is the released channel.</summary>
     public static string? Name { get; } = ReadName();
 
-    /// <summary>Folder under %APPDATA%\SQLBI holding this channel's settings, kept separate
-    /// so a pre-release copy cannot overwrite the settings of a released one.</summary>
+    /// <summary>Folder under %APPDATA% holding this channel's settings, kept separate so a
+    /// pre-release copy cannot overwrite the settings of a released one.</summary>
     public static string SettingsFolderName =>
-        Name is null ? "Whiteboard" : $"Whiteboard {Name}";
+        Name is null ? "Ostraboard" : $"Ostraboard {Name}";
 
     /// <summary>Appended to the window title so two installed copies are distinguishable.</summary>
     public static string WindowTitleSuffix =>

@@ -198,7 +198,7 @@ public sealed class BoardDocument
     }
 
     /// <summary>
-    /// What Ctrl+Shift+A selects: every object on the board except frames,
+    /// What Ctrl+A selects: every object on the board except frames,
     /// including loose ink and text.
     /// </summary>
     public IReadOnlyList<BoardObject> AllSelectable() =>

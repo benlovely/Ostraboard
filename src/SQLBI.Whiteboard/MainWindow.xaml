@@ -983,7 +983,6 @@
                  Height="8"
                  HorizontalAlignment="Left"
                  VerticalAlignment="Top"
-                 Fill="#E11D48"
                  IsHitTestVisible="False"
                  Visibility="Collapsed"
                  Panel.ZIndex="20">
@@ -991,5 +990,21 @@
                 <TranslateTransform x:Name="PointerDotTransform" />
             </Ellipse.RenderTransform>
         </Ellipse>
+
+        <Rectangle x:Name="PointerHighlighterTip"
+                   Grid.RowSpan="2"
+                   Width="32"
+                   Height="16"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   RadiusX="1"
+                   RadiusY="1"
+                   IsHitTestVisible="False"
+                   Visibility="Collapsed"
+                   Panel.ZIndex="20">
+            <Rectangle.RenderTransform>
+                <TranslateTransform x:Name="PointerHighlighterTipTransform" />
+            </Rectangle.RenderTransform>
+        </Rectangle>
     </Grid>
 </Window>

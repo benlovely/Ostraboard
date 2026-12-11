@@ -61,7 +61,7 @@ public static class InkPalettes
 
     public static IReadOnlyList<double> HighlighterThicknesses { get; } = [3, 6, 10, 16];
 
-    public static PenStyle DefaultPen { get; } = new(0xFFE64B3D, 4, PenKind.Pen);
+    public static PenStyle DefaultPen { get; } = new(0xFF000000, 4, PenKind.Pen);
 
     public static PenStyle DefaultHighlighter { get; } = new(0xFFFACC15, 6, PenKind.Highlighter);
 

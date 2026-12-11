@@ -18,7 +18,7 @@ itself. Do not run it to “release” anything.
 | Ship a VS Code extension update | Bump `version` in `vscode/sqlbi-whiteboard/package.json` in a pull request and merge. The **Publish VS Code extension** Action publishes `sqlbi.sqlbi-whiteboard` if that version is not already on the Marketplace. To retry: Actions → **Publish VS Code extension** → **Run workflow**. |
 | Update whiteboard.sqlbi.com | Merge a change under `site/`. The **Publish site** Action deploys, writing the landing page in every language of `site/i18n` on the way. To retry: Actions → **Publish site** → **Run workflow**. |
 | Rebuild brand assets | Run `scripts/build-assets.ps1` locally. Only when the artwork changes. |
-| Build a Store MSIX | `scripts/build-installer.ps1` already writes `SQLBI.Whiteboard.<version>.x64.msix`. To pack only: `scripts/build-msix.ps1`. Identity version is `VersionPrefix.0`. |
+| Build a Store MSIX | `scripts/build-installer.ps1` already writes `Ostraboard.<version>.x64.msix`. To pack only: `scripts/build-msix.ps1`. Identity version is `VersionPrefix.0`. |
 | Submit to the Store | Nothing. Approving the **Release** stage also runs the **Store** stage, which submits that run's MSIX. To skip it for one run, clear **Submit the released MSIX to the Microsoft Store** in **Run pipeline**. Listing text is still by hand: `installer/msix/STORE-LISTING.md`. |
 
 The three GitHub Actions live under **Actions** in this repository. Their names are
@@ -59,9 +59,9 @@ Two download channels, and they are separate products so both can be installed a
 
 | | Released | Pre-release |
 | --- | --- | --- |
-| Product name | SQLBI Whiteboard | SQLBI Whiteboard (Dev) |
-| Install folder | `…\SQLBI\Whiteboard` | `…\SQLBI\Whiteboard Dev` |
-| Settings | `%APPDATA%\SQLBI\Whiteboard` | `%APPDATA%\SQLBI\Whiteboard Dev` |
+| Product name | Ostraboard | Ostraboard (Dev) |
+| Install folder | `…\Ben Lovely\Ostraboard` | `…\Ben Lovely\Ostraboard Dev` |
+| Settings | `%APPDATA%\Ostraboard` | `%APPDATA%\Ostraboard Dev` |
 | Registers `.wboard` and `.wimport` | yes | no |
 | Marker file | none | `channel.txt` beside the executable |
 | Published as | GitHub Release | GitHub prerelease |
@@ -439,7 +439,7 @@ Three things about it are deliberate:
 
 - **It takes the MSIX from the `drop-x64-true` artifact by name.** Both matrix jobs pack a
   released-channel MSIX and `build-msix.ps1` names them identically —
-  `SQLBI.Whiteboard.<version>.x64.msix` carries no flavour — so a recursive search of the
+  `Ostraboard.<version>.x64.msix` carries no flavour — so a recursive search of the
   workspace could just as easily submit the framework-dependent package, which needs a .NET
   runtime the Store cannot assume. Naming the artifact makes that unreachable, and the stage
   fails rather than guessing if the count is not exactly one.

@@ -254,6 +254,8 @@ public partial class MainWindow : Window
     private double _penInkSpeed;
     private int _penInkWeightless;
     private PenStyle _penStyle = InkPalettes.DefaultPen;
+    private readonly SolidColorBrush _pointerTipBrush = new(Colors.Black);
+    private Point? _lastPointerTipRootPosition;
     private PointerAction _stylusAction;
     private PointerAction _mouseAction;
     private bool _mouseToolBorrowed;
@@ -513,6 +515,8 @@ public partial class MainWindow : Window
         SceneSurface.Configure(_document, _camera);
         SceneSurface.LiveViewImageSourceProvider = GetLiveViewImageSource;
         InkSurface.Cursor = Cursors.Arrow;
+        PointerDot.Fill = _pointerTipBrush;
+        PointerHighlighterTip.Fill = _pointerTipBrush;
         _settings = settings;
         _applicationIsActive = Application.Current.Windows.Cast<Window>().Any(window => window.IsActive);
         Application.Current.Activated += Application_Activated;
@@ -2161,7 +2165,7 @@ public partial class MainWindow : Window
         {
             // What a click would erase is a patch of board rather than a point,
             // so the patch is shown in place of the arrow.
-            PointerDot.Visibility = Visibility.Collapsed;
+            HidePointerTipShape();
             ShowEraserHint(onRoot);
             InkSurface.Cursor = Cursors.None;
         }
@@ -2734,6 +2738,7 @@ public partial class MainWindow : Window
         UpdateLabelEditorOverlay();
         UpdateSelectionPropertyBar();
         UpdateZoomReadout();
+        RefreshPointerTipAtLastPosition();
     }
 
     private void ZoomOutButton_Click(object sender, RoutedEventArgs e) => StepZoom(-1);
@@ -3793,7 +3798,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Ctrl+A highlights every ink stroke, including strokes linked to a container.
+    /// Ctrl+Shift+A highlights every ink stroke, including strokes linked to a container.
     /// </summary>
     private void SelectAllInk()
     {
@@ -3806,7 +3811,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Ctrl+Shift+A highlights every object on the board except frames.
+    /// Ctrl+A highlights every object on the board except frames.
     /// </summary>
     private void SelectAllBoardContent()
     {
@@ -6853,6 +6858,8 @@ public partial class MainWindow : Window
         {
             RebuildInkOptions();
         }
+
+        RefreshPointerTipAtLastPosition();
     }
 
     private void RebuildInkOptions()
@@ -11026,11 +11033,11 @@ public partial class MainWindow : Window
         {
             if (shiftDown)
             {
-                SelectAllBoardContent();
+                SelectAllInk();
             }
             else
             {
-                SelectAllInk();
+                SelectAllBoardContent();
             }
 
             e.Handled = true;
@@ -11575,7 +11582,7 @@ public partial class MainWindow : Window
         {
             // What a tap would erase is a patch of board, so the pointer shows
             // the patch, because a dot would not show how far the eraser reaches.
-            PointerDot.Visibility = Visibility.Collapsed;
+            HidePointerTipShape();
             LaserTrail.EndHover();
             ShowEraserHint(rootPosition);
         }
@@ -11585,7 +11592,7 @@ public partial class MainWindow : Window
             // hover drives the trail surface rather than the plain hover dot.
             // HidePointerDot is not used here, because it would end the hover the
             // trail surface is about to take over.
-            PointerDot.Visibility = Visibility.Collapsed;
+            HidePointerTipShape();
             LaserTrail.Hover(RootGrid.TranslatePoint(rootPosition, LaserTrail));
         }
         else
@@ -11618,9 +11625,87 @@ public partial class MainWindow : Window
             return;
         }
 
-        PointerDotTransform.X = position.X - (PointerDot.Width / 2);
-        PointerDotTransform.Y = position.Y - (PointerDot.Height / 2);
-        PointerDot.Visibility = Visibility.Visible;
+        if (EffectiveTool is not (BoardTool.Pen or BoardTool.Highlighter or BoardTool.Calligraphy))
+        {
+            HidePointerTipShape();
+            return;
+        }
+
+        _lastPointerTipRootPosition = position;
+        var (width, height, isRectangle) = PointerTipScreenSize(_penStyle, _camera.Zoom);
+        _pointerTipBrush.Color = PointerTipColor(_penStyle);
+
+        if (isRectangle)
+        {
+            PointerDot.Visibility = Visibility.Collapsed;
+            PointerHighlighterTip.Width = width;
+            PointerHighlighterTip.Height = height;
+            PointerHighlighterTipTransform.X = position.X - (width / 2);
+            PointerHighlighterTipTransform.Y = position.Y - (height / 2);
+            PointerHighlighterTip.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            PointerHighlighterTip.Visibility = Visibility.Collapsed;
+            PointerDot.Width = width;
+            PointerDot.Height = height;
+            PointerDotTransform.X = position.X - (width / 2);
+            PointerDotTransform.Y = position.Y - (height / 2);
+            PointerDot.Visibility = Visibility.Visible;
+        }
+    }
+
+    private void RefreshPointerTipAtLastPosition()
+    {
+        if (_penInContact ||
+            _lastPointerTipRootPosition is not Point position ||
+            EffectiveTool is not (BoardTool.Pen or BoardTool.Highlighter or BoardTool.Calligraphy) ||
+            (PointerDot.Visibility != Visibility.Visible &&
+             PointerHighlighterTip.Visibility != Visibility.Visible))
+        {
+            return;
+        }
+
+        ShowPointerDot(position);
+    }
+
+    private static Color PointerTipColor(PenStyle style) =>
+        Color.FromArgb(
+            (byte)(style.Argb >> 24),
+            (byte)(style.Argb >> 16),
+            (byte)(style.Argb >> 8),
+            (byte)style.Argb);
+
+    private static (double width, double height, bool rectangle) PointerTipScreenSize(PenStyle style, double zoom)
+    {
+        var width = Math.Max(0.1, style.Thickness * zoom);
+        var height = width;
+        var rectangle = false;
+        switch (style.Kind)
+        {
+            case PenKind.Highlighter:
+                width *= PenStyleMetrics.HighlighterTipWidthFactor;
+                height *= PenStyleMetrics.HighlighterTipHeightFactor;
+                rectangle = true;
+                break;
+            case PenKind.Calligraphy:
+                width *= 3;
+                height *= 0.65;
+                break;
+            default:
+                const double minimumDot = 6;
+                width = Math.Max(width, minimumDot);
+                height = Math.Max(height, minimumDot);
+                break;
+        }
+
+        return (width, height, rectangle);
+    }
+
+    private void HidePointerTipShape()
+    {
+        PointerDot.Visibility = Visibility.Collapsed;
+        PointerHighlighterTip.Visibility = Visibility.Collapsed;
     }
 
     // Every path that means "the pen is no longer over the board" comes through
@@ -11628,7 +11713,8 @@ public partial class MainWindow : Window
     // rather than at each of those call sites.
     private void HidePointerDot()
     {
-        PointerDot.Visibility = Visibility.Collapsed;
+        HidePointerTipShape();
+        _lastPointerTipRootPosition = null;
         LaserTrail.EndHover();
         HideEraserHint();
         _hoverWatch.Stop();

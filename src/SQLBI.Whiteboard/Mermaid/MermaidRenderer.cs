@@ -99,7 +99,7 @@ internal sealed class MermaidRenderer(
         if (_controller is not null) return;
         var profile = profileDirectory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SQLBI", "Whiteboard", "Mermaid");
+            "Ostraboard", "Mermaid");
         _environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile)
             .WaitAsync(TimeSpan.FromSeconds(20), _lifetime.Token);
         _lifetime.Token.ThrowIfCancellationRequested();

@@ -561,7 +561,7 @@ request, as PR 7 did.
 
 Settled with the maintainer on 18 September 2026. An implementer does not reopen these.
 
-1. **Select all.** Ctrl+A selects everything an area can take; **Ctrl+Shift+A** selects the
+1. **Select all.** Ctrl+A selects everything on the board except frames; **Ctrl+Shift+A** selects the
    ink strokes only. Ctrl+S stays Save.
 2. **The long press** on Select is **600 ms**, the Windows touch long-press, and a second
    tap on the already-active Select button also switches Rectangle and Lasso.

@@ -152,9 +152,9 @@ public sealed partial class MicrosoftWhiteboardExport
     }
 
     /// <summary>
-    /// Microsoft's highlighter tip is w wide and h tall, and the tip here is 4t wide
-    /// and 2t tall, so a horizontal run matches at t = h / 2 and a vertical one at
-    /// t = w / 4. A band across a run at any angle is as wide as the tip reaches
+    /// Microsoft's highlighter tip is w wide and h tall, and the tip here is 2t wide
+    /// and 4t tall, so a horizontal run matches at t = h / 4 and a vertical one at
+    /// t = w / 2. A band across a run at any angle is as wide as the tip reaches
     /// across it, and t is the value that makes the two bands agree best over the
     /// stroke's length, by least squares. Directions are taken over runs at least one
     /// tip wide, because a hand-drawn horizontal line is made of tiny steps and some
@@ -185,7 +185,8 @@ public sealed partial class MicrosoftWhiteboardExport
 
             var across = Math.Abs(dy) / length;
             var along = Math.Abs(dx) / length;
-            var here = (4 * across) + (2 * along);
+            var here = (PenStyleMetrics.HighlighterTipWidthFactor * across) +
+                (PenStyleMetrics.HighlighterTipHeightFactor * along);
             var there = (w * across) + (h * along);
             product += length * here * there;
             square += length * here * here;

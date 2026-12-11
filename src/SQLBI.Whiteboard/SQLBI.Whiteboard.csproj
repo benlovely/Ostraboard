@@ -11,7 +11,7 @@
       publish measured 207 MB without it and 252 MB with it.
     -->
     <PublishReadyToRun>true</PublishReadyToRun>
-    <AssemblyName>SQLBI.Whiteboard</AssemblyName>
+    <AssemblyName>Ostraboard</AssemblyName>
     <RootNamespace>SQLBI.Whiteboard</RootNamespace>
     <AssemblyTitle>Ostraboard</AssemblyTitle>
     <Product>Ostraboard</Product>

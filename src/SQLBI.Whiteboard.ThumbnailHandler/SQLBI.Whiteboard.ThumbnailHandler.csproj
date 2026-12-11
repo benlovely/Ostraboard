@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <AssemblyName>SQLBI.Whiteboard.ThumbnailHandler</AssemblyName>
+    <AssemblyName>Ostraboard.ThumbnailHandler</AssemblyName>
     <RootNamespace>SQLBI.Whiteboard.ThumbnailHandler</RootNamespace>
     <AssemblyTitle>Ostraboard Thumbnail Handler</AssemblyTitle>
     <Product>Ostraboard</Product>

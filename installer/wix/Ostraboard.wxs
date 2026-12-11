@@ -14,7 +14,7 @@
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
 
   <?define AppName = "Ostraboard" ?>
-  <?define AppExecutableName = "SQLBI.Whiteboard.exe" ?>
+  <?define AppExecutableName = "Ostraboard.exe" ?>
   <?define AppManufacturer = "Ben Lovely" ?>
   <?define AppInstallFolder = "Ben Lovely" ?>
   <?define AppInstallSubfolder = "Ostraboard" ?>
@@ -25,7 +25,7 @@
   <?define ImportProgId = "Ostraboard.Import" ?>
   <?define ThumbnailClsid = "7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715" ?>
   <?define ThumbnailHandlerCategory = "e357fccd-a995-4576-b01f-234630154e96" ?>
-  <?define ThumbnailHandlerFile = "SQLBI.Whiteboard.ThumbnailHandler.dll" ?>
+  <?define ThumbnailHandlerFile = "Ostraboard.ThumbnailHandler.dll" ?>
 
   <!--
     The pre-release channel is a separate product: its own UpgradeCodes, name, install
@@ -177,7 +177,7 @@
               Id="$(var.BoardProgId)"
               Description="!(loc.BoardFileTypeDescription)"
               Icon="DocumentIcon">
-            <Extension Id="$(var.BoardExtension)" ContentType="application/vnd.sqlbi.whiteboard">
+            <Extension Id="$(var.BoardExtension)" ContentType="application/vnd.ostraboard">
               <Verb
                   Id="open"
                   Command="!(loc.BoardOpenVerb)"

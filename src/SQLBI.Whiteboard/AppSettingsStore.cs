@@ -7,7 +7,6 @@ internal static class AppSettingsStore
 {
     public static string FilePath { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "SQLBI",
         AppChannel.SettingsFolderName,
         "settings.json");
 

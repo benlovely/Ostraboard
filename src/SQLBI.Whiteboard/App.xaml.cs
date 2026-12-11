@@ -12,8 +12,14 @@ public partial class App : Application
 
     internal static CultureInfo DocumentTextCulture { get; private set; } = CultureInfo.CurrentUICulture;
 
-    public App() : this(AppSettingsStore.Load(), CultureInfo.CurrentUICulture)
+    public App() : this(LoadSettings(), CultureInfo.CurrentUICulture)
     {
+    }
+
+    private static AppSettings LoadSettings()
+    {
+        AppDataMigration.MigrateIfNeeded();
+        return AppSettingsStore.Load();
     }
 
     internal App(AppSettings settings, CultureInfo systemUiCulture)

@@ -79,9 +79,13 @@ public readonly record struct PenStyle(
 
 public static class PenStyleMetrics
 {
+    public const double HighlighterTipWidthFactor = 2;
+    public const double HighlighterTipHeightFactor = 4;
+
     public static double MaximumThickness(PenStyle style) => style.Kind switch
     {
-        PenKind.Highlighter => style.Thickness * 4,
+        PenKind.Highlighter => style.Thickness *
+            Math.Max(HighlighterTipWidthFactor, HighlighterTipHeightFactor),
         PenKind.Calligraphy => style.Thickness * 3,
         _ => style.Thickness,
     };

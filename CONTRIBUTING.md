@@ -1,5 +1,9 @@
 # Contributing
 
+**Ostraboard** is the product name and the shipped executable (`Ostraboard.exe`). The
+solution and C# projects still use the upstream `SQLBI.Whiteboard.*` names until a full
+source rename is done; user-visible strings and installers should say Ostraboard.
+
 This file is the working agreement for everyone changing this repository, whether they are
 typing the code themselves or directing a coding agent. It is deliberately tool-agnostic.
 

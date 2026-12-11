@@ -4,6 +4,7 @@ using PdfSharp.Drawing;
 using PdfSharp.Fonts;
 using PdfSharp.Pdf;
 using SQLBI.Whiteboard.Core.Geometry;
+using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard.Export;
@@ -725,7 +726,10 @@ public static class PdfDocumentWriter
         switch (stroke.Kind)
         {
             case SlideStrokeKind.Highlighter:
-                return Rectangle(point, 4 * stroke.Thickness, 2 * stroke.Thickness);
+                return Rectangle(
+                    point,
+                    PenStyleMetrics.HighlighterTipWidthFactor * stroke.Thickness,
+                    PenStyleMetrics.HighlighterTipHeightFactor * stroke.Thickness);
             case SlideStrokeKind.Calligraphy:
                 return Rectangle(point, 0.65 * pressed, 3 * pressed);
             default:

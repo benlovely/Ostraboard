@@ -1012,14 +1012,14 @@ Assert(
         new uint[] { 0xFFFACC15, 0xFFF472B6, 0xFF38BDF8, 0xFF2DD4BF }),
     "Highlighter palette should use the published light hex values.");
 Assert(
-    InkPalettes.DefaultPen is { Argb: 0xFFE64B3D, Thickness: 4, Kind: PenKind.Pen },
-    "Pen should default to vermillion at size 4.");
+    InkPalettes.DefaultPen is { Argb: 0xFF000000, Thickness: 4, Kind: PenKind.Pen },
+    "Pen should default to black at size 4.");
 Assert(
     InkPalettes.DefaultHighlighter is { Argb: 0xFFFACC15, Thickness: 6, Kind: PenKind.Highlighter },
     "Highlighter should default to yellow at size 6.");
 Assert(
     InkPalettes.Normalize(new InkToolSettings { Argb = 0xFFDC2626, Thickness = 5 }, PenKind.Pen)
-        is { Argb: 0xFFE64B3D, Thickness: 4 },
+        is { Argb: 0xFF000000, Thickness: 4 },
     "Unknown pen colors and sizes should snap to the pen default.");
 
 var defaultSettings = AppSettingsSerializer.Parse(string.Empty);
@@ -1049,8 +1049,8 @@ Assert(
     defaultSettings.ToolbarPlacement == ToolbarPlacement.BottomCenter,
     "Missing settings should default the toolbar to bottom-center.");
 Assert(
-    defaultSettings.CalligraphyAccess == CalligraphyAccess.SizeRow,
-    "Missing settings should default the toolbar to icons beside the size chips.");
+    defaultSettings.CalligraphyAccess == CalligraphyAccess.Chevron,
+    "Missing settings should default the toolbar to chevron on the pen button.");
 Assert(
     defaultSettings.Pen.Argb == InkPalettes.DefaultPen.Argb &&
     defaultSettings.Highlighter.Thickness == 6,
@@ -1120,8 +1120,8 @@ Assert(
     "Settings JSON should round-trip toolbar placement, calligraphy access, and per-tool ink.");
 Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Sideways\" }").CalligraphyAccess ==
-    CalligraphyAccess.SizeRow,
-    "Unknown toolbar layouts should fall back to icons beside the size chips.");
+    CalligraphyAccess.Chevron,
+    "Unknown toolbar layouts should fall back to chevron on the pen button.");
 Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Chevron\" }").CalligraphyAccess ==
     CalligraphyAccess.Chevron,
@@ -4214,7 +4214,7 @@ Assert(
     Assert(
         AppSettingsSerializer.Parse("{ }").Connector is
         {
-            Argb: 0xFFE64B3D,
+            Argb: 0xFF000000,
             Thickness: 4,
             Kind: ConnectorKind.Arrow,
             AutoRoute: false,
@@ -4222,7 +4222,7 @@ Assert(
         "A file that says nothing about connectors draws the next one as a Fixed arrow in the pen's colour.");
     Assert(
         AppSettingsSerializer.Parse("{ \"connector\": { \"argb\": 123, \"thickness\": 99, \"kind\": 42 } }")
-            .Connector is { Argb: 0xFFE64B3D, Thickness: 4, Kind: ConnectorKind.Arrow },
+            .Connector is { Argb: 0xFF000000, Thickness: 4, Kind: ConnectorKind.Arrow },
         "A connector default that is not one of the choices normalizes back to one that is.");
 }
 
@@ -4483,7 +4483,7 @@ Assert(
             .Select(item => item.Id)
             .ToHashSet()
             .SetEquals(new[] { allPicture.Id, allShape.Id, allText.Id, allStroke.Id }),
-        "Ctrl+Shift+A selects board content and loose ink, but not frames.");
+        "Ctrl+A selects board content and loose ink, but not frames.");
     Assert(
         allBoard.AllSelectable().All(item => item is not FrameBoardObject),
         "A frame is no more taken by select-all than by a band drawn over it.");

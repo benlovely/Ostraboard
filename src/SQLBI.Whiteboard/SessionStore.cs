@@ -38,7 +38,6 @@ internal sealed class SessionStore : IDisposable
 
     public static string FolderPath { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "SQLBI",
         AppChannel.SettingsFolderName,
         "sessions");
 

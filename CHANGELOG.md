@@ -1,21 +1,64 @@
 # What's new
 
-What a released version gives you that the one before it did not, written for the person
-deciding whether to upgrade rather than for the person who wrote the code.
-
-This file is the source for both the [What's new page](https://whiteboard.sqlbi.com/changelog.html)
-and the notes on each GitHub release, so it is written once and read in both places. Only
-released versions appear. Pre-release **Dev** builds are published continuously from `main`
-and are not listed here; their commit history is on GitHub. Nor are the releases before
-1.0.0, which built the application up to its first stable version and are on
-[GitHub Releases](https://github.com/sql-bi/SQLBI-Whiteboard/releases) with their own notes.
+What each **Ostraboard** release gives you that the one before it did not. This fork began
+from [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0; earlier SQLBI release notes
+remain on [GitHub Releases](https://github.com/sql-bi/SQLBI-Whiteboard/releases).
 
 **Adding an entry.** One `## <version> - <date>` heading, then one `###` heading per thing a
-person would notice, each with a sentence or two saying what changed and what it is for. A
-release with nothing worth noticing still needs an entry — say that it is a fix and what
-broke. The heading is parsed by `scripts/release-notes.ps1`, so keep its shape; the prose
-under it is ordinary Markdown, and the renderer handles paragraphs, lists, links, `code`
-and **bold**.
+person would notice. The heading shape is parsed by `scripts/release-notes.ps1`.
+
+## 2.0.0 - 10 December 2026
+
+First **Ostraboard** release. Forked from SQLBI Whiteboard 1.8.0, maintained by Ben Lovely.
+The executable is `Ostraboard.exe`; settings and recovery files live under
+`%APPDATA%\Ostraboard` (and `%APPDATA%\Ostraboard Dev` for the pre-release channel). On first
+launch, data is moved automatically from the old `%APPDATA%\SQLBI\Whiteboard` layout if present.
+
+### Eraser
+The eraser removes only ink under the cursor instead of deleting entire strokes. A dashed circle
+shows the erase area. While the pen is down, fast straight-line motion can grow the circle up
+to six times the default size; growth is held across direction changes and only resets after
+one second idle or when you lift the pen. Hovering keeps the smallest size.
+
+### Toolbar, pen colors, and defaults
+Pen color order is black, red, blue, green, grey, orange, purple. Blue is `#0070C0`; grey is
+`#D9D9D9`. Default background grid is on (dots). Default toolbar is bottom center, **Chevron
+on the Pen button**. Laser pointer hold is **Each stroke separately** with a **1.25 s**
+trail. Calligraphy can be hidden from Preferences (off by default). Pan appears on the toolbar
+only when enabled in Preferences (off by default), not when mouse drawing is turned on. Area
+selection defaults to **Only objects fully inside**. Pasted text uses **Plain text** only;
+other snippet formats were removed from the product.
+
+### Canvas zoom
+A compact grey control in the bottom-right shows zoom percentage with − and + magnifying-glass
+buttons. Default is 100% at the middle of the range (capped at 300%). The scroll wheel snaps
+near 100% so it is easy to return to actual size.
+
+### Text tool
+Text moved beside Pen and Highlighter on the toolbar and left the Insert strip. One object
+serves for editing and display: transparent background, dotted outline and resize handles only
+while editing, Arial default, black default text, word wrap in real time, and **Medium** size
+(32 px) on new boxes. Bold, italic, underline, color, font, and size apply to the current
+selection. Size presets are Small (20), Medium (32), Large (48), and Extra Large (68). After
+placing a box, the tool returns to Select; clicking the canvas does not open another box.
+The select tool icon is an outline arrow similar to the Windows pointer.
+
+### Selection and ink
+Individual ink strokes are no longer selectable or boxed in blue. **Ctrl+A** selects
+everything on the board (objects and ink); **Ctrl+Shift+A** selects all ink only. Insert palette width
+matches the toolbar icon row (two rows instead of four). On the dual palette layout, Insert
+and text/eraser icons were rearranged; a side rail holds select, pan, and eraser.
+
+### Input and features turned off
+Mouse drawing is always on with no first-run prompt. The freehand lasso and its preferences
+entry are hidden. Automatic update checks are off and cannot be enabled until an Ostraboard
+release feed exists.
+
+### Branding and install
+Product name **Ostraboard**, version **2.0.0**, copyright **Ben Lovely**, contact
+[benlovely@gmail.com](mailto:benlovely@gmail.com) on About, with acknowledgment of the SQLBI
+Whiteboard 1.8.0 fork. Installers and portable packages are named `Ostraboard.*` and install
+under `Ben Lovely\Ostraboard`.
 
 ## 1.8.0 - 5 December 2026
 

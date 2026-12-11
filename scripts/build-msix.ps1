@@ -58,8 +58,8 @@ if ([string]::IsNullOrWhiteSpace($OutputFolder)) {
     $OutputFolder = Join-Path $repoRoot 'artifacts/installer'
 }
 
-$exe = Join-Path $PublishFolder 'SQLBI.Whiteboard.exe'
-$handler = Join-Path $PublishFolder 'SQLBI.Whiteboard.ThumbnailHandler.dll'
+$exe = Join-Path $PublishFolder 'Ostraboard.exe'
+$handler = Join-Path $PublishFolder 'Ostraboard.ThumbnailHandler.dll'
 if (-not (Test-Path $exe)) { throw "Published executable not found: $exe" }
 if (-not (Test-Path $handler)) { throw "Thumbnail handler not found: $handler" }
 if (-not (Test-Path (Join-Path $assets 'StoreLogo.png'))) {

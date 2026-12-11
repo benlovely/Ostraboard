@@ -77,7 +77,7 @@ if ($skipPublish) {
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
 }
 
-$thumbnailDll = Join-Path $publishFolder 'SQLBI.Whiteboard.ThumbnailHandler.dll'
+$thumbnailDll = Join-Path $publishFolder 'Ostraboard.ThumbnailHandler.dll'
 if (-not (Test-Path $thumbnailDll)) {
     $thumbnailProject = Join-Path $repoRoot 'src\SQLBI.Whiteboard.ThumbnailHandler\SQLBI.Whiteboard.ThumbnailHandler.csproj'
     Write-Host "==> dotnet publish thumbnail handler (Native AOT in-proc)" -ForegroundColor Cyan
@@ -94,7 +94,7 @@ if (-not (Test-Path $thumbnailDll)) {
         -p:DebugType=none `
         --nologo
     if ($LASTEXITCODE -ne 0) { throw "Thumbnail handler publish failed with exit code $LASTEXITCODE" }
-    Copy-Item (Join-Path $thumbnailOut 'SQLBI.Whiteboard.ThumbnailHandler.dll') $publishFolder -Force
+    Copy-Item (Join-Path $thumbnailOut 'Ostraboard.ThumbnailHandler.dll') $publishFolder -Force
 }
 
 Write-Host '==> Restoring the WiX tool' -ForegroundColor Cyan

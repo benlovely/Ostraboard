@@ -9,26 +9,33 @@ How the project is developed and shipped is documented separately:
 [docs/release-management.md](docs/release-management.md) for the process, and
 [docs/decisions.md](docs/decisions.md) for the choices behind it.
 
+**Ostraboard 2.0.0** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
+touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
+SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
+zoom control, a reworked text tool on the pen toolbar, revised toolbar layouts and defaults,
+mouse drawing always on, lasso hidden, ink no longer individually selectable, and
+**Ostraboard** branding (`Ostraboard.exe`, settings in `%APPDATA%\Ostraboard`). The About
+dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
+
 ## Included in the application
 
 - Low-latency, pressure-aware wet ink, including rear-eraser detection on any pen that reports it
-- A normal cursor for physical mouse input, and a pen-hover indicator that shows what a tap would do: the laser with its halo and speed trail, a dashed square around what the eraser would clear, and a high-contrast dot for everything else. All of them disappear on contact
-- Optional mouse drawing (default when Windows reports neither a pen tablet nor a touchscreen): the left button uses the current tool, Ctrl and the left button move and resize a container, and Eraser and Pan appear on the toolbar. A mouse reports no pressure, so ink is drawn at an even width and Calligraphy is the one tool that still varies, because its width comes from speed. Nothing about the pen changes when it is on. With it off, picking a tool from the toolbar with the mouse offers to turn it on, once a session
+- A normal cursor for physical mouse input, and a pen-hover indicator that shows what a tap would do: the laser with its halo and speed trail, a dashed circle around what the eraser would clear, the current pen or calligraphy color in a dot sized to the stroke, and a rectangular highlighter tip in the selected highlighter color. All of them disappear on contact
+- Mouse drawing is always on: the left button uses the current tool, and Ctrl and the left button move and resize a container. Eraser is on the toolbar; Pan appears only when enabled in Preferences. A mouse reports no pressure, so ink is drawn at an even width and Calligraphy is the one tool that still varies, because its width comes from speed. Nothing about the pen path changes
 - Touch panning and two-finger pinch zoom
 - Optional finger drawing (default when no pen is detected): one finger uses the current tool, two fingers still pan and pinch-zoom, and Eraser and Pan appear on the toolbar
 - A notice at startup when Windows reports neither a pen tablet nor a touchscreen, saying which pointing device the session is drawing with and what a pen would add. Dismissable from the notice itself or from Preferences, since the tablet list Windows reports can miss a pen that has never been in range
 - Basic palm rejection: touch navigation is suspended when the pen makes contact
-- Mouse-wheel zoom, middle-button or temporary Space-key panning, and H for the Pan tool
-- Whole-stroke erasing
+- Mouse-wheel zoom (with a bottom-right percentage control and ± buttons), middle-button or temporary Space-key panning, and H for the Pan tool
+- Partial erasing under a dashed-circle cursor; size can grow with fast pen motion while the pen is down
 - PNG, JPEG, BMP, GIF, and SVG import, clipboard bitmap paste, and Explorer drag-and-drop of images, text files, `.wimport` recipes, PowerPoint decks, and Microsoft Whiteboard exports
 - PowerPoint decks imported as one picture per slide through PowerPoint from Microsoft 365: SVG, or PNG for a slide whose fonts are not installed, placed in one row per section, with an optional frame around each slide. **File → Open** creates a new board from the deck; **File → Import** and drag-and-drop add it below the board's content
 - Boards exported from Microsoft Whiteboard as a `.zip` imported with their ink, pictures, shapes, sticky notes, text, lists, tables, connectors, links, and comments, and the pen's varying width kept. **File → Open** creates a new board from the export; **File → Import** and drag-and-drop add it below the board's content. [docs/microsoft-whiteboard-import.md](docs/microsoft-whiteboard-import.md) lists what is not carried over
 - SVG is stored as its markup and redrawn as vectors at every zoom and resize. Pasting SVG markup that was copied as text — the output of a DAX SVG measure, for instance — creates a picture, and copying an SVG container puts both the markup and a bitmap on the clipboard. Text set in a Microsoft 365 font such as Aptos is drawn in that font when Office has it on the machine
 - Image selection, movement, resizing, and deletion
-- Text containers created by pasting plain text, with display and in-place edit modes
-- Seventeen text-container types: fifteen languages with live syntax highlighting, plus Prompt and Markdown with Mermaid diagrams, and local F6 formatting for DAX, SQL Server, and KQL
+- Text containers created by pasting plain text, with in-place edit and resize modes
 - An **Insert** tab with nine shapes drawn by dragging, with outline color, fill, line thickness, and text of their own in ten fonts; three connectors that bind wherever an end is dropped on a shape or a container, follow it, and can be drawn from the four arrows on a selected shape; and text labels typed on the board. A shape or a label turns to any angle by its handle, and the pin at the end of the row makes it a palette you can move
-- Selection by area: drag with Select for a rectangle, or hold Select for a freehand outline. Ctrl+A takes everything and Ctrl+Shift+A the ink alone, and the **…** on the selection offers Delete, Copy, Duplicate, and the four depth commands. Ink is taken too, and everything the area takes moves, resizes, recolors, reorders, and deletes as one
+- Selection by area: drag with Select for a rectangle. Ctrl+A selects the whole board; Ctrl+Shift+A selects all ink strokes. Individual strokes are not hover-selected or boxed. The **…** on the selection offers Delete, Copy, Duplicate, and the four depth commands for what the area takes
 - An optional background grid, Lines or Dots, whose spacing is fixed in board pixels and coarsens as the zoom goes out. It is drawn on screen only and never appears in an export or a preview
 - Containers automatically carry strokes that touch only that container when moved or resized
 - LiveView containers for GPU-backed capture of an application window or display, with freeze/resume and saved last-frame previews
@@ -37,10 +44,10 @@ How the project is developed and shipped is documented separately:
 - Versioned ZIP-based `.wboard` documents with an embedded `preview.png`. Explorer shows that picture as the file thumbnail in the released install. The VS Code extension in `vscode/sqlbi-whiteboard` opens the same picture instead of the ZIP.
 - Markdown `.wimport` recipes that build image and text containers from headings
 - **File → Export** to PowerPoint or PDF: the board is cut into areas where it is empty, one slide or page per area, with an overview first. A deck carries the text containers in the speaker notes, or, as Editable slides, puts images and text containers on the slide as objects with the ink over them; a PDF has a bookmark per page, can put the whole board on one page to zoom into, and as Vector pages carries the ink as paths and the text as selectable text. The dialog shows the areas numbered on the board and updates as the settings change. **View → Frame** draws a slide on the board by hand: whatever sits inside a frame is that slide, and the rest of the board is cut automatically. [docs/export.md](docs/export.md) explains how areas are chosen
-- An intentionally small floating toolbar
+- An intentionally small and streamlined floating toolbar
 - A File / Edit / View / Insert / Help tab strip. Click a tab for a one-row command strip over the canvas
-- Preferences for the mode — Teaching, Design, or Custom, which says whether the design tools are there at all — the interface language, the startup monitor, full-screen start, full screen when idle, finger drawing, mouse drawing, the pen button, snippet format order, what an area selects and whether it extends to touching objects, the background grid, laser trail timing and weight, toolbar position and layout, Insert and Lasso on the toolbar, the Insert palette, what happens after inserting an object (Return to Select by default), keeping the Eraser on the toolbar for a pen that has no reverse end, and (except Store installs) a daily new-version check
-- About, with version and channel
+- Preferences for the mode — Teaching, Design, or Custom — interface language, startup monitor, full-screen behavior, finger drawing, the pen button, what an area selects, the background grid, laser trail timing, toolbar position and layout (including optional calligraphy and pan icons), Insert on the toolbar and palette width, and what happens after inserting an object. Automatic update checks are disabled in this fork until an Ostraboard release feed exists
+- About, with version and contact information.
 
 ## Build and run
 
@@ -73,27 +80,27 @@ selected with the `Channel` and `Scope` preprocessor variables:
 
 | Artifact | Installs to |
 | --- | --- |
-| `SQLBI.Whiteboard.<version>.x64.msi` | `Program Files\SQLBI\Whiteboard` |
-| `SQLBI.Whiteboard.<version>.x64-userinstaller.msi` | `%LOCALAPPDATA%\Programs\SQLBI\Whiteboard`, no elevation |
-| `SQLBI.Whiteboard.<version>.x64-dev.msi` | `Program Files\SQLBI\Whiteboard Dev` |
-| `SQLBI.Whiteboard.<version>.x64-dev-userinstaller.msi` | `%LOCALAPPDATA%\Programs\SQLBI\Whiteboard Dev`, no elevation |
-| `SQLBI.Whiteboard.<version>.x64-portable.zip` | runs without installing |
-| `SQLBI.Whiteboard.<version>.x64-dev-portable.zip` | runs without installing, as the pre-release channel |
-| `SQLBI.Whiteboard.<version>.x64.msix` | unsigned Store package for the released channel. Identity version is `<version>.0`. The pipeline submits it to Partner Center after a release is promoted; the Store re-signs it. |
+| `Ostraboard.<version>.x64.msi` | `Program Files\Ben Lovely\Ostraboard` |
+| `Ostraboard.<version>.x64-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ben Lovely\Ostraboard`, no elevation |
+| `Ostraboard.<version>.x64-dev.msi` | `Program Files\Ben Lovely\Ostraboard Dev` |
+| `Ostraboard.<version>.x64-dev-userinstaller.msi` | `%LOCALAPPDATA%\Programs\Ben Lovely\Ostraboard Dev`, no elevation |
+| `Ostraboard.<version>.x64-portable.zip` | runs without installing |
+| `Ostraboard.<version>.x64-dev-portable.zip` | runs without installing, as the pre-release channel |
+| `Ostraboard.<version>.x64.msix` | unsigned Store package (display names rebranded; Partner Center identity may still differ) |
 
 ### Channels
 
 The released and pre-release channels are separate products, so a tester can keep both
 installed. They differ in three ways:
 
-- The pre-release channel installs under `Whiteboard Dev`, is named **SQLBI Whiteboard (Dev)**,
+- The pre-release channel installs under `Ostraboard Dev`, is named **Ostraboard (Dev)**,
   and carries its own `UpgradeCode`, so it never upgrades or replaces a released install.
 - Only the released channel registers the `.wboard` and `.wimport` file types. Uninstalling a
   pre-release build therefore cannot leave those associations broken.
-- The pre-release installer places a `channel.txt` beside the executable, and the pre-release
+- The pre-release installer places a `channel.txt` beside `Ostraboard.exe`, and the pre-release
   portable ZIP carries the same file. `AppChannel` reads it at startup to append `(Dev)` to
-  the window title and to keep settings in `%APPDATA%\SQLBI\Whiteboard Dev`, so the two
-  copies cannot overwrite each other's settings.
+  the window title and to keep settings in `%APPDATA%\Ostraboard Dev`, so the two copies
+  cannot overwrite each other's settings.
 
 Because the channel is detected at run time rather than compiled in, one build of the
 application serves both, and a tested binary can be promoted without being rebuilt.
@@ -120,17 +127,15 @@ social card are all generated from `src/SQLBI.Whiteboard/Assets/Ostraboard.svg` 
 `.\scripts\build-assets.ps1`. The generated files are committed, so that script only needs
 running when the artwork changes.
 
-`.azure/pipelines/build-whiteboard.yaml` performs the same build in Azure Pipelines and
-signs the binaries and both MSI packages with the SQLBI certificate held in Azure Key Vault.
-What to run for a pre-release, a full release, the VS Code extension, or the site is the
-opening section of [docs/release-management.md](docs/release-management.md).
+`.azure/pipelines/build-whiteboard.yaml` is still the upstream SQLBI signing pipeline;
+use it only if you ship through that infrastructure. Local builds use
+[docs/release-management.md](docs/release-management.md).
 
 ## Landing page
 
-`site/` is <https://whiteboard.sqlbi.com>: the download landing page plus the public
-guide, shortcuts, FAQ, compare, changelog, privacy, `.wimport` contract, and
-contribute/publish page. Styles live in `site/styles.css`. Pages are hand-authored
-HTML, not generated from this README.
+`site/` holds the SQLBI-era marketing site (HTML in `site/`, styles in `site/styles.css`).
+It has been partially rebranded to Ostraboard in copy; point deployment at your own host when
+you publish downloads.
 
 `.github/workflows/publish-site.yml` deploys it to GitHub Pages whenever `site/` changes on
 `main`. `site/CNAME` carries the custom domain so it survives each deployment. Asset paths
@@ -151,7 +156,8 @@ update check read. They are generated per deployment, not committed. The schema 
 
 ## Application
 
-`SQLBI.Whiteboard` is the WPF application project. It uses `InkCanvas` only for live finger
+The shipped program is **`Ostraboard.exe`**, built from the `SQLBI.Whiteboard` WPF project
+(source folders still use the upstream names). It uses `InkCanvas` only for live finger
 ink, and draws the live pen stroke itself from the pen's packets. Completed pressure strokes
 are converted into `SQLBI.Whiteboard.Core` world coordinates and rendered by the retained
 WPF scene layer.
@@ -188,14 +194,14 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | --- | --- |
 | Pen tip | Current tool; Pen is selected at startup |
 | Shift + pen tip | Hold Shift before starting a stroke to constrain it to horizontal or vertical at a uniform width. Releasing ends the constraint; a mid-stroke press is ignored |
-| Pen hover | Show the small red pointer dot and hide the arrow |
+| Pen hover | Show the ink-colored pointer preview (dot or highlighter rectangle) and hide the arrow |
 | Pen contact | Hide both the pointer dot and arrow |
 | Physical mouse movement | Show the normal arrow |
 | Left mouse | With Mouse drawing off, temporarily select/move/resize a container and return to the previous drawing tool on release. With it on, the current tool: ink, erase, select, pan, or the laser |
 | Ctrl + left mouse | Select/move/resize a container and return to the previous drawing tool — what the left button does on its own when Mouse drawing is off |
 | Double-click container | Center and fit the image, text, or LiveView to the canvas. With Mouse drawing on and an ink or eraser tool selected, hold Ctrl: two plain clicks are two strokes |
 | Double-click empty canvas | Center and fit all board content, or reset an empty board |
-| Pen eraser | Erase complete strokes. The upper side button erases too, because Windows reports it the same way as a pen turned round. A pen with neither reaches the Eraser through **Help → Preferences → Toolbar → Always show the Eraser** |
+| Pen eraser | Erase ink under the dashed circle. The upper side button erases too, because Windows reports it the same way as a pen turned round. A pen with neither reaches the Eraser through **Help → Preferences → Toolbar → Always show the Eraser** |
 | Pen barrel | Hold for Laser, or hold before starting a stroke for Straight line, as assigned in Preferences. Releasing ends the action; a mid-stroke press cannot start Straight line |
 | One finger | Pan. With Finger drawing on, uses the current tool instead |
 | Two fingers | Pan and pinch zoom. Cancels an in-progress finger stroke when Finger drawing is on |
@@ -220,7 +226,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Shift+F12 | Save As |
 | Ctrl+E | Export the board to PowerPoint or PDF |
 | Delete | Delete the selected container and its linked strokes |
-| Ctrl+A / Ctrl+Shift+A | Select everything an area could take, or the ink strokes only |
+| Ctrl+A / Ctrl+Shift+A | Select the whole board, or all ink strokes |
 | Edit > Clear strokes | Remove every ink stroke on the board, including strokes linked to containers, as one step that Undo restores. Letter S while the Edit strip is open |
 | Ctrl+D | Duplicate the selection 24 pixels down and to the right, and select the copy |
 | … on the property bar | Delete, Copy, Duplicate, and the four depth commands for whatever is selected |
@@ -228,7 +234,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | File / Edit / View / Insert / Help | Tab strip. Click a tab for a one-row command strip over the canvas. Click the canvas to hide it |
 | Insert tab | Alt+I: the nine shapes, the three connectors, and Text. The tool returns to Select after one object unless **After inserting an object** says to keep it |
 | Insert > Palette | Pin the Insert row into a floating palette that drags anywhere in the window and comes back where it was left. Letter P while the Insert strip is open, or **Preferences → Toolbar → Insert palette** |
-| Hold Select, or tap it again | Switch what a drag on empty canvas takes, between a rectangle and a freehand lasso. The hold is 600 ms; the button's glyph and its tooltip say which one is armed |
+| Select | Drag a rectangle on empty canvas (freehand lasso is not offered in Ostraboard) |
 | Rotation handle | The circle above a selected shape or label turns it to any angle; Shift snaps to 15°, and the property bar's two buttons step by 45° |
 | Connector arrows | Drag one of the four arrows on a selected shape to draw an arrow already bound to that side, and drop it on another shape to bind the far end |
 | View > Grid | Show or hide the background grid, in the style chosen in Preferences. Letter G while the View strip is open |

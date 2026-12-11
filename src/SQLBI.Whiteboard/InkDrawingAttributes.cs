@@ -19,8 +19,8 @@ internal static class InkDrawingAttributes
         switch (style.Kind)
         {
             case PenKind.Highlighter:
-                width *= 4;
-                height *= 2;
+                width *= PenStyleMetrics.HighlighterTipWidthFactor;
+                height *= PenStyleMetrics.HighlighterTipHeightFactor;
                 stylusTip = StylusTip.Rectangle;
                 ignorePressure = true;
                 isHighlighter = true;
