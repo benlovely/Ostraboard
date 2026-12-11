@@ -68,8 +68,8 @@ and text/eraser icons were rearranged; a side rail holds select, pan, and eraser
 
 ### Input and features turned off
 Mouse drawing is always on with no first-run prompt. The freehand lasso and its preferences
-entry are hidden. Automatic update checks are off and cannot be enabled until an Ostraboard
-release feed exists.
+entry are hidden. **Preferences → Updates → Check for new versions** compares against
+[GitHub releases](https://github.com/benlovely/Ostraboard/releases/) once a day (on by default).
 
 ### Branding
 Product name **Ostraboard**, version **2.0.0**, copyright **Ben Lovely**, contact

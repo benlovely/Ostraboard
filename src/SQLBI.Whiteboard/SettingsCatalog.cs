@@ -245,7 +245,7 @@ internal static class SettingsCatalog
 
     private static bool HiddenFromPreferences(AppSettings _) => false;
 
-    private static bool UpdatesOffered(AppSettings _) => false;
+    private static bool UpdatesOffered(AppSettings _) => !StorePackage.IsStoreInstall;
 
     public static IReadOnlyList<SettingDescriptor> All { get; } =
     [

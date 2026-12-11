@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using SQLBI.Whiteboard.Core.Updates;
 
 namespace SQLBI.Whiteboard;
@@ -17,24 +19,15 @@ internal static class UpdateCheckClient
 {
     public const string DownloadUrl = "https://github.com/benlovely/Ostraboard/releases/";
 
-    // The release manifests the download page and the winget submission already read,
-    // published beside the site by scripts/build-release-manifests.ps1. The same file is
-    // read because a second source for "what is the newest build" could disagree with it.
-    //
-    // The channel picks the file. A pre-release copy asks about pre-releases, which is the
-    // only sense in which it is up to date; a released copy asks about releases. The
-    // release-asset form of these files cannot serve the pre-release side at all, because
-    // releases/latest/download resolves only to the newest full release.
-    private static readonly string ManifestUrl =
-        AppChannel.Name is null
-            ? "https://whiteboard.sqlbi.com/stable.json"
-            : "https://whiteboard.sqlbi.com/dev.json";
+    private const string Repository = "benlovely/Ostraboard";
 
-    // Used when the site cannot be reached. It reports the newest full release whichever
-    // channel is asking, so for a pre-release copy it is only a lower bound. It is used
-    // anyway, because a slightly conservative result is better than a stale "up to date".
-    private const string LatestReleaseUrl =
-        "https://github.com/sql-bi/SQLBI-Whiteboard/releases/latest";
+    private static readonly Uri LatestReleasePage =
+        new($"https://github.com/{Repository}/releases/latest");
+
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+    };
 
     private static readonly HttpClient FollowRedirects = CreateClient(allowAutoRedirect: true);
 
@@ -44,10 +37,10 @@ internal static class UpdateCheckClient
         string? etag,
         CancellationToken cancellationToken)
     {
-        var fromManifest = await TryReadManifestAsync(etag, cancellationToken).ConfigureAwait(false);
-        if (fromManifest is not null)
+        var fromGitHub = await TryReadGitHubReleaseAsync(etag, cancellationToken).ConfigureAwait(false);
+        if (fromGitHub is not null)
         {
-            return fromManifest;
+            return fromGitHub;
         }
 
         var fromTag = await TryReadLatestTagAsync(cancellationToken).ConfigureAwait(false);
@@ -63,17 +56,22 @@ internal static class UpdateCheckClient
             AllowAutoRedirect = allowAutoRedirect,
         })
         {
-            Timeout = TimeSpan.FromSeconds(3),
+            Timeout = TimeSpan.FromSeconds(8),
         };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("Ostraboard/" + AppVersion.Informational);
+        client.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/vnd.github+json");
         return client;
     }
 
-    private static async Task<UpdateCheckResult?> TryReadManifestAsync(
+    private static async Task<UpdateCheckResult?> TryReadGitHubReleaseAsync(
         string? etag,
         CancellationToken cancellationToken)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Get, ManifestUrl);
+        var url = AppChannel.Name is null
+            ? $"https://api.github.com/repos/{Repository}/releases/latest"
+            : $"https://api.github.com/repos/{Repository}/releases?per_page=15";
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (!string.IsNullOrWhiteSpace(etag))
         {
             request.Headers.TryAddWithoutValidation("If-None-Match", etag);
@@ -93,22 +91,50 @@ internal static class UpdateCheckClient
         }
 
         var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-        var version = UpdateVersion.ReadManifestVersion(body);
-        if (version is null)
+        string? tag = AppChannel.Name is null
+            ? JsonSerializer.Deserialize<GitHubReleaseJson>(body, JsonOptions)?.TagName
+            : ReadNewestPrereleaseTag(body);
+        if (!UpdateVersion.TryParse(tag, out var version))
         {
             return null;
         }
 
         return new UpdateCheckResult
         {
-            Version = version,
+            Version = UpdateVersion.Format(version),
             ETag = response.Headers.ETag?.ToString(),
         };
     }
 
+    private static string? ReadNewestPrereleaseTag(string json)
+    {
+        try
+        {
+            var releases = JsonSerializer.Deserialize<GitHubReleaseJson[]>(json, JsonOptions);
+            if (releases is null)
+            {
+                return null;
+            }
+
+            foreach (var release in releases)
+            {
+                if (release.Prerelease && !string.IsNullOrWhiteSpace(release.TagName))
+                {
+                    return release.TagName;
+                }
+            }
+
+            return null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     private static async Task<string?> TryReadLatestTagAsync(CancellationToken cancellationToken)
     {
-        using var request = new HttpRequestMessage(HttpMethod.Head, LatestReleaseUrl);
+        using var request = new HttpRequestMessage(HttpMethod.Head, LatestReleasePage);
         using var response = await NoRedirects
             .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
             .ConfigureAwait(false);
@@ -126,5 +152,14 @@ internal static class UpdateCheckClient
         var path = location.IsAbsoluteUri ? location.AbsolutePath : location.OriginalString;
         var tag = path.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault();
         return UpdateVersion.TryParse(tag, out var version) ? UpdateVersion.Format(version) : null;
+    }
+
+    private sealed class GitHubReleaseJson
+    {
+        [JsonPropertyName("tag_name")]
+        public string? TagName { get; set; }
+
+        [JsonPropertyName("prerelease")]
+        public bool Prerelease { get; set; }
     }
 }

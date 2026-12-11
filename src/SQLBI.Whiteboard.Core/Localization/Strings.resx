@@ -1090,14 +1090,14 @@
     <comment>Category heading in the Preferences window.</comment>
   </data>
   <data name="Settings_CheckForUpdates_Description" xml:space="preserve">
-    <value>When a download page is available, this can ask once a day whether a newer build exists. It is off until then and cannot be turned on yet.</value>
+    <value>When you are online, compares your version with the newest release on GitHub once a day and offers a link to the Ostraboard releases page when a newer build exists.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
     <value>update&#10;version&#10;github&#10;download&#10;release</value>
     <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
-    <value>Unavailable until a release page is published</value>
+    <value>Once a day when you are online</value>
   </data>
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>Check for new versions</value>

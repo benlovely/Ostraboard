@@ -348,7 +348,7 @@ public sealed class AppSettings
     /// </summary>
     public bool RestoreLastSession { get; set; } = true;
 
-    public bool CheckForUpdates { get; set; }
+    public bool CheckForUpdates { get; set; } = true;
 
     public DateTimeOffset? LastUpdateCheckUtc { get; set; }
 
@@ -508,7 +508,6 @@ public static class AppSettingsSerializer
         }
 
         settings.AreaSelectionTool = AreaSelectionTool.Rectangle;
-        settings.CheckForUpdates = false;
 
         if (!Enum.IsDefined(settings.Grid))
         {

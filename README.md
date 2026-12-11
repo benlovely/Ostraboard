@@ -17,9 +17,9 @@ How the project is developed and shipped is documented separately:
 touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
 SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
 zoom control, a reworked text tool on the pen toolbar, revised toolbar layouts and defaults,
-mouse drawing always on, lasso hidden, ink no longer individually selectable, and
-**Ostraboard** branding (`Ostraboard.exe`, settings in `%APPDATA%\Ostraboard`). The About
-dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
+mouse drawing always on, lasso hidden, ink no longer individually selectable, daily GitHub
+release update checks, and **Ostraboard** branding (`Ostraboard.exe`, settings in
+`%APPDATA%\Ostraboard`). The About dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
 
 ## Included in the application
 
@@ -50,7 +50,7 @@ dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
 - **File → Export** to PowerPoint or PDF: the board is cut into areas where it is empty, one slide or page per area, with an overview first. A deck carries the text containers in the speaker notes, or, as Editable slides, puts images and text containers on the slide as objects with the ink over them; a PDF has a bookmark per page, can put the whole board on one page to zoom into, and as Vector pages carries the ink as paths and the text as selectable text. The dialog shows the areas numbered on the board and updates as the settings change. **View → Frame** draws a slide on the board by hand: whatever sits inside a frame is that slide, and the rest of the board is cut automatically. [docs/export.md](docs/export.md) explains how areas are chosen
 - An intentionally small and streamlined floating toolbar
 - A File / Edit / View / Insert / Help tab strip. Click a tab for a one-row command strip over the canvas
-- Preferences for the mode — Teaching, Design, or Custom — interface language, startup monitor, full-screen behavior, finger drawing, the pen button, what an area selects, the background grid, laser trail timing, toolbar position and layout (including optional calligraphy and pan icons), Insert on the toolbar and palette width, and what happens after inserting an object. Automatic update checks are disabled in this fork until an Ostraboard release feed exists
+- Preferences for the mode — Teaching, Design, or Custom — interface language, startup monitor, full-screen behavior, finger drawing, the pen button, what an area selects, the background grid, laser trail timing, toolbar position and layout (including optional calligraphy and pan icons), Insert on the toolbar and palette width, what happens after inserting an object, and daily checks for new builds on GitHub (link opens the releases page)
 - About, with version and contact information.
 
 ## Build and run
