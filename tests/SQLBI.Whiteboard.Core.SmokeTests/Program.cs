@@ -1337,16 +1337,15 @@ Assert(
     fingerModeRoundTrip.FingerMode == FingerMode.WhenNoPen,
     "Settings JSON should round-trip when-no-pen finger drawing.");
 Assert(
-    defaultSettings.MouseMode == MouseMode.WhenNoDigitizer,
-    "Missing settings should default mouse drawing to when there is no digitizer.");
+    defaultSettings.MouseMode == MouseMode.On,
+    "Missing settings should default mouse drawing to on.");
 Assert(
-    AppSettingsSerializer.Parse("{ \"mouseMode\": \"Sideways\" }").MouseMode ==
-    MouseMode.WhenNoDigitizer,
-    "Unknown mouse-mode values should fall back to when-no-digitizer.");
+    AppSettingsSerializer.Parse("{ \"mouseMode\": \"Sideways\" }").MouseMode == MouseMode.On,
+    "Unknown mouse-mode values should normalize to on.");
 Assert(
-    AppSettingsSerializer.Parse("{ \"mouseMode\": \"Off\" }").MouseMode == MouseMode.Off &&
+    AppSettingsSerializer.Parse("{ \"mouseMode\": \"Off\" }").MouseMode == MouseMode.On &&
     AppSettingsSerializer.Parse("{ \"mouseMode\": \"On\" }").MouseMode == MouseMode.On,
-    "Saved mouse drawing Off and On should still load.");
+    "Mouse drawing is always on after settings load.");
 var mouseModeRoundTrip = AppSettingsSerializer.Parse(
     AppSettingsSerializer.Format(new AppSettings { MouseMode = MouseMode.On }));
 Assert(
@@ -1358,17 +1357,17 @@ Assert(
 var settingsFromVersion12 = AppSettingsSerializer.Parse(
     "{ \"version\": 12, \"fingerMode\": \"Off\", \"toolbarPlacement\": \"BottomLeft\" }");
 Assert(
-    settingsFromVersion12.MouseMode == MouseMode.WhenNoDigitizer &&
+    settingsFromVersion12.MouseMode == MouseMode.On &&
     settingsFromVersion12.FingerMode == FingerMode.Off &&
     settingsFromVersion12.ToolbarPlacement == ToolbarPlacement.BottomLeft &&
     settingsFromVersion12.Version == AppSettingsSerializer.CurrentVersion,
     "Settings saved before mouse drawing existed should upgrade and keep their own choices.");
 Assert(
-    defaultSettings.SuggestMouseMode,
-    "Missing settings should offer mouse drawing when the mouse picks a tool.");
+    !defaultSettings.SuggestMouseMode,
+    "Missing settings should not offer mouse drawing.");
 Assert(
-    settingsFromVersion12.SuggestMouseMode,
-    "Settings saved before the offer existed should get it, not lose it.");
+    !settingsFromVersion12.SuggestMouseMode,
+    "The mouse drawing offer should stay off after settings load.");
 Assert(
     AppSettingsSerializer.Parse("{ \"suggestMouseMode\": false }") is
     { SuggestMouseMode: false },
@@ -2862,8 +2861,8 @@ Assert(
     Assert(
         selectionSettings.AreaSelection == AreaSelection.FullyInside &&
         selectionSettings.ExtendSelection == ExtendSelection.Recursive &&
-        selectionSettings.AreaSelectionTool == AreaSelectionTool.Lasso,
-        "The Selection settings survive a round trip.");
+        selectionSettings.AreaSelectionTool == AreaSelectionTool.Rectangle,
+        "Area selection is rectangle only after settings load.");
     Assert(
         AppSettingsSerializer.Parse("{ }") is
         {

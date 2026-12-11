@@ -63,7 +63,7 @@ public static class PdfDocumentWriter
 
     private const string FontFamily = "Segoe UI";
     private const string Ellipsis = "…";
-    private const string Application = "SQLBI Whiteboard";
+    private const string Application = "Ostraboard";
     private static string DefaultTitle => UiStrings.Get("Export_PdfDefaultTitle");
 
     private static readonly XColor HeaderColor = XColor.FromArgb(0x1F, 0x29, 0x37);

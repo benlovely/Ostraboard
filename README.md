@@ -1,4 +1,6 @@
-# SQLBI Whiteboard
+# Ostraboard
+
+Fork of [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0, maintained by Ben Lovely.
 
 A native Windows 11 whiteboard built with C# and WPF. A retained viewport renders an unbounded world-coordinate document and draws the live pen stroke, which is read directly from the pen's packets. Finger ink uses WPF's dynamic ink renderer.
 

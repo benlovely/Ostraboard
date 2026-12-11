@@ -903,7 +903,7 @@ public static class PptxDeckWriter
                 Name = "Office",
             }))
     {
-        Name = "SQLBI Whiteboard",
+        Name = "Ostraboard",
     };
 
     private static T ThemeFontSet<T>() where T : OpenXmlCompositeElement, new()

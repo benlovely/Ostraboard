@@ -20,7 +20,7 @@
                    Height="48"
                    SnapsToDevicePixels="True"
                    RenderOptions.BitmapScalingMode="HighQuality"
-                   Source="pack://application:,,,/Assets/SQLBI.Whiteboard.png" />
+                   Source="pack://application:,,,/Assets/Ostraboard.png" />
             <StackPanel Grid.Column="1"
                         Margin="16,0,0,0"
                         VerticalAlignment="Center">
@@ -29,7 +29,7 @@
                            FontWeight="SemiBold"
                            Foreground="#FF1F2937"
                            TextWrapping="Wrap"
-                           Text="SQLBI Whiteboard" />
+                           Text="{loc:Text About_ProductName}" />
                 <TextBlock x:Name="VersionLabel"
                            Margin="0,4,0,0"
                            FontFamily="Segoe UI"
@@ -42,7 +42,13 @@
                    FontFamily="Segoe UI"
                    FontSize="13"
                    Foreground="#FF1F2937"
-                   Text="© 2026 SQLBI Corp." />
+                   Text="{loc:Text About_Copyright}" />
+        <TextBlock Margin="0,8,0,0"
+                   FontFamily="Segoe UI"
+                   FontSize="13"
+                   Foreground="#FF4B5563"
+                   TextWrapping="Wrap"
+                   Text="{loc:Text About_ForkCredit}" />
         <TextBlock Margin="0,4,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13"
@@ -51,9 +57,9 @@
         <TextBlock Margin="0,16,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13">
-            <Hyperlink NavigateUri="https://whiteboard.sqlbi.com"
+            <Hyperlink NavigateUri="mailto:benlovely@gmail.com"
                        RequestNavigate="SiteLink_RequestNavigate">
-                whiteboard.sqlbi.com
+                benlovely@gmail.com
             </Hyperlink>
         </TextBlock>
         <TextBlock x:Name="UpdateAvailable"

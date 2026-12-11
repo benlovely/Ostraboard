@@ -31,8 +31,8 @@ internal static class Program
 
     private const string FoldPath = "F1 M 160,16 L 216,72 H 160 Z";
 
-    private static readonly Color BrandRed = Color.FromRgb(0xF4, 0x27, 0x27);
-    private static readonly Color BrandRedDeep = Color.FromRgb(0xB7, 0x1D, 0x1D);
+    private static readonly Color BrandRed = Color.FromRgb(0xE8, 0xB8, 0x6D);
+    private static readonly Color BrandRedDeep = Color.FromRgb(0x9A, 0x6B, 0x2F);
     private static readonly Color DialogGround = Color.FromRgb(0xF7, 0xF7, 0xF8);
     private static readonly Color PageEdge = Color.FromRgb(0xD3, 0xD7, 0xDE);
     private static readonly Color PageFold = Color.FromRgb(0xE8, 0xEA, 0xEE);
@@ -67,9 +67,9 @@ internal static class Program
         Directory.CreateDirectory(webAssets);
 
         Console.WriteLine("Application");
-        Write(Path.Combine(appAssets, "SQLBI.Whiteboard.ico"), BuildIcon(IconSizes, RenderTile));
-        Write(Path.Combine(appAssets, "SQLBI.Whiteboard.png"), EncodePng(RenderTile(256)));
-        Write(Path.Combine(appAssets, "SQLBI.Whiteboard.Document.ico"), BuildIcon(IconSizes, RenderDocument));
+        Write(Path.Combine(appAssets, "Ostraboard.ico"), BuildIcon(IconSizes, RenderTile));
+        Write(Path.Combine(appAssets, "Ostraboard.png"), EncodePng(RenderTile(256)));
+        Write(Path.Combine(appAssets, "Ostraboard.Document.ico"), BuildIcon(IconSizes, RenderDocument));
 
         Console.WriteLine("Installer");
         Write(Path.Combine(installerAssets, "banner.png"), EncodePng(RenderBanner()));

@@ -16,11 +16,20 @@
     <value>Close</value>
     <comment>Button that closes the About window (verb).</comment>
   </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© 2026 Ben Lovely</value>
+  </data>
+  <data name="About_ForkCredit" xml:space="preserve">
+    <value>Forked from SQLBI Whiteboard (version 1.8.0).</value>
+  </data>
   <data name="About_License" xml:space="preserve">
     <value>MIT License</value>
   </data>
+  <data name="About_ProductName" xml:space="preserve">
+    <value>Ostraboard</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
-    <value>About SQLBI Whiteboard</value>
+    <value>About Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Version {0} is available.</value>
@@ -156,7 +165,7 @@
     <value>The selected window has closed. Choose another window.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
     <comment>Main window title. {0} is the board file name, {1} is " *" when there are unsaved changes or else empty, {2} is a release channel suffix or empty. Keep {0}{1} together.</comment>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
@@ -1150,11 +1159,11 @@
     <value>Extend to touching</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>selection&#10;stroke&#10;lasso&#10;area&#10;extend&#10;touching&#10;custom</value>
+    <value>selection&#10;stroke&#10;area&#10;extend&#10;touching&#10;custom</value>
     <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
-    <value>Tap-selecting strokes, the lasso, two Selection settings</value>
+    <value>Tap-selecting strokes and two Selection settings</value>
   </data>
   <data name="Settings_ExtendedSelection_Title" xml:space="preserve">
     <value>Extended selection</value>
@@ -1249,17 +1258,17 @@
     <comment>Unit abbreviation for pixels.</comment>
   </data>
   <data name="Settings_InsertOnToolbar_Description" xml:space="preserve">
-    <value>Off, shapes, connectors, and text come from the Insert tab in the tab strip, and holding the Select button switches what a drag on empty canvas draws. On, the floating toolbar gains an Insert button beside Select whose flyout offers the same things, and a chevron on Select offering Rectangle and Lasso.</value>
+    <value>Off, shapes, connectors, and text come from the Insert tab in the tab strip. On, the floating toolbar gains an Insert button beside Select whose flyout offers the same things.</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>insert&#10;shape&#10;toolbar&#10;lasso&#10;select&#10;chevron&#10;flyout&#10;button</value>
+    <value>insert&#10;shape&#10;toolbar&#10;select&#10;flyout&#10;button</value>
     <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
-    <value>An Insert button and a Lasso chevron on a wider toolbar</value>
+    <value>An Insert button on a wider toolbar</value>
   </data>
   <data name="Settings_InsertOnToolbar_Title" xml:space="preserve">
-    <value>Insert and Lasso on the toolbar</value>
+    <value>Insert on the toolbar</value>
   </data>
   <data name="Settings_InsertPalette_Description" xml:space="preserve">
     <value>On, a panel holds the nine shapes, the three connectors, and Text where you can reach them while you draw. The grip along its left edge drags it anywhere in the window with a mouse, a pen, or a finger.</value>
@@ -2030,7 +2039,7 @@
     <comment>Opens the About window. Button label in the Help command strip. Short: shown on a narrow button.</comment>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>About SQLBI Whiteboard</value>
+    <value>About Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Add a frame: a slide drawn on the board, which Export uses as it is</value>
@@ -2383,7 +2392,7 @@
     <comment>Window title.</comment>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} is available.</value>
+    <value>Ostraboard {0} is available.</value>
     <comment>{0} is the version number.</comment>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">

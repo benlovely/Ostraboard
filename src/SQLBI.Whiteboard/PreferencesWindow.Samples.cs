@@ -145,7 +145,7 @@ public partial class PreferencesWindow
         return SampleFrame(scene);
     }
 
-    // The same board twice: an area that takes what it covers, and a lasso with
+    // The same board twice: an area that takes what it covers, and a rectangle
     // one stroke picked out of it by a tap.
     private static FrameworkElement ExtendedSelectionSample(bool on)
     {
@@ -164,7 +164,7 @@ public partial class PreferencesWindow
         SampleStroke(scene, SampleInkBrush, 1.2, first);
         SampleStroke(scene, SampleSelectedFillBrush, 4, second);
         SampleStroke(scene, SampleAccentBrush, 1.2, second);
-        SampleLasso(scene);
+        SampleDashed(scene, 2, 6, 33, 14);
         return SampleFrame(scene);
     }
 
@@ -565,27 +565,6 @@ public partial class PreferencesWindow
             Fill = SampleSelectedFillBrush,
         };
         Place(scene, area, left, top);
-    }
-
-    // The lasso, stretched into the board rather than drawn in its own units,
-    // so that the one closed freehand outline serves whatever size the family
-    // is drawn at.
-    private static void SampleLasso(Canvas scene)
-    {
-        var lasso = new Path
-        {
-            Data = Geometry.Parse(
-                "M8,26 C4,13 20,6 34,8 C52,10 68,8 70,20 " +
-                "C72,33 56,41 38,40 C21,39 11,36 8,26 Z"),
-            Stretch = Stretch.Fill,
-            Width = scene.Width - 4,
-            Height = scene.Height - 4,
-            Stroke = SampleAccentBrush,
-            StrokeThickness = 1,
-            StrokeDashArray = [2.5, 2],
-            Fill = SampleSelectedFillBrush,
-        };
-        Place(scene, lasso, 2, 2);
     }
 
     private static void SampleDot(Canvas scene, double centerX, double centerY, double diameter, Brush fill)

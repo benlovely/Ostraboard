@@ -4,8 +4,8 @@
         xmlns:loc="clr-namespace:SQLBI.Whiteboard.Localization"
         xmlns:local="clr-namespace:SQLBI.Whiteboard"
         xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
-        Title="SQLBI Whiteboard"
-        Icon="Assets/SQLBI.Whiteboard.ico"
+        Title="Ostraboard"
+        Icon="Assets/Ostraboard.ico"
         Width="1400"
         Height="900"
         MinWidth="360"
@@ -229,7 +229,10 @@
 
             <Canvas x:Name="TextEditorLayer"
                     Panel.ZIndex="25"
-                    ClipToBounds="True">
+                    ClipToBounds="True"
+                    PreviewMouseLeftButtonDown="TextEditorLayer_PreviewMouseLeftButtonDown"
+                    PreviewMouseMove="TextEditorLayer_PreviewMouseMove"
+                    PreviewMouseLeftButtonUp="TextEditorLayer_PreviewMouseLeftButtonUp">
                 <Border x:Name="TextFormatBar"
                         Visibility="Collapsed"
                         Background="#F2FFFFFF"
@@ -584,23 +587,10 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <DockPanel Grid.Column="0">
-                                        <ToggleButton x:Name="DualInsertButton"
-                                                      DockPanel.Dock="Right"
-                                                      Style="{StaticResource ToolbarIconButton}"
-                                                      ToolTip="{loc:Text Toolbar_InsertTooltip}"
-                                                      Visibility="Collapsed"
-                                                      Click="InsertToolButton_Click">
-                                            <Path Width="20"
-                                                  Height="20"
-                                                  Stretch="Uniform"
-                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
-                                                  Data="{StaticResource ShapesGeometry}" />
-                                        </ToggleButton>
-                                        <StackPanel x:Name="DualHighlighterColors"
-                                                    HorizontalAlignment="Left"
-                                                    Orientation="Horizontal" />
-                                    </DockPanel>
+                                    <StackPanel x:Name="DualHighlighterColors"
+                                                Grid.Column="0"
+                                                HorizontalAlignment="Left"
+                                                Orientation="Horizontal" />
                                     <ToggleButton x:Name="DualHighlighterButton"
                                                   Grid.Column="1"
                                                   Style="{StaticResource ToolbarIconButton}"
@@ -615,6 +605,17 @@
                                     <StackPanel x:Name="DualHighlighterExtraTools"
                                                 Grid.Column="3"
                                                 Orientation="Horizontal">
+                                        <ToggleButton x:Name="DualInsertButton"
+                                                      Style="{StaticResource ToolbarIconButton}"
+                                                      ToolTip="{loc:Text Toolbar_InsertTooltip}"
+                                                      Visibility="Collapsed"
+                                                      Click="InsertToolButton_Click">
+                                            <Path Width="20"
+                                                  Height="20"
+                                                  Stretch="Uniform"
+                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                                  Data="{StaticResource ShapesGeometry}" />
+                                        </ToggleButton>
                                         <ToggleButton x:Name="DualTextButton"
                                                       Style="{StaticResource ToolbarIconButton}"
                                                       ToolTip="{loc:Text Board_Text}"
@@ -773,7 +774,7 @@
                                       StrokeEndLineCap="Round"
                                       Data="{StaticResource ImageSelectGeometry}" />
                             </ToggleButton>
-                            <!-- Both of these exist only while Insert and Lasso on
+                            <!-- Both of these exist only while Insert on the toolbar is
                                  the toolbar is on. Collapsed they take no width, so
                                  the default toolbar is the width it has always been. -->
                             <ToggleButton x:Name="SelectChevronButton"

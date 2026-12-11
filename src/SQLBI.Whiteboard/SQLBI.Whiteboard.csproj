@@ -13,16 +13,16 @@
     <PublishReadyToRun>true</PublishReadyToRun>
     <AssemblyName>SQLBI.Whiteboard</AssemblyName>
     <RootNamespace>SQLBI.Whiteboard</RootNamespace>
-    <AssemblyTitle>SQLBI Whiteboard</AssemblyTitle>
-    <Product>SQLBI Whiteboard</Product>
-    <ApplicationIcon>Assets\SQLBI.Whiteboard.ico</ApplicationIcon>
+    <AssemblyTitle>Ostraboard</AssemblyTitle>
+    <Product>Ostraboard</Product>
+    <ApplicationIcon>Assets\Ostraboard.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="Assets\SQLBI.Whiteboard.ico" />
-    <Resource Include="Assets\SQLBI.Whiteboard.png" />
+    <Resource Include="Assets\Ostraboard.ico" />
+    <Resource Include="Assets\Ostraboard.png" />
     <!-- Copied beside the executable so the installer can register it for .wboard files. -->
-    <Content Include="Assets\SQLBI.Whiteboard.Document.ico"
-             Link="SQLBI.Whiteboard.Document.ico"
+    <Content Include="Assets\Ostraboard.Document.ico"
+             Link="Ostraboard.Document.ico"
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>

@@ -243,6 +243,8 @@ internal static class SettingsCatalog
     private static bool HasExtendedSelection(AppSettings settings) =>
         Modes.Resolve(settings).ExtendedSelection;
 
+    private static bool HiddenFromPreferences(AppSettings _) => false;
+
     public static IReadOnlyList<SettingDescriptor> All { get; } =
     [
         new()
@@ -399,6 +401,7 @@ internal static class SettingsCatalog
             DescriptionKey = "Settings_MouseMode_Description",
             KeywordsKey = "Settings_MouseMode_Keywords",
             Editor = SettingEditorKind.EnumChoice,
+            VisibleWhen = HiddenFromPreferences,
             Choices =
             [
                 new() { Id = nameof(Core.Settings.MouseMode.WhenNoDigitizer), TitleKey = "Settings_MouseMode_Choice_WhenNoDigitizer" },
@@ -415,6 +418,7 @@ internal static class SettingsCatalog
             DescriptionKey = "Settings_SuggestMouseMode_Description",
             KeywordsKey = "Settings_SuggestMouseMode_Keywords",
             Editor = SettingEditorKind.BooleanSwitch,
+            VisibleWhen = HiddenFromPreferences,
         },
         new()
         {

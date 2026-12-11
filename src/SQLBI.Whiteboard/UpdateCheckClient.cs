@@ -65,7 +65,7 @@ internal static class UpdateCheckClient
         {
             Timeout = TimeSpan.FromSeconds(3),
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("SQLBI.Whiteboard/" + AppVersion.Informational);
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Ostraboard/" + AppVersion.Informational);
         return client;
     }
 

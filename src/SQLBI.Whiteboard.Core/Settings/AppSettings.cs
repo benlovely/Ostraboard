@@ -227,15 +227,14 @@ public sealed class AppSettings
 
     public FingerMode FingerMode { get; set; } = FingerMode.WhenNoPen;
 
-    public MouseMode MouseMode { get; set; } = MouseMode.WhenNoDigitizer;
+    public MouseMode MouseMode { get; set; } = MouseMode.On;
 
     /// <summary>
     /// Whether to offer Mouse drawing the first time in a session that someone
-    /// picks a tool with the mouse while it is off. Picking a tool on the
-    /// toolbar with a mouse is the one moment the application can be sure the
-    /// offer is relevant, and the setting lets a person decline it for good.
+    /// picks a tool with the mouse while it is off. The offer is no longer
+    /// shown; the value is kept only so older settings files still deserialize.
     /// </summary>
-    public bool SuggestMouseMode { get; set; } = true;
+    public bool SuggestMouseMode { get; set; }
 
     /// <summary>
     /// Whether the Eraser button stays on the toolbar when nothing else puts it
@@ -487,8 +486,11 @@ public static class AppSettingsSerializer
 
         if (!Enum.IsDefined(settings.MouseMode))
         {
-            settings.MouseMode = MouseMode.WhenNoDigitizer;
+            settings.MouseMode = MouseMode.On;
         }
+
+        settings.MouseMode = MouseMode.On;
+        settings.SuggestMouseMode = false;
 
         if (!Enum.IsDefined(settings.AreaSelection))
         {
@@ -504,6 +506,8 @@ public static class AppSettingsSerializer
         {
             settings.AreaSelectionTool = AreaSelectionTool.Rectangle;
         }
+
+        settings.AreaSelectionTool = AreaSelectionTool.Rectangle;
 
         if (!Enum.IsDefined(settings.Grid))
         {

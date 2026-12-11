@@ -360,6 +360,9 @@ public partial class MainWindow : Window
     private TextBoardObject? _textEditBefore;
     private InkStrokeObject[] _textEditLinkedBefore = [];
     private RectD _textEditBounds;
+    private bool _textEditFrameDragging;
+    private Point _textEditFrameDragStartScreen;
+    private PointD _textEditFrameDragStartBoundsTopLeft;
     private bool _updatingTextEditor;
     private bool _updatingLanguageChip = false;
     private string _textEditLanguageId = TextLanguageIds.Plain;
@@ -407,6 +410,9 @@ public partial class MainWindow : Window
     private FeatureSet _features = Modes.All;
 
     private const double ChevronInkOptionsWidth = 240;
+
+    /// <summary>Toolbar icon button width (40) plus its horizontal margin (1 each side).</summary>
+    private const double ToolbarIconSlotWidth = 42;
 
     private bool _syntheticLaserContact;
     private bool _penInverted;
@@ -618,7 +624,7 @@ public partial class MainWindow : Window
         return MessageBox.Show(
             this,
             message,
-            "SQLBI Whiteboard",
+            AppBranding.ProductName,
             MessageBoxButton.YesNo,
             MessageBoxImage.Question) == MessageBoxResult.Yes;
     }
@@ -2410,6 +2416,12 @@ public partial class MainWindow : Window
             ApplyCompactToolbarOrder();
         }
 
+        if (_isInsertOptionsOpen)
+        {
+            ToolButtonsRow?.UpdateLayout();
+            RebuildInsertOptions();
+        }
+
         if (EraserToolButton is not null)
         {
             EraserToolButton.Visibility = eraserTool ? Visibility.Visible : Visibility.Collapsed;
@@ -3770,8 +3782,7 @@ public partial class MainWindow : Window
     /// Whether a drag on empty canvas draws a lasso. Without Extended selection
     /// there is no lasso to draw, whatever the setting remembers.
     /// </summary>
-    private bool IsLassoArea =>
-        _features.ExtendedSelection && _settings.AreaSelectionTool == AreaSelectionTool.Lasso;
+    private bool IsLassoArea => false;
 
     private void EnsureSelectToolForSelectAll()
     {
@@ -5435,6 +5446,11 @@ public partial class MainWindow : Window
 
     private void EndTextEditVisual(Guid? selectedObjectId)
     {
+        if (_textEditFrameDragging)
+        {
+            EndTextEditFrameDrag();
+        }
+
         _textEditBefore = null;
         _textEditLinkedBefore = [];
         _textEditBounds = default;
@@ -5720,6 +5736,143 @@ public partial class MainWindow : Window
                 [textObject, .. linkedBefore],
                 [after, .. linkedAfter]),
             _document);
+    }
+
+    private void TextEditorLayer_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (_textEditBefore is null || e.StylusDevice is not null)
+        {
+            return;
+        }
+
+        if (!TryBeginTextEditFrameDrag(e.GetPosition(TextEditorLayer)))
+        {
+            return;
+        }
+
+        e.Handled = true;
+        TextEditorLayer.CaptureMouse();
+    }
+
+    private void TextEditorLayer_PreviewMouseMove(object sender, MouseEventArgs e)
+    {
+        if (!_textEditFrameDragging || _textEditBefore is null)
+        {
+            return;
+        }
+
+        Point screen = e.GetPosition(TextEditorLayer);
+        double deltaX = (screen.X - _textEditFrameDragStartScreen.X) / _camera.Zoom;
+        double deltaY = (screen.Y - _textEditFrameDragStartScreen.Y) / _camera.Zoom;
+        _textEditBounds = new RectD(
+            _textEditFrameDragStartBoundsTopLeft.X + deltaX,
+            _textEditFrameDragStartBoundsTopLeft.Y + deltaY,
+            _textEditBounds.Width,
+            _textEditBounds.Height);
+        UpdateTextEditorOverlay();
+    }
+
+    private void TextEditorLayer_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_textEditFrameDragging)
+        {
+            return;
+        }
+
+        EndTextEditFrameDrag();
+        e.Handled = true;
+    }
+
+    private bool TryBeginTextEditFrameDrag(Point layerPoint)
+    {
+        if (!TryGetTextEditScreenBounds(out Rect screenBounds))
+        {
+            return false;
+        }
+
+        if (IsOnTextEditResizeChrome(layerPoint, screenBounds))
+        {
+            return false;
+        }
+
+        const double band = TextEditFrameDragBand;
+        bool insideOuter = layerPoint.X >= screenBounds.Left - band &&
+                           layerPoint.X <= screenBounds.Right + band &&
+                           layerPoint.Y >= screenBounds.Top - band &&
+                           layerPoint.Y <= screenBounds.Bottom + band;
+        bool insideInner = layerPoint.X > screenBounds.Left + band &&
+                           layerPoint.X < screenBounds.Right - band &&
+                           layerPoint.Y > screenBounds.Top + band &&
+                           layerPoint.Y < screenBounds.Bottom - band;
+        if (!insideOuter || insideInner)
+        {
+            return false;
+        }
+
+        _textEditFrameDragging = true;
+        _textEditFrameDragStartScreen = layerPoint;
+        _textEditFrameDragStartBoundsTopLeft =
+            new PointD(_textEditBounds.Left, _textEditBounds.Top);
+        TextEditorLayer.Cursor = Cursors.SizeAll;
+        return true;
+    }
+
+    private void EndTextEditFrameDrag()
+    {
+        _textEditFrameDragging = false;
+        TextEditorLayer.ReleaseMouseCapture();
+        TextEditorLayer.Cursor = null;
+    }
+
+    private bool TryGetTextEditScreenBounds(out Rect screenBounds)
+    {
+        if (_textEditBefore is null)
+        {
+            screenBounds = default;
+            return false;
+        }
+
+        PointD topLeft = _camera.WorldToScreen(
+            new PointD(_textEditBounds.Left, _textEditBounds.Top));
+        PointD bottomRight = _camera.WorldToScreen(
+            new PointD(_textEditBounds.Right, _textEditBounds.Bottom));
+        screenBounds = new Rect(
+            topLeft.X,
+            topLeft.Y,
+            Math.Max(1, bottomRight.X - topLeft.X),
+            Math.Max(1, bottomRight.Y - topLeft.Y));
+        return true;
+    }
+
+    private static bool IsOnTextEditResizeChrome(Point layerPoint, Rect screenBounds)
+    {
+        const double corner = 16;
+        var resizeCorner = new Rect(
+            screenBounds.Right - corner,
+            screenBounds.Bottom - corner,
+            corner,
+            corner);
+        if (resizeCorner.Contains(layerPoint))
+        {
+            return true;
+        }
+
+        var widthThumb = new Rect(
+            screenBounds.Right - 7,
+            screenBounds.Top + (screenBounds.Height / 2) - 11,
+            14,
+            22);
+        if (widthThumb.Contains(layerPoint))
+        {
+            return true;
+        }
+
+        var heightThumb = new Rect(
+            screenBounds.Left + (screenBounds.Width / 2) - 11,
+            screenBounds.Bottom - 7,
+            22,
+            14);
+        return heightThumb.Contains(layerPoint);
     }
 
     private void TextEditorWidthThumb_DragDelta(object sender, DragDeltaEventArgs e)
@@ -6424,12 +6577,7 @@ public partial class MainWindow : Window
         // The style clicks on press, so this is the press. A press while Select
         // is already in hand switches the area tool, which gives the mouse a way
         // to it, because a long press is impractical with a mouse.
-        var switchArea = _activeTool == BoardTool.Select && _features.ExtendedSelection;
         SetActiveTool(BoardTool.Select);
-        if (switchArea)
-        {
-            ToggleAreaSelectionTool();
-        }
     }
 
     private void PanToolButton_Click(object sender, RoutedEventArgs e)
@@ -7450,16 +7598,16 @@ public partial class MainWindow : Window
     /// The shape the next area gesture draws. The Select button remembers it,
     /// so the choice outlives the gesture and the session.
     /// </summary>
-    private void ToggleAreaSelectionTool() => ApplyAreaSelectionTool(
-        IsLassoArea ? AreaSelectionTool.Rectangle : AreaSelectionTool.Lasso);
-
     /// <summary>
-    /// The area tool, wherever it was chosen: the hold on Select, the second
-    /// tap, or the chevron's flyout. All three end here, so the button's glyph
-    /// and the flyout say the same thing however the choice was made.
+    /// The area tool is rectangle only; this keeps the Select button glyph in sync.
     /// </summary>
     private void ApplyAreaSelectionTool(AreaSelectionTool tool)
     {
+        if (tool != AreaSelectionTool.Rectangle)
+        {
+            tool = AreaSelectionTool.Rectangle;
+        }
+
         _settings.AreaSelectionTool = tool;
         PersistSettings();
         UpdateSelectButtonGlyph();
@@ -7476,20 +7624,12 @@ public partial class MainWindow : Window
     /// </summary>
     private void UpdateSelectButtonGlyph()
     {
-        var lasso = IsLassoArea;
-        var geometry = (Geometry)FindResource(lasso ? "LassoGeometry" : "ImageSelectGeometry");
-
-        // Without Extended selection the hold and the second tap do nothing,
-        // so the tooltip stops offering them.
-        var tooltip = !_features.ExtendedSelection
-            ? UiStrings.Get("Toolbar_Select")
-            : lasso
-                ? UiStrings.Get("Toolbar_LassoHoldTooltip")
-                : UiStrings.Get("Toolbar_SelectHoldTooltip");
-        var name = lasso ? UiStrings.Get("Toolbar_Lasso") : UiStrings.Get("Toolbar_Select");
+        var geometry = (Geometry)FindResource("ImageSelectGeometry");
+        var tooltip = UiStrings.Get("Toolbar_Select");
+        var name = UiStrings.Get("Toolbar_Select");
         if (SelectToolIcon is not null)
         {
-            ApplySelectToolIconAppearance(SelectToolIcon, lasso);
+            ApplySelectToolIconAppearance(SelectToolIcon, lasso: false);
             SelectToolIcon.Data = geometry;
             SelectToolButton.ToolTip = tooltip;
             AutomationProperties.SetName(SelectToolButton, name);
@@ -7497,7 +7637,7 @@ public partial class MainWindow : Window
 
         if (DualSelectIcon is not null)
         {
-            ApplySelectToolIconAppearance(DualSelectIcon, lasso);
+            ApplySelectToolIconAppearance(DualSelectIcon, lasso: false);
             DualSelectIcon.Data = geometry;
             DualSelectButton.ToolTip = tooltip;
             AutomationProperties.SetName(DualSelectButton, name);
@@ -7535,17 +7675,6 @@ public partial class MainWindow : Window
     /// </summary>
     private void BeginSelectHold(object source)
     {
-        if (!_features.ExtendedSelection ||
-            _selectHoldTimer is not null ||
-            _activeTool == BoardTool.Select ||
-            (!ReferenceEquals(source, SelectToolButton) && !ReferenceEquals(source, DualSelectButton)))
-        {
-            return;
-        }
-
-        _selectHoldTimer = new DispatcherTimer { Interval = SelectHoldDelay };
-        _selectHoldTimer.Tick += SelectHoldTimer_Tick;
-        _selectHoldTimer.Start();
     }
 
     private void CancelSelectHold()
@@ -7560,11 +7689,7 @@ public partial class MainWindow : Window
         _selectHoldTimer = null;
     }
 
-    private void SelectHoldTimer_Tick(object? sender, EventArgs e)
-    {
-        CancelSelectHold();
-        ToggleAreaSelectionTool();
-    }
+    private void SelectHoldTimer_Tick(object? sender, EventArgs e) => CancelSelectHold();
 
     private void SelectButton_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e) =>
         BeginSelectHold(sender);
@@ -7648,6 +7773,8 @@ public partial class MainWindow : Window
 
         if (_isInsertOptionsOpen)
         {
+            ToolButtonsRow?.UpdateLayout();
+            DualPalettePanel?.UpdateLayout();
             RebuildInsertOptions();
         }
 
@@ -7655,12 +7782,10 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Whether Select carries the chevron that offers Rectangle and Lasso. It
-    /// is one of the design tools by the preference that puts it there, and it
-    /// offers a lasso, so both groups have to be on for it to mean anything.
+    /// Whether Select carries a chevron for area-selection choices. Only rectangle
+    /// selection is offered, so the chevron stays hidden.
     /// </summary>
-    private bool IsSelectChevronOffered =>
-        _settings.InsertOnToolbar && _features.DesignTools && _features.ExtendedSelection;
+    private bool IsSelectChevronOffered => false;
 
     private void SetSelectOptionsOpen(bool open)
     {
@@ -7710,7 +7835,8 @@ public partial class MainWindow : Window
 
     // Three to a row, so the nine shapes are three rows no wider than the ink
     // options under the same toolbar.
-    private const int InsertOptionsColumns = 3;
+    private const int InsertOptionsShapeRows = 2;
+    private const double TextEditFrameDragBand = 7;
 
     /// <summary>
     /// What the Insert flyout offers, in the order the Insert row offers it. The
@@ -7736,47 +7862,162 @@ public partial class MainWindow : Window
             return;
         }
 
-        InsertOptionsHost.Children.Clear();
-        StackPanel? row = null;
-        var index = 0;
-        foreach (ShapeKind kind in InsertShapes)
+        int columns = InsertOptionsIconColumnCount();
+        double width = InsertOptionsTargetWidth(columns);
+        if (InsertOptionsPanel is not null)
         {
-            if (index % InsertOptionsColumns == 0)
-            {
-                row = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    Margin = new Thickness(0, index == 0 ? 0 : 2, 0, 0),
-                };
-                InsertOptionsHost.Children.Add(row);
-            }
-
-            row?.Children.Add(CreateInsertButton(kind));
-            index++;
+            InsertOptionsPanel.Width = width;
+            InsertOptionsPanel.MaxWidth = width;
+            InsertOptionsPanel.HorizontalAlignment = HorizontalAlignment.Center;
         }
 
-        // The connectors, then Text, each on its own row: the flyout follows the
-        // Insert row, where a separator stands between the three groups.
-        row = new StackPanel
+        InsertOptionsHost.Children.Clear();
+        int firstRowShapeCount = InsertShapes.Count > columns
+            ? columns
+            : (InsertShapes.Count + InsertOptionsShapeRows - 1) / InsertOptionsShapeRows;
+        var buttons = new List<UIElement>(firstRowShapeCount + InsertShapes.Count);
+        for (var index = 0; index < firstRowShapeCount; index++)
         {
-            Orientation = Orientation.Horizontal,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(0, 4, 0, 0),
-        };
-        InsertOptionsHost.Children.Add(row);
+            buttons.Add(CreateInsertButton(InsertShapes[index]));
+        }
+
+        for (var index = firstRowShapeCount; index < InsertShapes.Count; index++)
+        {
+            buttons.Add(CreateInsertButton(InsertShapes[index]));
+        }
+
         foreach ((ConnectorKind kind, string name) in PropertyBar.ConnectorKinds)
         {
-            row.Children.Add(CreateConnectorButton(kind, name));
+            buttons.Add(CreateConnectorButton(kind, name));
         }
 
-        row = new StackPanel
+        buttons.Add(CreateInsertTextButton());
+        InsertOptionsHost.Children.Add(CreateInsertOptionsGrid(buttons, columns, width));
+    }
+
+    /// <summary>
+    /// How many icon slots wide the active toolbar layout is (the tool row in
+    /// compact layouts, the dual palette panel when that layout is active).
+    /// </summary>
+    private int InsertOptionsIconColumnCount()
+    {
+        if (IsDualLayout)
         {
-            Orientation = Orientation.Horizontal,
+            if (DualPalettePanel is { ActualWidth: > 0 })
+            {
+                return Math.Max(
+                    1,
+                    (int)Math.Round(DualPalettePanel.ActualWidth / ToolbarIconSlotWidth));
+            }
+
+            return 8;
+        }
+
+        var slots = CountVisibleToolbarIconSlots(ToolButtonsRow);
+        if (slots > 0)
+        {
+            return slots;
+        }
+
+        if (_settings.CalligraphyAccess == CalligraphyAccess.Chevron)
+        {
+            return Math.Max(1, (int)Math.Round(ChevronInkOptionsWidth / ToolbarIconSlotWidth));
+        }
+
+        return 6;
+    }
+
+    private double InsertOptionsTargetWidth(int columns) =>
+        columns * ToolbarIconSlotWidth;
+
+    private static int CountVisibleToolbarIconSlots(Panel? panel)
+    {
+        if (panel is null)
+        {
+            return 0;
+        }
+
+        var count = 0;
+        foreach (UIElement child in panel.Children)
+        {
+            if (child is FrameworkElement { Visibility: Visibility.Collapsed })
+            {
+                continue;
+            }
+
+            if (child is Panel nested)
+            {
+                count += CountVisibleToolbarIconSlots(nested);
+                continue;
+            }
+
+            count++;
+        }
+
+        return count;
+    }
+
+    private static Grid CreateInsertOptionsGrid(
+        IReadOnlyList<UIElement> buttons,
+        int columns,
+        double width)
+    {
+        int rows = (buttons.Count + columns - 1) / columns;
+        var grid = new Grid
+        {
+            Width = width,
             HorizontalAlignment = HorizontalAlignment.Center,
-            Margin = new Thickness(0, 4, 0, 0),
         };
-        InsertOptionsHost.Children.Add(row);
+        for (var column = 0; column < columns; column++)
+        {
+            grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        }
+
+        for (var row = 0; row < rows; row++)
+        {
+            grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        }
+
+        for (var index = 0; index < buttons.Count; index++)
+        {
+            if (buttons[index] is FrameworkElement element)
+            {
+                element.HorizontalAlignment = HorizontalAlignment.Center;
+                element.Margin = index < columns ? default : new Thickness(0, 2, 0, 0);
+            }
+
+            Grid.SetRow(buttons[index], index / columns);
+            Grid.SetColumn(buttons[index], index % columns);
+            grid.Children.Add(buttons[index]);
+        }
+
+        return grid;
+    }
+
+    private ToggleButton CreateInsertTextButton()
+    {
+        var button = new ToggleButton
+        {
+            Style = (Style)FindResource("ToolbarIconButton"),
+            Content = new System.Windows.Shapes.Path
+            {
+                Width = 20,
+                Height = 20,
+                Stretch = Stretch.Uniform,
+                Fill = (Brush)FindResource("ToolbarIconBrush"),
+                Data = (Geometry)FindResource("TextGeometry"),
+            },
+            ToolTip = UiStrings.Get("Board_Text"),
+        };
+        button.Click += (_, _) => InsertTextFromToolbar();
+        return button;
+    }
+
+    private void InsertTextFromToolbar()
+    {
+        SetInsertOptionsOpen(false);
+        SetInkOptionsOpen(false);
+        InsertTextBoxAt(null);
     }
 
     private ToggleButton CreateConnectorButton(ConnectorKind kind, string name)
@@ -7842,10 +8083,6 @@ public partial class MainWindow : Window
             AreaSelectionTool.Rectangle,
             "ImageSelectGeometry",
             UiStrings.Get("Toolbar_RectangleAreaTooltip")));
-        SelectOptionsHost.Children.Add(CreateAreaToolButton(
-            AreaSelectionTool.Lasso,
-            "LassoGeometry",
-            UiStrings.Get("Toolbar_LassoAreaTooltip")));
     }
 
     private ToggleButton CreateAreaToolButton(
@@ -8884,7 +9121,7 @@ public partial class MainWindow : Window
         MessageBox.Show(
             this,
             message,
-            "SQLBI Whiteboard",
+            AppBranding.ProductName,
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning) == MessageBoxResult.Yes;
 
@@ -9914,7 +10151,7 @@ public partial class MainWindow : Window
         MessageBoxResult answer = MessageBox.Show(
             this,
             UiStrings.Format("MainWindow_RecoverChangesPrompt", Path.GetFileName(filePath), when),
-            "SQLBI Whiteboard",
+            AppBranding.ProductName,
             MessageBoxButton.YesNoCancel,
             MessageBoxImage.Question);
 
