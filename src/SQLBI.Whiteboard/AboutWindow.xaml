@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:SQLBI.Whiteboard.Localization"
         Title="{loc:Text About_Title}"
-        Width="452"
+        Width="480"
         SizeToContent="Height"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
@@ -62,10 +62,25 @@
                 benlovely@gmail.com
             </Hyperlink>
         </TextBlock>
+        <TextBlock Margin="0,16,0,0"
+                   FontFamily="Segoe UI"
+                   FontSize="13"
+                   FontStyle="Italic"
+                   Foreground="#FF4B5563"
+                   TextWrapping="Wrap"
+                   Text="{loc:Text About_OstrakaDefinition}" />
+        <TextBlock Margin="0,16,0,0"
+                   FontFamily="Segoe UI"
+                   FontSize="13"
+                   Foreground="#FF4B5563"
+                   TextWrapping="Wrap">
+            <Run Text="Ostraka - Whiteboard. " />
+            <Run Text="Ostraboard." FontStyle="Italic" />
+        </TextBlock>
         <Button MinWidth="88"
                 MinHeight="32"
                 Padding="12,4"
-                Margin="0,28,0,0"
+                Margin="0,16,0,0"
                 HorizontalAlignment="Left"
                 Click="CloseButton_Click"
                 Content="{loc:Text About_Close}" />

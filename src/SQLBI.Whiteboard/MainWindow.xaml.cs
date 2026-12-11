@@ -6824,8 +6824,8 @@ public partial class MainWindow : Window
 
     private void LoadInkFromSettings()
     {
-        _styleByKind[PenKind.Pen] = _settings.Pen.ToStyle(PenKind.Pen);
-        _styleByKind[PenKind.Highlighter] = _settings.Highlighter.ToStyle(PenKind.Highlighter);
+        _styleByKind[PenKind.Pen] = InkPalettes.DefaultPen;
+        _styleByKind[PenKind.Highlighter] = InkPalettes.DefaultHighlighter;
         _styleByKind[PenKind.Calligraphy] = _settings.Calligraphy.ToStyle(PenKind.Calligraphy);
         _penStyle = _styleByKind[PenKind.Pen];
         UpdateColorPips();
@@ -6841,14 +6841,95 @@ public partial class MainWindow : Window
         LaserTrail.TrailWeight = laser.TrailWeight;
     }
 
+    private bool TryHandleInkToolArrowKey(Key key, out bool handled)
+    {
+        handled = false;
+        if (EffectiveTool is not (BoardTool.Pen or BoardTool.Highlighter or BoardTool.Calligraphy))
+        {
+            return false;
+        }
+
+        switch (key)
+        {
+            case Key.Left:
+                CycleInkColor(-1);
+                handled = true;
+                return true;
+            case Key.Right:
+                CycleInkColor(1);
+                handled = true;
+                return true;
+            case Key.Up:
+                handled = StepInkThickness(1);
+                return true;
+            case Key.Down:
+                handled = StepInkThickness(-1);
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void CycleInkColor(int delta)
+    {
+        var swatches = InkPalettes.ColorsFor(_penStyle.Kind);
+        var index = 0;
+        for (var i = 0; i < swatches.Count; i++)
+        {
+            if (swatches[i].Argb == _penStyle.Argb)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        var count = swatches.Count;
+        var next = (index + delta) % count;
+        if (next < 0)
+        {
+            next += count;
+        }
+
+        CommitInkStyle(_penStyle with { Argb = swatches[next].Argb });
+    }
+
+    private bool StepInkThickness(int delta)
+    {
+        var sizes = InkPalettes.ThicknessesFor(_penStyle.Kind);
+        var index = -1;
+        for (var i = 0; i < sizes.Count; i++)
+        {
+            if (Math.Abs(sizes[i] - _penStyle.Thickness) < 0.0001)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if (index < 0)
+        {
+            index = 0;
+        }
+
+        var next = index + delta;
+        if (next < 0 || next >= sizes.Count)
+        {
+            return false;
+        }
+
+        CommitInkStyle(_penStyle with { Thickness = sizes[next] });
+        return true;
+    }
+
     private void CommitInkStyle(PenStyle style)
     {
         _penStyle = style;
         _styleByKind[style.Kind] = style;
-        _settings.Pen = InkToolSettings.From(_styleByKind[PenKind.Pen]);
-        _settings.Highlighter = InkToolSettings.From(_styleByKind[PenKind.Highlighter]);
-        _settings.Calligraphy = InkToolSettings.From(_styleByKind[PenKind.Calligraphy]);
-        PersistSettings();
+        if (style.Kind == PenKind.Calligraphy)
+        {
+            _settings.Calligraphy = InkToolSettings.From(style);
+            PersistSettings();
+        }
         ApplyDrawingAttributes();
         if (IsDualLayout)
         {
@@ -10991,6 +11072,16 @@ public partial class MainWindow : Window
         if (_chromeMode != SessionChromeMode.Windowed && e.Key == Key.Escape)
         {
             SetChromeMode(SessionChromeMode.Windowed);
+            e.Handled = true;
+            return;
+        }
+
+        if (!SessionBar.IsCommandRowOpen &&
+            !controlDown &&
+            !altDown &&
+            TryHandleInkToolArrowKey(mnemonicKey, out var inkArrowHandled) &&
+            inkArrowHandled)
+        {
             e.Handled = true;
             return;
         }

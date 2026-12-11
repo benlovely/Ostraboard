@@ -2,6 +2,10 @@
 
 Fork of [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0, maintained by Ben Lovely.
 
+Source and releases: [github.com/benlovely/Ostraboard](https://github.com/benlovely/Ostraboard).
+Installers are published on the [releases](https://github.com/benlovely/Ostraboard/releases/) page.
+**www.ostraboard.com** redirects there.
+
 A native Windows 11 whiteboard built with C# and WPF. A retained viewport renders an unbounded world-coordinate document and draws the live pen stroke, which is read directly from the pen's packets. Finger ink uses WPF's dynamic ink renderer.
 
 How the project is developed and shipped is documented separately:
@@ -108,7 +112,7 @@ application serves both, and a tested binary can be promoted without being rebui
 Build all of them locally with:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 1.0.0
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.0.0
 ```
 
 Packaging is almost entirely CAB compression, so building every variant is slow. Pass
@@ -122,8 +126,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps
 The WiX toolset is pinned in `.config/dotnet-tools.json`. The script restores it and adds
 the UI and Util extensions, so no manual setup is required.
 
-The application and document icons, the installer artwork, and the site's favicons and
-social card are all generated from `src/SQLBI.Whiteboard/Assets/Ostraboard.svg` by
+The application and document icons and installer artwork are generated from
+`src/SQLBI.Whiteboard/Assets/Ostraboard.svg` by
 `.\scripts\build-assets.ps1`. The generated files are committed, so that script only needs
 running when the artwork changes.
 
@@ -131,28 +135,18 @@ running when the artwork changes.
 use it only if you ship through that infrastructure. Local builds use
 [docs/release-management.md](docs/release-management.md).
 
-## Landing page
+## Downloads
 
-`site/` holds the SQLBI-era marketing site (HTML in `site/`, styles in `site/styles.css`).
-It has been partially rebranded to Ostraboard in copy; point deployment at your own host when
-you publish downloads.
+**Released builds** live on GitHub:
 
-`.github/workflows/publish-site.yml` deploys it to GitHub Pages whenever `site/` changes on
-`main`. `site/CNAME` carries the custom domain so it survives each deployment. Asset paths
-are relative, so the page also works from the project-site URL before the domain resolves.
+- Repository: [benlovely/Ostraboard](https://github.com/benlovely/Ostraboard)
+- Installers and portable ZIPs: [Releases](https://github.com/benlovely/Ostraboard/releases/)
 
-Download links are resolved at load time, because the installer file name carries the
-version and cannot be hard-coded. The page reads `stable.json`, a release manifest
-generated into the same deployment by `scripts/build-release-manifests.ps1`, so an
-ordinary visit makes no API call. It falls back to the GitHub releases API when no stable
-release is published, which is also the only source that can describe a pre-release to a
-browser: `github.com` release-asset URLs send no CORS header, so a manifest attached to a
-release cannot be read from a page. Without scripting, or if both fail, every link stays
-pointing at the releases page.
+Each release attaches the MSIs, per-user installers, portable packages, and checksums built by
+`scripts/build-installer.ps1`. The pre-release **Dev** channel is a GitHub prerelease when you
+publish one.
 
-`stable.json` and `dev.json` are the same manifests the winget submission and the in-app
-update check read. They are generated per deployment, not committed. The schema is in
-[docs/release-management.md](docs/release-management.md).
+**www.ostraboard.com** redirects to that releases URL as a short download link.
 
 ## Application
 
@@ -192,6 +186,8 @@ Use **Copy settings** after finding a useful combination so the exact values can
 
 | Input | Behavior |
 | --- | --- |
+| Left / Right arrow | With Pen, Highlighter, or Calligraphy active, cycle the tool's color (wraps at the ends of the palette) without opening the color menu |
+| Up / Down arrow | With Pen, Highlighter, or Calligraphy active, step to the next larger or smaller ink size (does not wrap at the smallest or largest size) |
 | Pen tip | Current tool; Pen is selected at startup |
 | Shift + pen tip | Hold Shift before starting a stroke to constrain it to horizontal or vertical at a uniform width. Releasing ends the constraint; a mid-stroke press is ignored |
 | Pen hover | Show the ink-colored pointer preview (dot or highlighter rectangle) and hide the arrow |

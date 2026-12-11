@@ -13,6 +13,23 @@ First **Ostraboard** release. Forked from SQLBI Whiteboard 1.8.0, maintained by 
 The executable is `Ostraboard.exe`; settings and recovery files live under
 `%APPDATA%\Ostraboard` (and `%APPDATA%\Ostraboard Dev` for the pre-release channel). Ostraboard
 does not read or migrate SQLBI Whiteboard settings; a first launch starts from Ostraboard defaults.
+Installers install under `Program Files\Ostraboard` (or `%LOCALAPPDATA%\Programs\Ostraboard` for
+the per-user MSI). The WiX license screen shows **Copyright (c) 2026 Ben Lovely**.
+
+### Downloads
+Source and releases: [github.com/benlovely/Ostraboard](https://github.com/benlovely/Ostraboard).
+**www.ostraboard.com** redirects to the GitHub releases page (no separate marketing site).
+
+### About and ink defaults
+The About dialog includes a short note on *ostraka* and the tagline “Ostraka - Whiteboard.
+*Ostraboard.*” Each launch starts with pen **black** at size **4** and highlighter **yellow**
+at size **6**; those choices are not restored from the previous session (calligraphy settings
+still save).
+
+### Ink keyboard shortcuts
+With **Pen**, **Highlighter**, or **Calligraphy** selected, **Left** and **Right** cycle colors
+(wrapping); **Up** and **Down** step through ink sizes without opening the toolbar menus (no wrap
+at the ends).
 
 ### Eraser
 The eraser removes only ink under the cursor instead of deleting entire strokes. A dashed circle
@@ -54,11 +71,10 @@ Mouse drawing is always on with no first-run prompt. The freehand lasso and its 
 entry are hidden. Automatic update checks are off and cannot be enabled until an Ostraboard
 release feed exists.
 
-### Branding and install
+### Branding
 Product name **Ostraboard**, version **2.0.0**, copyright **Ben Lovely**, contact
 [benlovely@gmail.com](mailto:benlovely@gmail.com) on About, with acknowledgment of the SQLBI
-Whiteboard 1.8.0 fork. Installers and portable packages are named `Ostraboard.*` and install
-under `Program Files\Ostraboard` (or `%LOCALAPPDATA%\Programs\Ostraboard` for the per-user MSI).
+Whiteboard 1.8.0 fork. Installers and portable packages are named `Ostraboard.*`.
 
 ## 1.8.0 - 5 December 2026
 

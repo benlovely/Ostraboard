@@ -6,7 +6,7 @@ Publisher: Ben Lovely
 PublisherSupportUrl: mailto:benlovely@gmail.com
 PackageName: Ostraboard
 License: MIT
-LicenseUrl: https://github.com/sql-bi/SQLBI-Whiteboard/blob/main/LICENSE
+LicenseUrl: https://github.com/benlovely/Ostraboard/blob/main/LICENSE
 Copyright: Copyright (c) 2026 Ben Lovely. Released under the MIT License.
 ShortDescription: A native Windows whiteboard for pen, touch, and live application capture.
 Description: |-

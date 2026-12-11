@@ -25,6 +25,9 @@
   <data name="About_License" xml:space="preserve">
     <value>MIT License</value>
   </data>
+  <data name="About_OstrakaDefinition" xml:space="preserve">
+    <value>Ostraka are broken pieces of pottery or flat stones used in the ancient world as an inexpensive writing surface for everyday notes, sketches, and rough drafts.</value>
+  </data>
   <data name="About_ProductName" xml:space="preserve">
     <value>Ostraboard</value>
   </data>

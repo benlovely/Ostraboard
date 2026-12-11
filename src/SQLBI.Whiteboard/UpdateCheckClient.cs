@@ -15,7 +15,7 @@ internal sealed class UpdateCheckResult
 
 internal static class UpdateCheckClient
 {
-    public const string DownloadUrl = "https://whiteboard.sqlbi.com/#get";
+    public const string DownloadUrl = "https://github.com/benlovely/Ostraboard/releases/";
 
     // The release manifests the download page and the winget submission already read,
     // published beside the site by scripts/build-release-manifests.ps1. The same file is
