@@ -120,7 +120,7 @@ Packaging is almost entirely CAB compression, so building every variant is slow.
 the diagonal pair, which still exercises both sides of every conditional in the source:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Variants stable/perMachine,dev/perUser
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Variants stable/perMachine,dev/perUser
 ```
 
 The WiX toolset is pinned in `.config/dotnet-tools.json`. The script restores it and adds
