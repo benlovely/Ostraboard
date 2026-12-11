@@ -11,8 +11,8 @@ person would notice. The heading shape is parsed by `scripts/release-notes.ps1`.
 
 First **Ostraboard** release. Forked from SQLBI Whiteboard 1.8.0, maintained by Ben Lovely.
 The executable is `Ostraboard.exe`; settings and recovery files live under
-`%APPDATA%\Ostraboard` (and `%APPDATA%\Ostraboard Dev` for the pre-release channel). On first
-launch, data is moved automatically from the old `%APPDATA%\SQLBI\Whiteboard` layout if present.
+`%APPDATA%\Ostraboard` (and `%APPDATA%\Ostraboard Dev` for the pre-release channel). Ostraboard
+does not read or migrate SQLBI Whiteboard settings; a first launch starts from Ostraboard defaults.
 
 ### Eraser
 The eraser removes only ink under the cursor instead of deleting entire strokes. A dashed circle
