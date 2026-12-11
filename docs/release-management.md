@@ -85,7 +85,7 @@ build agent does not have.
 ## Regenerating brand assets
 
 Only needed when the artwork changes. The master is
-`src/SQLBI.Whiteboard/Assets/SQLBI.Whiteboard.svg`; everything else is generated and must
+`src/SQLBI.Whiteboard/Assets/Ostraboard.svg`; everything else is generated and must
 not be hand-edited.
 
 ```powershell

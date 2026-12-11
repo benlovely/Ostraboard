@@ -24,8 +24,8 @@
     Version="__VERSION__" />
 
   <Properties>
-    <DisplayName>SQLBI Whiteboard</DisplayName>
-    <PublisherDisplayName>SQLBI Corp</PublisherDisplayName>
+    <DisplayName>Ostraboard</DisplayName>
+    <PublisherDisplayName>Ben Lovely</PublisherDisplayName>
     <Description>A native Windows 11 whiteboard for pen, touch, and live application capture.</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -48,7 +48,7 @@
         Executable="SQLBI.Whiteboard.exe"
         EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-          DisplayName="SQLBI Whiteboard"
+          DisplayName="Ostraboard"
           Description="A native Windows 11 whiteboard for pen, touch, and live application capture."
           BackgroundColor="transparent"
           Square150x150Logo="Assets\Square150x150Logo.png"
@@ -62,7 +62,7 @@
             <uap:SupportedFileTypes>
               <uap:FileType>.wboard</uap:FileType>
             </uap:SupportedFileTypes>
-            <uap:DisplayName>SQLBI Whiteboard board</uap:DisplayName>
+            <uap:DisplayName>Ostraboard board</uap:DisplayName>
             <uap:Logo>Assets\DocumentLogo.png</uap:Logo>
             <uap:EditFlags OpenIsSafe="true" />
             <desktop2:ThumbnailHandler Clsid="7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715" />
@@ -73,14 +73,14 @@
             <uap:SupportedFileTypes>
               <uap:FileType>.wimport</uap:FileType>
             </uap:SupportedFileTypes>
-            <uap:DisplayName>SQLBI Whiteboard import</uap:DisplayName>
+            <uap:DisplayName>Ostraboard import</uap:DisplayName>
             <uap:Logo>Assets\DocumentLogo.png</uap:Logo>
             <uap:EditFlags OpenIsSafe="true" />
           </uap3:FileTypeAssociation>
         </uap3:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:SurrogateServer DisplayName="SQLBI Whiteboard thumbnail">
+            <com:SurrogateServer DisplayName="Ostraboard thumbnail">
               <com:Class
                   Id="7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715"
                   Path="SQLBI.Whiteboard.ThumbnailHandler.dll"

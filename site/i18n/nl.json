@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "SQLBI Whiteboard in zijn echte venster: een vastgelegde Power BI-matrix met markeerstiftstrepen, een DAX-measure en aantekeningen in rode pen."
+      "text": "Ostraboard in zijn echte venster: een vastgelegde Power BI-matrix met markeerstiftstrepen, een DAX-measure en aantekeningen in rode pen."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard, vijftig seconden"
+      "text": "Ostraboard, vijftig seconden"
     }
   }
 }

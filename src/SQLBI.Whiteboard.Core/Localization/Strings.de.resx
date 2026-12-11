@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>Info zu SQLBI Whiteboard</value>
+    <value>Info zu Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Version {0} ist verfügbar.</value>
@@ -124,7 +124,7 @@
     <value>Das ausgewählte Fenster wurde geschlossen. Wählen Sie ein anderes Fenster.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} Spalten</value>
@@ -133,7 +133,7 @@
     <value>{0} enthält nichts zum Importieren.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} hat nicht gespeicherte Änderungen vom {1}, die beim unerwarteten Beenden von SQLBI Whiteboard zurückgeblieben sind.&#10;&#10;Diese Änderungen statt der gespeicherten Datei öffnen? Bei „Nein“ wird die gespeicherte Datei geöffnet, und die Änderungen werden verworfen.</value>
+    <value>{0} hat nicht gespeicherte Änderungen vom {1}, die beim unerwarteten Beenden von Ostraboard zurückgeblieben sind.&#10;&#10;Diese Änderungen statt der gespeicherten Datei öffnen? Bei „Nein“ wird die gespeicherte Datei geöffnet, und die Änderungen werden verworfen.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} ist zu groß, um als Text importiert zu werden.</value>
@@ -295,10 +295,10 @@
     <value>Folie {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard wurde unerwartet beendet, während ein Board geöffnet war.&#10;&#10;Wiederherstellen? Bei „Nein“ wird es verworfen.</value>
+    <value>Ostraboard wurde unerwartet beendet, während ein Board geöffnet war.&#10;&#10;Wiederherstellen? Bei „Nein“ wird es verworfen.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard wurde unerwartet beendet, während {0} Boards geöffnet waren. Das zuletzt verwendete kann jetzt wiederhergestellt werden, die anderen werden beim nächsten Start angeboten.&#10;&#10;Wiederherstellen? Bei „Nein“ wird es verworfen.</value>
+    <value>Ostraboard wurde unerwartet beendet, während {0} Boards geöffnet waren. Das zuletzt verwendete kann jetzt wiederhergestellt werden, die anderen werden beim nächsten Start angeboten.&#10;&#10;Wiederherstellen? Bei „Nein“ wird es verworfen.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Unterricht</value>
@@ -313,7 +313,7 @@
     <value>Auf dem Board gibt es nichts zu exportieren.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Diese Objekte haben in SQLBI Whiteboard keine Entsprechung und wurden nicht importiert:&#10;&#10;{0}</value>
+    <value>Diese Objekte haben in Ostraboard keine Entsprechung und wurden nicht importiert:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard-Dokument|*.wboard</value>
@@ -1567,7 +1567,7 @@
     <value>Mausmodus aktivieren</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard ist für Stift und Touchscreen gedacht. Wenn Sie lieber eine Maus verwenden, können Sie „Zeichnen mit der Maus“ in den Einstellungen aktivieren.</value>
+    <value>Ostraboard ist für Stift und Touchscreen gedacht. Wenn Sie lieber eine Maus verwenden, können Sie „Zeichnen mit der Maus“ in den Einstellungen aktivieren.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>Die linke Taste verwendet dann das ausgewählte Werkzeug, und Strg mit der linken Taste verschiebt einen Container oder ändert seine Größe. Zum Schwenken mit der rechten oder mittleren Taste ziehen, die Leertaste gedrückt halten und ziehen oder H für das Schwenkwerkzeug drücken. Eine Maus meldet keinen Druck, daher wird Freihand in gleichmäßiger Breite gezeichnet. Am Stift ändert sich nichts.</value>
@@ -1585,7 +1585,7 @@
     <value>Kein Stift oder Touchscreen gefunden</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard ist zum Zeichnen mit Stift oder Finger gemacht. Windows meldet auf diesem Computer weder ein Stifttablet noch einen Touchscreen.</value>
+    <value>Ostraboard ist zum Zeichnen mit Stift oder Finger gemacht. Windows meldet auf diesem Computer weder ein Stifttablet noch einen Touchscreen.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Ein Rahmen um jede Folie</value>
@@ -1618,7 +1618,7 @@
     <value>Info</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>Info zu SQLBI Whiteboard</value>
+    <value>Info zu Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Rahmen hinzufügen: eine auf das Board gezeichnete Folie, die beim Export unverändert übernommen wird</value>
@@ -1900,7 +1900,7 @@
     <value>Nicht gespeicherte Änderungen</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} ist verfügbar.</value>
+    <value>Ostraboard {0} ist verfügbar.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

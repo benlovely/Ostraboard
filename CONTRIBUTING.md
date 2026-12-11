@@ -85,7 +85,7 @@ by upgrading, not what the diff did — that file becomes the GitHub release bod
 [What's new](https://whiteboard.sqlbi.com/changelog.html) page, so it is the only version
 history most people will ever read. Pre-release Dev builds need no entry.
 
-**Brand assets are generated.** Only `src/SQLBI.Whiteboard/Assets/SQLBI.Whiteboard.svg` is
+**Brand assets are generated.** Only `src/SQLBI.Whiteboard/Assets/Ostraboard.svg` is
 authored. Icons, installer artwork, and web assets come from `scripts/build-assets.ps1`, and
 hand edits are lost on the next run. Colors must change in both the SVG and
 `tools/AssetGenerator/Program.cs`.

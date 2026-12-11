@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "Gerçek penceresinde SQLBI Whiteboard: vurgulayıcı işaretleri olan yakalanmış bir Power BI matrisi, bir DAX ölçüsü ve kırmızı kalem notları."
+      "text": "Gerçek penceresinde Ostraboard: vurgulayıcı işaretleri olan yakalanmış bir Power BI matrisi, bir DAX ölçüsü ve kırmızı kalem notları."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard, elli saniye"
+      "text": "Ostraboard, elli saniye"
     }
   }
 }

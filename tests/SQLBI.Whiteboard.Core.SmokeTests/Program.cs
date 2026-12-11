@@ -1148,8 +1148,8 @@ Assert(
     !defaultSettings.StartFullScreen &&
     !defaultSettings.EnableAutoFullScreen &&
     defaultSettings.FingerMode == FingerMode.WhenNoPen &&
-    defaultSettings.CheckForUpdates,
-    "Missing settings should default to Wacom-if-present, a windowed start without auto full screen, finger drawing when no pen is detected, and update checks on.");
+    !defaultSettings.CheckForUpdates,
+    "Missing settings should default to Wacom-if-present, a windowed start without auto full screen, finger drawing when no pen is detected, and update checks off.");
 // A mode decides which of the design-era controls exist and does not change what
 // a board contains. Design is the default, and the toggle on the View row has to
 // have somewhere to come back to.

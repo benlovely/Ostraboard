@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>SQLBI Whiteboard について</value>
+    <value>Ostraboard について</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>バージョン {0} が利用可能です。</value>
@@ -124,7 +124,7 @@
     <value>選択したウィンドウは閉じられました。別のウィンドウを選択してください。</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} 列</value>
@@ -133,7 +133,7 @@
     <value>{0} にはインポートするものがありません。</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} には、SQLBI Whiteboard が予期せず終了したときに残された {1} の未保存の変更があります。&#10;&#10;保存されたファイルの代わりにこの変更を開きますか? [いいえ] を選択すると、保存されたファイルが開き、変更は破棄されます。</value>
+    <value>{0} には、Ostraboard が予期せず終了したときに残された {1} の未保存の変更があります。&#10;&#10;保存されたファイルの代わりにこの変更を開きますか? [いいえ] を選択すると、保存されたファイルが開き、変更は破棄されます。</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} はテキストとしてインポートするには大きすぎます。</value>
@@ -295,10 +295,10 @@
     <value>スライド {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>ボードを開いている間に SQLBI Whiteboard が予期せず終了しました。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
+    <value>ボードを開いている間に Ostraboard が予期せず終了しました。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>{0} 個のボードを開いている間に SQLBI Whiteboard が予期せず終了しました。最新のボードは今すぐ回復でき、その他のボードは次回の起動時に回復できます。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
+    <value>{0} 個のボードを開いている間に Ostraboard が予期せず終了しました。最新のボードは今すぐ回復でき、その他のボードは次回の起動時に回復できます。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>授業</value>
@@ -313,7 +313,7 @@
     <value>ボードにエクスポートするものがありません。</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>次のオブジェクトは SQLBI Whiteboard に対応するものがないため、インポートされませんでした:&#10;&#10;{0}</value>
+    <value>次のオブジェクトは Ostraboard に対応するものがないため、インポートされませんでした:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard ドキュメント|*.wboard</value>
@@ -1549,7 +1549,7 @@
     <value>マウス モードを有効にする</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard はペンとタッチスクリーン向けに設計されています。マウスを使用したい場合は、基本設定でマウス描画をオンにできます。</value>
+    <value>Ostraboard はペンとタッチスクリーン向けに設計されています。マウスを使用したい場合は、基本設定でマウス描画をオンにできます。</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>オンにすると、左ボタンで選択したツールを使用し、Ctrl キーを押しながら左ボタンを使うとコンテナーを移動またはサイズ変更できます。画面を移動するには、右ボタンか中央ボタンでドラッグするか、Space キーを押しながらドラッグするか、H キーを押して画面移動ツールを使います。マウスは筆圧を報告しないため、インクは均一の太さで描画されます。ペンの動作は何も変わりません。</value>
@@ -1567,7 +1567,7 @@
     <value>ペンまたはタッチスクリーンが見つかりません</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard はペンや指で描画するために作られています。Windows では、このコンピューターにペン タブレットもタッチスクリーンも検出されていません。</value>
+    <value>Ostraboard はペンや指で描画するために作られています。Windows では、このコンピューターにペン タブレットもタッチスクリーンも検出されていません。</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>各スライドをフレームで囲む</value>
@@ -1600,7 +1600,7 @@
     <value>バージョン情報</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>SQLBI Whiteboard について</value>
+    <value>Ostraboard について</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>フレームを追加します。フレームはボード上に描くスライドで、エクスポートではそのまま使用されます</value>
@@ -1882,7 +1882,7 @@
     <value>保存されていない変更</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} が利用可能です。</value>
+    <value>Ostraboard {0} が利用可能です。</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

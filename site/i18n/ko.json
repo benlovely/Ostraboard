@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "실제 창에서 실행 중인 SQLBI Whiteboard: 형광펜 표시가 있는 캡처된 Power BI 행렬, DAX 측정값, 빨간 펜 주석."
+      "text": "실제 창에서 실행 중인 Ostraboard: 형광펜 표시가 있는 캡처된 Power BI 행렬, DAX 측정값, 빨간 펜 주석."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard, 50초"
+      "text": "Ostraboard, 50초"
     }
   }
 }

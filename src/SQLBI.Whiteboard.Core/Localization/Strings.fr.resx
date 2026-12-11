@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>À propos de SQLBI Whiteboard</value>
+    <value>À propos de Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>La version {0} est disponible.</value>
@@ -124,7 +124,7 @@
     <value>La fenêtre sélectionnée a été fermée. Choisissez une autre fenêtre.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} colonnes</value>
@@ -133,7 +133,7 @@
     <value>{0} ne contient rien à importer.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} contient des modifications non enregistrées du {1}, laissées lors de la fermeture inattendue de SQLBI Whiteboard.&#10;&#10;Ouvrir ces modifications au lieu du fichier enregistré ? Choisir Non ouvre le fichier enregistré et les supprime.</value>
+    <value>{0} contient des modifications non enregistrées du {1}, laissées lors de la fermeture inattendue de Ostraboard.&#10;&#10;Ouvrir ces modifications au lieu du fichier enregistré ? Choisir Non ouvre le fichier enregistré et les supprime.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} est trop volumineux pour être importé comme texte.</value>
@@ -295,10 +295,10 @@
     <value>Diapositive {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard s'est fermé de façon inattendue alors qu'un tableau était ouvert.&#10;&#10;Le récupérer ? Choisir Non le supprime.</value>
+    <value>Ostraboard s'est fermé de façon inattendue alors qu'un tableau était ouvert.&#10;&#10;Le récupérer ? Choisir Non le supprime.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard s'est fermé de façon inattendue avec {0} tableaux ouverts. Le plus récent peut être récupéré maintenant, et les autres seront proposés au prochain démarrage.&#10;&#10;Le récupérer ? Choisir Non le supprime.</value>
+    <value>Ostraboard s'est fermé de façon inattendue avec {0} tableaux ouverts. Le plus récent peut être récupéré maintenant, et les autres seront proposés au prochain démarrage.&#10;&#10;Le récupérer ? Choisir Non le supprime.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Enseignement</value>
@@ -313,7 +313,7 @@
     <value>Il n'y a rien à exporter sur le tableau.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Ces objets n'ont pas d'équivalent dans SQLBI Whiteboard et n'ont pas été importés :&#10;&#10;{0}</value>
+    <value>Ces objets n'ont pas d'équivalent dans Ostraboard et n'ont pas été importés :&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Document Whiteboard|*.wboard</value>
@@ -1567,7 +1567,7 @@
     <value>Activer le mode souris</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard est conçu pour un stylet et un écran tactile. Si vous préférez utiliser une souris, le Dessin à la souris peut être activé dans les Préférences.</value>
+    <value>Ostraboard est conçu pour un stylet et un écran tactile. Si vous préférez utiliser une souris, le Dessin à la souris peut être activé dans les Préférences.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>Le bouton gauche utilise alors l'outil sélectionné, et Ctrl avec le bouton gauche déplace et redimensionne un conteneur. Pour faire défiler, faites glisser avec le bouton droit ou central, maintenez Espace enfoncée et faites glisser, ou appuyez sur H pour l'outil Panoramique. Une souris ne signale aucune pression : l'encre est donc dessinée avec une largeur uniforme. Rien ne change pour le stylet.</value>
@@ -1585,7 +1585,7 @@
     <value>Aucun stylet ni écran tactile détecté</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard est conçu pour dessiner avec un stylet ou un doigt. Windows ne signale ni tablette à stylet ni écran tactile sur cet ordinateur.</value>
+    <value>Ostraboard est conçu pour dessiner avec un stylet ou un doigt. Windows ne signale ni tablette à stylet ni écran tactile sur cet ordinateur.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Un cadre autour de chaque diapositive</value>
@@ -1618,7 +1618,7 @@
     <value>À propos</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>À propos de SQLBI Whiteboard</value>
+    <value>À propos de Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Ajouter un cadre : une diapositive dessinée sur le tableau, qu'Exporter utilise telle quelle</value>
@@ -1900,7 +1900,7 @@
     <value>Modifications non enregistrées</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} est disponible.</value>
+    <value>Ostraboard {0} est disponible.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

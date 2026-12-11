@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>Informacje o SQLBI Whiteboard</value>
+    <value>Informacje o Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Dostępna jest wersja {0}.</value>
@@ -124,7 +124,7 @@
     <value>Wybrane okno zostało zamknięte. Wybierz inne okno.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>Kolumny: {0}</value>
@@ -133,7 +133,7 @@
     <value>Plik {0} nie zawiera niczego do zaimportowania.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>Plik {0} ma niezapisane zmiany z {1}, pozostawione po nieoczekiwanym zamknięciu aplikacji SQLBI Whiteboard.&#10;&#10;Otworzyć te zmiany zamiast zapisanego pliku? Wybranie opcji Nie otwiera zapisany plik i odrzuca zmiany.</value>
+    <value>Plik {0} ma niezapisane zmiany z {1}, pozostawione po nieoczekiwanym zamknięciu aplikacji Ostraboard.&#10;&#10;Otworzyć te zmiany zamiast zapisanego pliku? Wybranie opcji Nie otwiera zapisany plik i odrzuca zmiany.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>Plik {0} jest za duży, aby zaimportować go jako tekst.</value>
@@ -295,10 +295,10 @@
     <value>Slajd {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Aplikacja SQLBI Whiteboard została nieoczekiwanie zamknięta, gdy była otwarta tablica.&#10;&#10;Odzyskać ją? Wybranie opcji Nie powoduje jej odrzucenie.</value>
+    <value>Aplikacja Ostraboard została nieoczekiwanie zamknięta, gdy była otwarta tablica.&#10;&#10;Odzyskać ją? Wybranie opcji Nie powoduje jej odrzucenie.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Aplikacja SQLBI Whiteboard została nieoczekiwanie zamknięta przy otwartych tablicach (liczba: {0}). Najnowszą można odzyskać teraz, a pozostałe zostaną zaproponowane przy następnym uruchomieniu.&#10;&#10;Odzyskać ją? Wybranie opcji Nie powoduje jej odrzucenie.</value>
+    <value>Aplikacja Ostraboard została nieoczekiwanie zamknięta przy otwartych tablicach (liczba: {0}). Najnowszą można odzyskać teraz, a pozostałe zostaną zaproponowane przy następnym uruchomieniu.&#10;&#10;Odzyskać ją? Wybranie opcji Nie powoduje jej odrzucenie.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Nauczanie</value>
@@ -313,7 +313,7 @@
     <value>Na tablicy nie ma nic do wyeksportowania.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Te obiekty nie mają odpowiedników w SQLBI Whiteboard i nie zostały zaimportowane:&#10;&#10;{0}</value>
+    <value>Te obiekty nie mają odpowiedników w Ostraboard i nie zostały zaimportowane:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Dokument Whiteboard|*.wboard</value>
@@ -1585,7 +1585,7 @@
     <value>Włącz tryb myszy</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>Aplikacja SQLBI Whiteboard jest przeznaczona do pracy z piórem i ekranem dotykowym. Jeśli wolisz używać myszy, możesz włączyć rysowanie myszą w Preferencjach.</value>
+    <value>Aplikacja Ostraboard jest przeznaczona do pracy z piórem i ekranem dotykowym. Jeśli wolisz używać myszy, możesz włączyć rysowanie myszą w Preferencjach.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>Lewy przycisk używa wtedy wybranego narzędzia, a lewy przycisk z klawiszem Ctrl przenosi kontener i zmienia jego rozmiar. Aby przesunąć widok, przeciągnij prawym lub środkowym przyciskiem, przytrzymaj klawisz Space i przeciągnij albo naciśnij klawisz H, aby wybrać narzędzie Przesuń. Mysz nie zgłasza nacisku, więc pismo odręczne ma stałą szerokość. Działanie pióra się nie zmienia.</value>
@@ -1603,7 +1603,7 @@
     <value>Nie znaleziono pióra ani ekranu dotykowego</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>Aplikacja SQLBI Whiteboard jest przeznaczona do rysowania piórem lub palcem. System Windows nie zgłasza na tym komputerze tabletu z piórem ani ekranu dotykowego.</value>
+    <value>Aplikacja Ostraboard jest przeznaczona do rysowania piórem lub palcem. System Windows nie zgłasza na tym komputerze tabletu z piórem ani ekranu dotykowego.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Ramka wokół każdego slajdu</value>
@@ -1636,7 +1636,7 @@
     <value>Informacje</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>Informacje o SQLBI Whiteboard</value>
+    <value>Informacje o Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Dodaj ramkę: slajd narysowany na tablicy, który Eksport wykorzystuje bez zmian</value>
@@ -1918,7 +1918,7 @@
     <value>Niezapisane zmiany</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>Dostępna jest aplikacja SQLBI Whiteboard {0}.</value>
+    <value>Dostępna jest aplikacja Ostraboard {0}.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

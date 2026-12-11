@@ -1,4 +1,4 @@
-# SQLBI Whiteboard
+# Ostraboard
 
 Guidance for coding agents lives in tool-agnostic files, so that every contributor works
 from the same instructions. Read these before making changes:

@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "真实窗口中的 SQLBI Whiteboard：捕获的 Power BI 矩阵带有荧光笔标记，旁边是 DAX 度量值和红色笔批注。"
+      "text": "真实窗口中的 Ostraboard：捕获的 Power BI 矩阵带有荧光笔标记，旁边是 DAX 度量值和红色笔批注。"
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard，五十秒"
+      "text": "Ostraboard，五十秒"
     }
   }
 }

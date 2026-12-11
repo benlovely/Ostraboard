@@ -13,16 +13,16 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
 
-  <?define AppName = "SQLBI Whiteboard" ?>
+  <?define AppName = "Ostraboard" ?>
   <?define AppExecutableName = "SQLBI.Whiteboard.exe" ?>
-  <?define AppManufacturer = "SQLBI" ?>
-  <?define AppInstallFolder = "SQLBI" ?>
-  <?define AppInstallSubfolder = "Whiteboard" ?>
-  <?define AppUrlInfoAbout = "https://whiteboard.sqlbi.com" ?>
+  <?define AppManufacturer = "Ben Lovely" ?>
+  <?define AppInstallFolder = "Ben Lovely" ?>
+  <?define AppInstallSubfolder = "Ostraboard" ?>
+  <?define AppUrlInfoAbout = "mailto:benlovely@gmail.com" ?>
   <?define BoardExtension = "wboard" ?>
-  <?define BoardProgId = "SQLBI.Whiteboard.Board" ?>
+  <?define BoardProgId = "Ostraboard.Board" ?>
   <?define ImportExtension = "wimport" ?>
-  <?define ImportProgId = "SQLBI.Whiteboard.Import" ?>
+  <?define ImportProgId = "Ostraboard.Import" ?>
   <?define ThumbnailClsid = "7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715" ?>
   <?define ThumbnailHandlerCategory = "e357fccd-a995-4576-b01f-234630154e96" ?>
   <?define ThumbnailHandlerFile = "SQLBI.Whiteboard.ThumbnailHandler.dll" ?>
@@ -165,8 +165,8 @@
             KeyPath="yes" />
         <File
             Id="DocumentIcon"
-            Name="SQLBI.Whiteboard.Document.ico"
-            Source="$(var.PublishFolder)\SQLBI.Whiteboard.Document.ico" />
+            Name="Ostraboard.Document.ico"
+            Source="$(var.PublishFolder)\Ostraboard.Document.ico" />
 
         <?if $(var.RegistersFileType) = "yes" ?>
           <!--
@@ -255,7 +255,7 @@
       -->
       <Files Include="$(var.PublishFolder)\**">
         <Exclude Files="$(var.PublishFolder)\$(var.AppExecutableName)" />
-        <Exclude Files="$(var.PublishFolder)\SQLBI.Whiteboard.Document.ico" />
+        <Exclude Files="$(var.PublishFolder)\Ostraboard.Document.ico" />
         <Exclude Files="$(var.PublishFolder)\**\*.pdb" />
         <Exclude Files="$(var.PublishFolder)\**\*.xml" />
       </Files>

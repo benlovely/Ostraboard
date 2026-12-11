@@ -5,7 +5,7 @@
     installer banner and dialog background, and the Store tile images.
 
 .DESCRIPTION
-    The master artwork is src/SQLBI.Whiteboard/Assets/SQLBI.Whiteboard.svg. The generator
+    The master artwork is src/SQLBI.Whiteboard/Assets/Ostraboard.svg. The generator
     in tools/AssetGenerator mirrors that composition, so a color change belongs in both
     files. Outputs are committed, so this only needs running when the artwork changes.
 #>

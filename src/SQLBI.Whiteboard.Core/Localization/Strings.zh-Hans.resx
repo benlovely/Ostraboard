@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>关于 SQLBI Whiteboard</value>
+    <value>关于 Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>版本 {0} 现已推出。</value>
@@ -124,7 +124,7 @@
     <value>所选窗口已关闭。请选择其他窗口。</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} 栏</value>
@@ -133,7 +133,7 @@
     <value>{0} 中没有可导入的内容。</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} 有 {1} 时未保存的更改，这些更改是 SQLBI Whiteboard 意外关闭时遗留的。&#10;&#10;是否打开这些更改而不是已保存的文件？选择“否”将打开已保存的文件并放弃这些更改。</value>
+    <value>{0} 有 {1} 时未保存的更改，这些更改是 Ostraboard 意外关闭时遗留的。&#10;&#10;是否打开这些更改而不是已保存的文件？选择“否”将打开已保存的文件并放弃这些更改。</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} 太大，无法作为文本导入。</value>
@@ -295,10 +295,10 @@
     <value>幻灯片 {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard 在打开白板时意外关闭。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
+    <value>Ostraboard 在打开白板时意外关闭。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard 在打开 {0} 个白板时意外关闭。现在可以恢复最近的一个，其他白板将在下次启动时提供恢复。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
+    <value>Ostraboard 在打开 {0} 个白板时意外关闭。现在可以恢复最近的一个，其他白板将在下次启动时提供恢复。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>教学</value>
@@ -313,7 +313,7 @@
     <value>白板上没有可导出的内容。</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>以下对象在 SQLBI Whiteboard 中没有对应项，未导入：&#10;&#10;{0}</value>
+    <value>以下对象在 Ostraboard 中没有对应项，未导入：&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard 文档|*.wboard</value>
@@ -1549,7 +1549,7 @@
     <value>启用鼠标模式</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard 专为笔和触摸屏设计。如果想使用鼠标，可以在首选项中打开鼠标绘图。</value>
+    <value>Ostraboard 专为笔和触摸屏设计。如果想使用鼠标，可以在首选项中打开鼠标绘图。</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>打开后，鼠标左键使用所选工具，按住 Ctrl 和左键可移动容器和调整其大小。要平移，请用鼠标右键或中键拖动，或按住空格键拖动，或按 H 使用平移工具。鼠标不报告压力，因此墨迹以均匀的宽度绘制。笔的使用方式不变。</value>
@@ -1567,7 +1567,7 @@
     <value>未找到笔或触摸屏</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard 专为用笔或手指绘图而设计。Windows 报告此计算机上没有数位板，也没有触摸屏。</value>
+    <value>Ostraboard 专为用笔或手指绘图而设计。Windows 报告此计算机上没有数位板，也没有触摸屏。</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>在每张幻灯片周围添加框架</value>
@@ -1600,7 +1600,7 @@
     <value>关于</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>关于 SQLBI Whiteboard</value>
+    <value>关于 Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>添加框架：在白板上绘制的幻灯片，导出时按原样使用</value>
@@ -1882,7 +1882,7 @@
     <value>未保存的更改</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} 现已推出。</value>
+    <value>Ostraboard {0} 现已推出。</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

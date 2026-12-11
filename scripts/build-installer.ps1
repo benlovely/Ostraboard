@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 <#
 .SYNOPSIS
-    Publishes SQLBI Whiteboard and builds the per-machine MSI, the per-user MSI,
+    Publishes Ostraboard and builds the per-machine MSI, the per-user MSI,
     the portable ZIP, and an unsigned released-channel MSIX. Local equivalent of
     .azure/pipelines/build-whiteboard.yaml, minus code signing.
 
@@ -50,7 +50,7 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
 }
 
 $suffix = if ($SelfContained -eq 'true') { '' } else { '-frameworkdependent' }
-$artifactName = "SQLBI.Whiteboard.$Version.$Architecture$suffix"
+$artifactName = "Ostraboard.$Version.$Architecture$suffix"
 
 # WiX v4 requires a four-part numeric version; the informational version keeps the semver string.
 $fileVersion = if ($Version -match '^\d+\.\d+\.\d+$') { "$Version.0" } else { $Version }
@@ -115,8 +115,8 @@ try {
 
     # Note: '-d Name=(expression)' would be split into two arguments by PowerShell,
     # so every value is expanded into a quoted string first.
-    $sourceFile = Join-Path $installerRoot 'SQLBI.Whiteboard.wxs'
-    $localizationFile = Join-Path $installerRoot 'SQLBI.Whiteboard.en-us.wxl'
+    $sourceFile = Join-Path $installerRoot 'Ostraboard.wxs'
+    $localizationFile = Join-Path $installerRoot 'Ostraboard.en-us.wxl'
 
     # Both channels are built from one publish, so the released installers are produced by
     # the same run that produced the pre-release ones and can be promoted without rebuilding.

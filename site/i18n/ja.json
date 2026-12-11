@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "実際のウィンドウで表示した SQLBI Whiteboard。蛍光ペンで印を付けた Power BI のマトリックス、DAX メジャー、赤いペンの注釈。"
+      "text": "実際のウィンドウで表示した Ostraboard。蛍光ペンで印を付けた Power BI のマトリックス、DAX メジャー、赤いペンの注釈。"
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard、50 秒"
+      "text": "Ostraboard、50 秒"
     }
   }
 }

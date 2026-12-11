@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>SQLBI Whiteboard 정보</value>
+    <value>Ostraboard 정보</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>버전 {0}을(를) 사용할 수 있습니다.</value>
@@ -124,7 +124,7 @@
     <value>선택한 창이 닫혔습니다. 다른 창을 선택하세요.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0}열</value>
@@ -133,7 +133,7 @@
     <value>{0}에 가져올 항목이 없습니다.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0}에 SQLBI Whiteboard가 예기치 않게 종료되면서 남은 저장되지 않은 변경 내용({1})이 있습니다.&#10;&#10;저장된 파일 대신 이 변경 내용을 여시겠습니까? '아니요'를 선택하면 저장된 파일이 열리고 변경 내용은 삭제됩니다.</value>
+    <value>{0}에 Ostraboard가 예기치 않게 종료되면서 남은 저장되지 않은 변경 내용({1})이 있습니다.&#10;&#10;저장된 파일 대신 이 변경 내용을 여시겠습니까? '아니요'를 선택하면 저장된 파일이 열리고 변경 내용은 삭제됩니다.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0}은(는) 너무 커서 텍스트로 가져올 수 없습니다.</value>
@@ -295,10 +295,10 @@
     <value>슬라이드 {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>보드가 열려 있는 동안 SQLBI Whiteboard가 예기치 않게 종료되었습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
+    <value>보드가 열려 있는 동안 Ostraboard가 예기치 않게 종료되었습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>보드 {0}개가 열려 있는 상태에서 SQLBI Whiteboard가 예기치 않게 종료되었습니다. 가장 최근 보드는 지금 복구할 수 있으며, 나머지는 다음에 시작할 때 복구할 수 있습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
+    <value>보드 {0}개가 열려 있는 상태에서 Ostraboard가 예기치 않게 종료되었습니다. 가장 최근 보드는 지금 복구할 수 있으며, 나머지는 다음에 시작할 때 복구할 수 있습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>강의</value>
@@ -313,7 +313,7 @@
     <value>보드에 내보낼 내용이 없습니다.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>다음 개체는 SQLBI Whiteboard에 대응하는 항목이 없어 가져오지 않았습니다.&#10;&#10;{0}</value>
+    <value>다음 개체는 Ostraboard에 대응하는 항목이 없어 가져오지 않았습니다.&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard 문서|*.wboard</value>
@@ -1549,7 +1549,7 @@
     <value>마우스 모드 사용</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard는 펜과 터치스크린용으로 설계되었습니다. 마우스를 사용하려면 기본 설정에서 마우스 그리기를 켤 수 있습니다.</value>
+    <value>Ostraboard는 펜과 터치스크린용으로 설계되었습니다. 마우스를 사용하려면 기본 설정에서 마우스 그리기를 켤 수 있습니다.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>그러면 왼쪽 단추는 선택한 도구를 사용하고, Ctrl 키와 왼쪽 단추로 컨테이너를 이동하고 크기를 조정합니다. 화면을 이동하려면 오른쪽 또는 가운데 단추로 끌거나, Space 키를 누른 채 끌거나, H 키를 눌러 화면 이동 도구를 사용합니다. 마우스는 압력을 보고하지 않으므로 잉크가 일정한 굵기로 그려집니다. 펜 동작은 바뀌지 않습니다.</value>
@@ -1567,7 +1567,7 @@
     <value>펜이나 터치스크린을 찾을 수 없음</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard는 펜이나 손가락으로 그리도록 만들어졌습니다. Windows에서 이 컴퓨터에 펜 태블릿과 터치스크린이 없다고 보고합니다.</value>
+    <value>Ostraboard는 펜이나 손가락으로 그리도록 만들어졌습니다. Windows에서 이 컴퓨터에 펜 태블릿과 터치스크린이 없다고 보고합니다.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>각 슬라이드 주위에 프레임</value>
@@ -1600,7 +1600,7 @@
     <value>정보</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>SQLBI Whiteboard 정보</value>
+    <value>Ostraboard 정보</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>프레임 추가: 보드에 그리는 슬라이드이며, 내보내기에서 그대로 사용됩니다</value>
@@ -1882,7 +1882,7 @@
     <value>저장되지 않은 변경 내용</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0}을(를) 사용할 수 있습니다.</value>
+    <value>Ostraboard {0}을(를) 사용할 수 있습니다.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

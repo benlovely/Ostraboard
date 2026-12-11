@@ -116,7 +116,7 @@ The WiX toolset is pinned in `.config/dotnet-tools.json`. The script restores it
 the UI and Util extensions, so no manual setup is required.
 
 The application and document icons, the installer artwork, and the site's favicons and
-social card are all generated from `src/SQLBI.Whiteboard/Assets/SQLBI.Whiteboard.svg` by
+social card are all generated from `src/SQLBI.Whiteboard/Assets/Ostraboard.svg` by
 `.\scripts\build-assets.ps1`. The generated files are committed, so that script only needs
 running when the artwork changes.
 

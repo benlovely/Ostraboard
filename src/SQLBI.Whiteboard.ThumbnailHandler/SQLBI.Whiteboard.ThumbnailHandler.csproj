@@ -6,8 +6,8 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <AssemblyName>SQLBI.Whiteboard.ThumbnailHandler</AssemblyName>
     <RootNamespace>SQLBI.Whiteboard.ThumbnailHandler</RootNamespace>
-    <AssemblyTitle>SQLBI Whiteboard Thumbnail Handler</AssemblyTitle>
-    <Product>SQLBI Whiteboard</Product>
+    <AssemblyTitle>Ostraboard Thumbnail Handler</AssemblyTitle>
+    <Product>Ostraboard</Product>
     <Description>
       Explorer thumbnail handler for .wboard files. Reads the preview.png written
       on save; it must not load WPF. Published as a Native AOT in-process COM server.

@@ -14,7 +14,7 @@ $executable = Get-ChildItem -Path $outputRoot -Filter 'SQLBI.Whiteboard.exe' -Re
     Select-Object -First 1
 
 if (-not $executable) {
-    throw "SQLBI Whiteboard has not been built. Run scripts\build.ps1 first."
+    throw "Ostraboard has not been built. Run scripts\build.ps1 first."
 }
 
 Start-Process -FilePath $executable.FullName

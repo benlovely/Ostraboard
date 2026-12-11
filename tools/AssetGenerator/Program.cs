@@ -8,7 +8,7 @@ namespace SQLBI.Whiteboard.AssetGenerator;
 
 /// <summary>
 /// Renders every derived brand asset from the tile and glyph defined below, which mirror
-/// src/SQLBI.Whiteboard/Assets/SQLBI.Whiteboard.svg. Change a color here and in the SVG
+/// src/SQLBI.Whiteboard/Assets/Ostraboard.svg. Change a color here and in the SVG
 /// together, then re-run scripts/build-assets.ps1.
 /// </summary>
 internal static class Program

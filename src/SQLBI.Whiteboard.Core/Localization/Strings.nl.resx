@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>Over SQLBI Whiteboard</value>
+    <value>Over Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Versie {0} is beschikbaar.</value>
@@ -124,7 +124,7 @@
     <value>Het geselecteerde venster is gesloten. Kies een ander venster.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} kolommen</value>
@@ -133,7 +133,7 @@
     <value>{0} bevat niets om te importeren.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} heeft niet-opgeslagen wijzigingen van {1}, achtergebleven toen SQLBI Whiteboard onverwacht werd afgesloten.&#10;&#10;Die wijzigingen openen in plaats van het opgeslagen bestand? Als je Nee kiest, wordt het opgeslagen bestand geopend en worden de wijzigingen verwijderd.</value>
+    <value>{0} heeft niet-opgeslagen wijzigingen van {1}, achtergebleven toen Ostraboard onverwacht werd afgesloten.&#10;&#10;Die wijzigingen openen in plaats van het opgeslagen bestand? Als je Nee kiest, wordt het opgeslagen bestand geopend en worden de wijzigingen verwijderd.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} is te groot om als tekst te importeren.</value>
@@ -295,10 +295,10 @@
     <value>Dia {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard is onverwacht afgesloten terwijl er een bord geopend was.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
+    <value>Ostraboard is onverwacht afgesloten terwijl er een bord geopend was.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard is onverwacht afgesloten terwijl er {0} borden geopend waren. Het meest recente bord kan nu worden hersteld; de andere worden aangeboden wanneer je de app de volgende keer start.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
+    <value>Ostraboard is onverwacht afgesloten terwijl er {0} borden geopend waren. Het meest recente bord kan nu worden hersteld; de andere worden aangeboden wanneer je de app de volgende keer start.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Lesgeven</value>
@@ -313,7 +313,7 @@
     <value>Er staat niets op het bord om te exporteren.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Deze objecten hebben geen tegenhanger in SQLBI Whiteboard en zijn niet geïmporteerd:&#10;&#10;{0}</value>
+    <value>Deze objecten hebben geen tegenhanger in Ostraboard en zijn niet geïmporteerd:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard-document|*.wboard</value>
@@ -1567,7 +1567,7 @@
     <value>Muismodus inschakelen</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard is ontworpen voor een pen en een aanraakscherm. Als je liever een muis gebruikt, kun je Tekenen met muis inschakelen in Voorkeuren.</value>
+    <value>Ostraboard is ontworpen voor een pen en een aanraakscherm. Als je liever een muis gebruikt, kun je Tekenen met muis inschakelen in Voorkeuren.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>De linkerknop gebruikt dan het geselecteerde hulpmiddel, en met Ctrl en de linkerknop verplaats je een container of wijzig je het formaat ervan. Om te verschuiven sleep je met de rechter- of middelste knop, houd je Spatie ingedrukt en sleep je, of druk je op H voor het hulpmiddel Verschuiven. Een muis meldt geen druk, dus inkt wordt met een gelijkmatige breedte getekend. Aan de pen verandert niets.</value>
@@ -1585,7 +1585,7 @@
     <value>Geen pen of aanraakscherm gevonden</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard is gemaakt om te tekenen met een pen of een vinger. Windows meldt geen pentablet en geen aanraakscherm op deze computer.</value>
+    <value>Ostraboard is gemaakt om te tekenen met een pen of een vinger. Windows meldt geen pentablet en geen aanraakscherm op deze computer.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Een frame rond elke dia</value>
@@ -1618,7 +1618,7 @@
     <value>Info</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>Over SQLBI Whiteboard</value>
+    <value>Over Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Een frame toevoegen: een dia op het bord die Export ongewijzigd gebruikt</value>
@@ -1900,7 +1900,7 @@
     <value>Niet-opgeslagen wijzigingen</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>SQLBI Whiteboard {0} is beschikbaar.</value>
+    <value>Ostraboard {0} is beschikbaar.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

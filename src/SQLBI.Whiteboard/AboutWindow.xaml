@@ -62,18 +62,6 @@
                 benlovely@gmail.com
             </Hyperlink>
         </TextBlock>
-        <TextBlock x:Name="UpdateAvailable"
-                   Margin="0,8,0,0"
-                   FontFamily="Segoe UI"
-                   FontSize="13"
-                   Foreground="#FF1F2937"
-                   TextWrapping="Wrap"
-                   Visibility="Collapsed">
-            <Hyperlink NavigateUri="https://whiteboard.sqlbi.com/#get"
-                       RequestNavigate="SiteLink_RequestNavigate">
-                <Run x:Name="UpdateAvailableRun" />
-            </Hyperlink>
-        </TextBlock>
         <Button MinWidth="88"
                 MinHeight="32"
                 Padding="12,4"

@@ -19,7 +19,7 @@
     <value>Лицензия MIT</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>О программе SQLBI Whiteboard</value>
+    <value>О программе Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Доступна версия {0}.</value>
@@ -124,7 +124,7 @@
     <value>Выбранное окно закрыто. Выберите другое окно.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} — SQLBI Whiteboard{2}</value>
+    <value>{0}{1} — Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>Столбцы: {0}</value>
@@ -133,7 +133,7 @@
     <value>В файле «{0}» нет объектов для импорта.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>В файле «{0}» остались изменения от {1}, которые SQLBI Whiteboard не успел сохранить.&#10;&#10;Открыть восстановленную версию? Ответ «Нет» откроет сохранённый файл и отбросит изменения.</value>
+    <value>В файле «{0}» остались изменения от {1}, которые Ostraboard не успел сохранить.&#10;&#10;Открыть восстановленную версию? Ответ «Нет» откроет сохранённый файл и отбросит изменения.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>Файл «{0}» слишком велик для импорта в виде текста.</value>
@@ -238,7 +238,7 @@
     <value>Импорт из PowerPoint</value>
   </data>
   <data name="MainWindow_ImportFilter" xml:space="preserve">
-    <value>Поддерживаемые файлы|*.pptx;*.zip;*.wimport;*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg|Презентация PowerPoint|*.pptx|Экспорт Microsoft Whiteboard|*.zip|Файл импорта SQLBI Whiteboard|*.wimport|Изображения|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg</value>
+    <value>Поддерживаемые файлы|*.pptx;*.zip;*.wimport;*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg|Презентация PowerPoint|*.pptx|Экспорт Microsoft Whiteboard|*.zip|Файл импорта Ostraboard|*.wimport|Изображения|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.svg</value>
   </data>
   <data name="Toolbar_Lasso" xml:space="preserve">
     <value>Лассо</value>
@@ -295,10 +295,10 @@
     <value>Слайд {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard неожиданно завершил работу, пока доска была открыта.&#10;&#10;Восстановить доску? Ответ «Нет» удалит данные для её восстановления.</value>
+    <value>Ostraboard неожиданно завершил работу, пока доска была открыта.&#10;&#10;Восстановить доску? Ответ «Нет» удалит данные для её восстановления.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard неожиданно завершил работу. Открытых досок: {0}. Последнюю доску можно восстановить сейчас, остальные — при следующих запусках.&#10;&#10;Восстановить последнюю доску? Ответ «Нет» удалит данные для её восстановления.</value>
+    <value>Ostraboard неожиданно завершил работу. Открытых досок: {0}. Последнюю доску можно восстановить сейчас, остальные — при следующих запусках.&#10;&#10;Восстановить последнюю доску? Ответ «Нет» удалит данные для её восстановления.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Преподавание</value>
@@ -313,19 +313,19 @@
     <value>На доске нет объектов для экспорта.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Импорт пропустил объекты, которые SQLBI Whiteboard не поддерживает:&#10;&#10;{0}</value>
+    <value>Импорт пропустил объекты, которые Ostraboard не поддерживает:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
-    <value>Доска SQLBI Whiteboard|*.wboard</value>
+    <value>Доска Ostraboard|*.wboard</value>
   </data>
   <data name="MainWindow_OpenFilter" xml:space="preserve">
-    <value>Доски и импорт|*.wboard;*.wimport;*.pptx;*.zip|Доска SQLBI Whiteboard|*.wboard|Файл импорта SQLBI Whiteboard|*.wimport|Презентация PowerPoint|*.pptx|Экспорт Microsoft Whiteboard|*.zip</value>
+    <value>Доски и импорт|*.wboard;*.wimport;*.pptx;*.zip|Доска Ostraboard|*.wboard|Файл импорта Ostraboard|*.wimport|Презентация PowerPoint|*.pptx|Экспорт Microsoft Whiteboard|*.zip</value>
   </data>
   <data name="LiveView_CaptureNotSupported" xml:space="preserve">
     <value>Этот компьютер не поддерживает Windows Graphics Capture.</value>
   </data>
   <data name="Mermaid_RendererUnavailable" xml:space="preserve">
-    <value>Модуль отрисовки диаграмм недоступен. Проверьте WebView2 Runtime и перезапустите SQLBI Whiteboard.</value>
+    <value>Модуль отрисовки диаграмм недоступен. Проверьте WebView2 Runtime и перезапустите Ostraboard.</value>
   </data>
   <data name="Mermaid_TooManyDiagrams" xml:space="preserve">
     <value>В контейнере Markdown можно отобразить до 16 диаграмм.</value>
@@ -355,13 +355,13 @@
     <value>Модуль отрисовки диаграмм завершил работу.</value>
   </data>
   <data name="Mermaid_FilesMissing" xml:space="preserve">
-    <value>Файлы для отрисовки диаграмм отсутствуют или недоступны. Пересоберите или переустановите SQLBI Whiteboard.</value>
+    <value>Файлы для отрисовки диаграмм отсутствуют или недоступны. Пересоберите или переустановите Ostraboard.</value>
   </data>
   <data name="Mermaid_RendererStopped" xml:space="preserve">
-    <value>Модуль отрисовки диаграмм остановлен. Перезапустите SQLBI Whiteboard и попробуйте снова.</value>
+    <value>Модуль отрисовки диаграмм остановлен. Перезапустите Ostraboard и попробуйте снова.</value>
   </data>
   <data name="Mermaid_QueueFull" xml:space="preserve">
-    <value>Очередь диаграмм переполнена. Перезапустите SQLBI Whiteboard и попробуйте снова.</value>
+    <value>Очередь диаграмм переполнена. Перезапустите Ostraboard и попробуйте снова.</value>
   </data>
   <data name="MicrosoftImport_NotAnExport" xml:space="preserve">
     <value>Файл «{0}» не является экспортом Microsoft Whiteboard.</value>
@@ -754,7 +754,7 @@
     <value>Жёлтый</value>
   </data>
   <data name="Mermaid_MissingRuntime" xml:space="preserve">
-    <value>Для диаграмм Mermaid нужна среда Microsoft Edge WebView2 Runtime. Установите её и перезапустите SQLBI Whiteboard. Ссылка для скачивания есть в разделе вопросов и ответов на whiteboard.sqlbi.com.</value>
+    <value>Для диаграмм Mermaid нужна среда Microsoft Edge WebView2 Runtime. Установите её и перезапустите Ostraboard. Ссылка для скачивания есть в разделе вопросов и ответов на whiteboard.sqlbi.com.</value>
   </data>
   <data name="MicrosoftImport_App" xml:space="preserve">
     <value>Приложение</value>
@@ -916,7 +916,7 @@
     <value>Инструменты конструирования</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Description" xml:space="preserve">
-    <value>Через 20 секунд без ввода в SQLBI Whiteboard доска займёт весь экран. Работа в другом приложении не сбрасывает таймер, и фокус остаётся в этом приложении. Нажмите F11 или Esc, чтобы выйти из полноэкранного режима и начать отсчёт заново.</value>
+    <value>Через 20 секунд без ввода в Ostraboard доска займёт весь экран. Работа в другом приложении не сбрасывает таймер, и фокус остаётся в этом приложении. Нажмите F11 или Esc, чтобы выйти из полноэкранного режима и начать отсчёт заново.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
     <value>полноэкранный режим&#10;полный экран&#10;автоматически&#10;простой&#10;бездействие&#10;20 секунд&#10;фон&#10;фокус&#10;f11&#10;через 20 секунд</value>
@@ -1171,7 +1171,7 @@
     <value>Рисование мышью</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Description" xml:space="preserve">
-    <value>При переходе в другое приложение захват приостанавливается и на доске остаётся последний кадр. Открытие диалогов SQLBI Whiteboard не прерывает захват. Захваты, приостановленные вручную, остаются на паузе.</value>
+    <value>При переходе в другое приложение захват приостанавливается и на доске остаётся последний кадр. Открытие диалогов Ostraboard не прерывает захват. Захваты, приостановленные вручную, остаются на паузе.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
     <value>liveview&#10;захват в реальном времени&#10;захват&#10;пауза&#10;возобновить&#10;фокус&#10;фон&#10;GPU&#10;захват экрана&#10;приостановить&#10;в фоне&#10;заморозка</value>
@@ -1585,7 +1585,7 @@
     <value>Включить рисование мышью</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard поддерживает перо и сенсорный экран. Рисование мышью можно включить в настройках.</value>
+    <value>Ostraboard поддерживает перо и сенсорный экран. Рисование мышью можно включить в настройках.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>Левая кнопка использует выбранный инструмент, а с нажатой Ctrl перемещает контейнеры и меняет их размеры. Для панорамирования удерживайте пробел, правую или среднюю кнопку мыши и перетаскивайте полотно. Нажмите H, чтобы выбрать инструмент панорамирования. Мышь рисует штрихи одинаковой толщины. Режим работы пера не меняется.</value>
@@ -1603,7 +1603,7 @@
     <value>Перо и сенсорный экран не обнаружены</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard поддерживает рисование пером и пальцем. Windows не обнаружила на этом компьютере графический планшет или сенсорный экран.</value>
+    <value>Ostraboard поддерживает рисование пером и пальцем. Windows не обнаружила на этом компьютере графический планшет или сенсорный экран.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Рамка вокруг каждого слайда</value>
@@ -1636,7 +1636,7 @@
     <value>О программе</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>О программе SQLBI Whiteboard</value>
+    <value>О программе Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Добавить рамку. Эта область доски будет экспортирована отдельным слайдом.</value>
@@ -1918,7 +1918,7 @@
     <value>Несохранённые изменения</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>Доступна новая версия SQLBI Whiteboard {0}.</value>
+    <value>Доступна новая версия Ostraboard {0}.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

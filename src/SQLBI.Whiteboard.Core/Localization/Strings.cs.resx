@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>O aplikaci SQLBI Whiteboard</value>
+    <value>O aplikaci Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>Je k dispozici verze {0}.</value>
@@ -124,7 +124,7 @@
     <value>Vybrané okno bylo zavřeno. Zvolte jiné okno.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>Sloupce: {0}</value>
@@ -133,7 +133,7 @@
     <value>{0} neobsahuje nic k importu.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>Soubor {0} má neuložené změny z {1}, které zůstaly po neočekávaném ukončení aplikace SQLBI Whiteboard.&#10;&#10;Otevřít tyto změny místo uloženého souboru? Volbou Ne se otevře uložený soubor a změny se zahodí.</value>
+    <value>Soubor {0} má neuložené změny z {1}, které zůstaly po neočekávaném ukončení aplikace Ostraboard.&#10;&#10;Otevřít tyto změny místo uloženého souboru? Volbou Ne se otevře uložený soubor a změny se zahodí.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>Soubor {0} je příliš velký na import jako text.</value>
@@ -295,10 +295,10 @@
     <value>Snímek {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Aplikace SQLBI Whiteboard byla neočekávaně ukončena, když byla otevřená tabule.&#10;&#10;Obnovit ji? Volbou Ne se zahodí.</value>
+    <value>Aplikace Ostraboard byla neočekávaně ukončena, když byla otevřená tabule.&#10;&#10;Obnovit ji? Volbou Ne se zahodí.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Aplikace SQLBI Whiteboard byla neočekávaně ukončena s otevřenými tabulemi (celkem {0}). Nejnovější z nich lze obnovit nyní, ostatní se nabídnou při příštím spuštění.&#10;&#10;Obnovit ji? Volbou Ne se zahodí.</value>
+    <value>Aplikace Ostraboard byla neočekávaně ukončena s otevřenými tabulemi (celkem {0}). Nejnovější z nich lze obnovit nyní, ostatní se nabídnou při příštím spuštění.&#10;&#10;Obnovit ji? Volbou Ne se zahodí.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Výuka</value>
@@ -313,7 +313,7 @@
     <value>Na tabuli není nic k exportu.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Tyto objekty nemají v aplikaci SQLBI Whiteboard obdobu a nebyly importovány:&#10;&#10;{0}</value>
+    <value>Tyto objekty nemají v aplikaci Ostraboard obdobu a nebyly importovány:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Dokument Whiteboard|*.wboard</value>
@@ -1585,7 +1585,7 @@
     <value>Zapnout režim myši</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard je navržen pro pero a dotykovou obrazovku. Pokud chcete raději používat myš, můžete v Předvolbách zapnout Kreslení myší.</value>
+    <value>Ostraboard je navržen pro pero a dotykovou obrazovku. Pokud chcete raději používat myš, můžete v Předvolbách zapnout Kreslení myší.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>Levé tlačítko pak používá vybraný nástroj a klávesa Ctrl s levým tlačítkem přesouvá kontejner a mění jeho velikost. Pro posun táhněte pravým nebo prostředním tlačítkem, táhněte s podrženým mezerníkem nebo stiskněte H pro nástroj Posun. Myš nehlásí tlak, takže se rukopis kreslí stejnou šířkou. Na chování pera se nic nemění.</value>
@@ -1603,7 +1603,7 @@
     <value>Nebylo nalezeno pero ani dotyková obrazovka</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard je určen pro kreslení perem nebo prstem. Windows v tomto počítači nehlásí žádný pérový tablet ani dotykovou obrazovku.</value>
+    <value>Ostraboard je určen pro kreslení perem nebo prstem. Windows v tomto počítači nehlásí žádný pérový tablet ani dotykovou obrazovku.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Rámec kolem každého snímku</value>
@@ -1636,7 +1636,7 @@
     <value>O aplikaci</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>O aplikaci SQLBI Whiteboard</value>
+    <value>O aplikaci Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Přidat rámec: snímek nakreslený na tabuli, který Export použije tak, jak je</value>
@@ -1918,7 +1918,7 @@
     <value>Neuložené změny</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>Je k dispozici SQLBI Whiteboard {0}.</value>
+    <value>Je k dispozici Ostraboard {0}.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

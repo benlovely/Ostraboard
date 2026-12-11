@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "SQLBI Whiteboard ve skutečném okně: zachycená matice Power BI se značkami zvýrazňovače, míra DAX a červené poznámky perem."
+      "text": "Ostraboard ve skutečném okně: zachycená matice Power BI se značkami zvýrazňovače, míra DAX a červené poznámky perem."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard za padesát sekund"
+      "text": "Ostraboard za padesát sekund"
     }
   }
 }

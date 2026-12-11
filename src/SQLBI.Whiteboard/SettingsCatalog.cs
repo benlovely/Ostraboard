@@ -245,6 +245,8 @@ internal static class SettingsCatalog
 
     private static bool HiddenFromPreferences(AppSettings _) => false;
 
+    private static bool UpdatesOffered(AppSettings _) => false;
+
     public static IReadOnlyList<SettingDescriptor> All { get; } =
     [
         new()
@@ -727,6 +729,7 @@ internal static class SettingsCatalog
             KeywordsKey = "Settings_CheckForUpdates_Keywords",
             Editor = SettingEditorKind.BooleanSwitch,
             HideInStore = true,
+            EnabledWhen = UpdatesOffered,
         },
     ];
 

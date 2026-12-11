@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "SQLBI Whiteboard dans sa vraie fenêtre : une matrice Power BI capturée avec des marques de surligneur, une mesure DAX et des annotations au stylet rouge."
+      "text": "Ostraboard dans sa vraie fenêtre : une matrice Power BI capturée avec des marques de surligneur, une mesure DAX et des annotations au stylet rouge."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard, cinquante secondes"
+      "text": "Ostraboard, cinquante secondes"
     }
   }
 }

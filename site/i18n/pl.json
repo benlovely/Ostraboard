@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "SQLBI Whiteboard w rzeczywistym oknie: przechwycona macierz Power BI z oznaczeniami zakreślacza, miara DAX i czerwone adnotacje piórem."
+      "text": "Ostraboard w rzeczywistym oknie: przechwycona macierz Power BI z oznaczeniami zakreślacza, miara DAX i czerwone adnotacje piórem."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard w pięćdziesiąt sekund"
+      "text": "Ostraboard w pięćdziesiąt sekund"
     }
   }
 }

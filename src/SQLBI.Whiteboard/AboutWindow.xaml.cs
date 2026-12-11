@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Navigation;
-using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard;
@@ -14,7 +13,6 @@ public partial class AboutWindow : Window
         InitializeComponent();
         var version = AppVersion.Informational;
         VersionLabel.Text = UiStrings.Format("About_Version", version);
-        ShowUpdateLink(version);
     }
 
     private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
@@ -37,25 +35,4 @@ public partial class AboutWindow : Window
         e.Handled = true;
     }
 
-    private void ShowUpdateLink(string current)
-    {
-        if (StorePackage.IsStoreInstall)
-        {
-            return;
-        }
-
-        var settings = AppSettingsStore.Load();
-        if (!settings.CheckForUpdates ||
-            !UpdateVersion.IsNewer(current, settings.LatestKnownVersion) ||
-            string.Equals(
-                settings.LastDismissedVersion,
-                settings.LatestKnownVersion,
-                StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        UpdateAvailable.Visibility = Visibility.Visible;
-        UpdateAvailableRun.Text = UiStrings.Format("About_UpdateAvailable", settings.LatestKnownVersion);
-    }
 }

@@ -19,7 +19,7 @@
     <value>MIT License</value>
   </data>
   <data name="About_Title" xml:space="preserve">
-    <value>Sobre o SQLBI Whiteboard</value>
+    <value>Sobre o Ostraboard</value>
   </data>
   <data name="About_UpdateAvailable" xml:space="preserve">
     <value>A versão {0} está disponível.</value>
@@ -124,7 +124,7 @@
     <value>A janela selecionada foi fechada. Escolha outra janela.</value>
   </data>
   <data name="MainWindow_Title" xml:space="preserve">
-    <value>{0}{1} - SQLBI Whiteboard{2}</value>
+    <value>{0}{1} - Ostraboard{2}</value>
   </data>
   <data name="TextContainer_ColumnsHandle" xml:space="preserve">
     <value>{0} colunas</value>
@@ -133,7 +133,7 @@
     <value>{0} não tem nada para importar.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} tem alterações não salvas de {1}, deixadas quando o SQLBI Whiteboard foi fechado inesperadamente.&#10;&#10;Abrir essas alterações em vez do arquivo salvo? Se escolher Não, o arquivo salvo será aberto e as alterações serão descartadas.</value>
+    <value>{0} tem alterações não salvas de {1}, deixadas quando o Ostraboard foi fechado inesperadamente.&#10;&#10;Abrir essas alterações em vez do arquivo salvo? Se escolher Não, o arquivo salvo será aberto e as alterações serão descartadas.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} é grande demais para ser importado como texto.</value>
@@ -295,10 +295,10 @@
     <value>Slide {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>O SQLBI Whiteboard foi fechado inesperadamente enquanto um quadro estava aberto.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
+    <value>O Ostraboard foi fechado inesperadamente enquanto um quadro estava aberto.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>O SQLBI Whiteboard foi fechado inesperadamente com {0} quadros abertos. O mais recente pode ser recuperado agora, e os outros serão oferecidos na próxima vez que você iniciar.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
+    <value>O Ostraboard foi fechado inesperadamente com {0} quadros abertos. O mais recente pode ser recuperado agora, e os outros serão oferecidos na próxima vez que você iniciar.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Ensino</value>
@@ -313,7 +313,7 @@
     <value>Não há nada no quadro para exportar.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Estes objetos não têm equivalente no SQLBI Whiteboard e não foram importados:&#10;&#10;{0}</value>
+    <value>Estes objetos não têm equivalente no Ostraboard e não foram importados:&#10;&#10;{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Documento do Whiteboard|*.wboard</value>
@@ -1567,7 +1567,7 @@
     <value>Ativar o modo mouse</value>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>O SQLBI Whiteboard foi feito para caneta e tela sensível ao toque. Se preferir usar um mouse, o Desenho com mouse pode ser ativado em Preferências.</value>
+    <value>O Ostraboard foi feito para caneta e tela sensível ao toque. Se preferir usar um mouse, o Desenho com mouse pode ser ativado em Preferências.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>O botão esquerdo passa a usar a ferramenta selecionada, e Ctrl com o botão esquerdo move e redimensiona um contêiner. Para deslocar a visualização, arraste com o botão direito ou do meio, mantenha Espaço pressionado e arraste, ou pressione H para a ferramenta Panorâmica. O mouse não informa pressão, então a tinta é desenhada com largura uniforme. Nada muda para a caneta.</value>
@@ -1585,7 +1585,7 @@
     <value>Nenhuma caneta ou tela sensível ao toque encontrada</value>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>O SQLBI Whiteboard foi feito para desenhar com caneta ou com o dedo. O Windows não informa nenhuma mesa digitalizadora nem tela sensível ao toque neste computador.</value>
+    <value>O Ostraboard foi feito para desenhar com caneta ou com o dedo. O Windows não informa nenhuma mesa digitalizadora nem tela sensível ao toque neste computador.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>Uma moldura ao redor de cada slide</value>
@@ -1618,7 +1618,7 @@
     <value>Sobre</value>
   </data>
   <data name="Chrome_AboutTooltip" xml:space="preserve">
-    <value>Sobre o SQLBI Whiteboard</value>
+    <value>Sobre o Ostraboard</value>
   </data>
   <data name="Chrome_FrameTooltip" xml:space="preserve">
     <value>Adicionar uma moldura: um slide desenhado no quadro, que Exportar usa como está</value>
@@ -1900,7 +1900,7 @@
     <value>Alterações não salvas</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
-    <value>O SQLBI Whiteboard {0} está disponível.</value>
+    <value>O Ostraboard {0} está disponível.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

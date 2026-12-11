@@ -1,6 +1,6 @@
 {
   "name": "sqlbi-whiteboard",
-  "displayName": "SQLBI Whiteboard",
+  "displayName": "Ostraboard",
   "description": "Opens .wboard files as the embedded preview image instead of a ZIP archive.",
   "version": "1.0.1",
   "publisher": "sqlbi",
@@ -32,7 +32,7 @@
     "languages": [
       {
         "id": "wboard",
-        "aliases": ["Whiteboard", "SQLBI Whiteboard"],
+        "aliases": ["Whiteboard", "Ostraboard"],
         "extensions": [".wboard"]
       },
       {

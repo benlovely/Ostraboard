@@ -277,7 +277,7 @@
     },
     "hero.imageAlt": {
       "source": "35343d4647e0",
-      "text": "SQLBI Whiteboard в настоящем окне: захваченная матрица Power BI с пометками маркером, мера DAX и красные аннотации пером."
+      "text": "Ostraboard в настоящем окне: захваченная матрица Power BI с пометками маркером, мера DAX и красные аннотации пером."
     },
     "teaser.label": {
       "source": "07598090f8cd",
@@ -285,7 +285,7 @@
     },
     "teaser.videoTitle": {
       "source": "ed8272b03a33",
-      "text": "SQLBI Whiteboard за пятьдесят секунд"
+      "text": "Ostraboard за пятьдесят секунд"
     }
   }
 }

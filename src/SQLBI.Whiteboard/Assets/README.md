@@ -1,10 +1,9 @@
 # Application icon
 
-`SQLBI.Whiteboard.svg` is the master artwork: the Fluent whiteboard glyph in white on a
-rounded tile filled with the SQLBI brand gradient, `#F42727` to `#B71D1D`, the same pair
-Bravo uses.
+`Ostraboard.svg` is the master artwork: the Fluent whiteboard glyph in white on a
+rounded tile filled with a warm sand gradient (`#E8B86D` to `#9A6B2F`).
 
-`SQLBI.Whiteboard.Document.ico` is the icon Explorer shows on `.wboard` files: a sheet with
+`Ostraboard.Document.ico` is the icon Explorer shows on `.wboard` files: a sheet with
 a turned corner carrying the same mark, so a board is not mistaken for the application. It
 is copied beside the executable at build time because the installer registers it as the
 `DefaultIcon` for the file type.
@@ -21,22 +20,9 @@ Do not edit them by hand; change the SVG and the matching values in
 `tools/AssetGenerator/Program.cs`, then run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-assets.ps1
+dotnet run --project tools/AssetGenerator/AssetGenerator.csproj -c Release -- <repository-root>
 ```
 
-`SQLBI.Whiteboard.svg` is derived from Microsoft Fluent UI System Icons'
-`whiteboard_24_filled` glyph. The toolbar uses `inking_tool`, `highlight`,
-`calligraphy_pen`, `resize_image`, `record`, `eraser`, `arrow_move` (24 regular),
-and `chevron_down` (16 regular) from the same set. The session tab strip uses
-`document`, `folder_open`, `save`, `arrow_undo`, `arrow_redo`, `copy`,
-`clipboard_paste`, `full_screen_maximize`, `window`, `live`, `pause`,
-`play`, `plug_disconnected`, `arrow_sync`, `settings`, `info`, and `dismiss`
-(24 regular).
-obtained from
-`@fluentui/svg-icons` version 1.1.308:
-
-https://unpkg.com/@fluentui/svg-icons@1.1.308/icons/whiteboard_24_filled.svg
-
-The upstream project is Copyright (c) 2020 Microsoft Corporation and is
-distributed under the MIT License. The license text is included in
-`FluentSystemIcons-LICENSE.txt`.
+`Ostraboard.svg` is derived from Microsoft Fluent UI System Icons'
+`whiteboard_24_filled` glyph. The toolbar uses glyphs from the same set.
+See `FluentSystemIcons-LICENSE.txt`.

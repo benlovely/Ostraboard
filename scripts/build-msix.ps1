@@ -136,7 +136,7 @@ try {
     & $makePriPath new /pr $priRoot /cf $priConfig /mn (Join-Path $priRoot 'AppxManifest.xml') /of (Join-Path $staging 'resources.pri') /o
     if ($LASTEXITCODE -ne 0) { throw "makepri new failed with exit code $LASTEXITCODE" }
 
-    $msixPath = Join-Path $OutputFolder "SQLBI.Whiteboard.$Version.$Architecture.msix"
+    $msixPath = Join-Path $OutputFolder "Ostraboard.$Version.$Architecture.msix"
     # Print the identity. A Store rejection reads as three separate errors, so
     # having the packed values in the build log is what makes it one glance.
     Write-Host "    Identity Name : $PackageName"

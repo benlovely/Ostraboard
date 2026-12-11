@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+# Placeholder for a future winget submission. Set InstallerUrl and InstallerSha256 when
+# installers are published.
+PackageIdentifier: BenLovely.Ostraboard
+PackageVersion: 2.0.0
+MinimumOSVersion: 10.0.19041.0
+InstallerType: wix
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+Installers: []
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -19,7 +19,7 @@ submittable without extra arguments.
 |---|---|---|
 | `Package/Identity/Name` | `17351SQLBICorp.SQLBIWhiteboard` | `build-msix.ps1` default |
 | `Package/Identity/Publisher` | `CN=922444FE-B5BD-491C-A501-DD2EC37191C8` | `build-msix.ps1` default |
-| `Package/Properties/PublisherDisplayName` | `SQLBI Corp` | `AppxManifest.xml` |
+| `Package/Properties/PublisherDisplayName` | `Ben Lovely` | `AppxManifest.xml` |
 | Package family name (PFN) | `17351SQLBICorp.SQLBIWhiteboard_x5fb4jp2zkb6m` | derived, never written |
 | Package SID | `S-1-15-2-1890532371-2375246573-3128893498-3639117771-3030907503-1416850920-4129476770` | derived, never written |
 | Store ID | `9NN5N0L2TMTF` | Partner Center only |
@@ -46,8 +46,8 @@ A Store rejection reports Name, Publisher, and PFN as three separate errors.
 It is one problem: fix the first two and the rest follow.
 
 Three fields that look like the same name and are not: `PublisherDisplayName`
-is `SQLBI Corp` with no period, the copyright string elsewhere in the product
-is `SQLBI Corp.` with one, and the manifest `Publisher` is the Store identity
+is `Ben Lovely` with no period, the copyright string elsewhere in the product
+is `Ben Lovely.` with one, and the manifest `Publisher` is the Store identity
 `CN=<GUID>` rather than anything readable. Changing one to match another is a
 rejection.
 
@@ -94,7 +94,7 @@ Done once for 0.9.2. Only the version-specific parts — packages, screenshots
 when the UI changes, and **What's new** from the second submission onwards —
 repeat.
 
-1. **Reserve the name** “SQLBI Whiteboard” (Windows desktop). Done — the
+1. **Reserve the name** “Ostraboard” (Windows desktop). Done — the
    identity above is the result. If it is ever re-reserved, update the defaults
    in `scripts/build-msix.ps1`.
 2. **Age rating** questionnaire.
@@ -159,12 +159,12 @@ about another vendor's product buys nothing and risks certification.
 
 ### Product name
 
-`SQLBI Whiteboard`, reserved and pre-selected. Nothing to do.
+`Ostraboard`, reserved and pre-selected. Nothing to do.
 
 ### Description
 
 ```
-SQLBI Whiteboard is a pen-first canvas for live explanation. Draw on DAX and SQL code, pin a live application window onto the board, and keep your ink attached to whatever you are talking about.
+Ostraboard is a pen-first canvas for live explanation. Draw on DAX and SQL code, pin a live application window onto the board, and keep your ink attached to whatever you are talking about.
 
 It is a native Windows application, not a service. There is no account to create, nothing to sign in to, and your boards are ordinary files on your own disk.
 
@@ -275,10 +275,11 @@ A native Windows whiteboard for pen, touch, and live application capture. Draw o
 | Field | Value |
 |---|---|
 | Keywords | `whiteboard`, `digital ink`, `pen tablet`, `DAX`, `T-SQL`, `screen annotation`, `teaching` |
-| Copyright and trademark info | `© 2026 SQLBI Corp. Released under the MIT License.` |
+| Copyright and trademark info | `© 2026 Ben Lovely. Released under the MIT License.` |
 | Additional license terms | Empty. MIT is stated in the description; amending the standard terms only adds review |
-| Developed by | `SQLBI Corp` |
+| Developed by | `Ben Lovely` |
 
 Seven keywords, ten words, both inside the limits. Press Enter after each. Do
 not take the AI-recommended keywords without reading them: they tend to suggest
 competing product names, which are rejected.
+

@@ -1,23 +1,16 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
-#
-# The wording is deliberately the same as installer/msix/STORE-LISTING.md. Two stores
-# describing the same application differently is a difference a reader has to resolve,
-# and there is nothing here worth resolving.
-PackageIdentifier: SQLBI.Whiteboard
-PackageVersion: 1.2.2
+PackageIdentifier: BenLovely.Ostraboard
+PackageVersion: 2.0.0
 PackageLocale: en-US
-Publisher: SQLBI Corp
-PublisherUrl: https://www.sqlbi.com
-PublisherSupportUrl: https://github.com/sql-bi/SQLBI-Whiteboard/issues
-PackageName: SQLBI Whiteboard
-PackageUrl: https://whiteboard.sqlbi.com
+Publisher: Ben Lovely
+PublisherSupportUrl: mailto:benlovely@gmail.com
+PackageName: Ostraboard
 License: MIT
 LicenseUrl: https://github.com/sql-bi/SQLBI-Whiteboard/blob/main/LICENSE
-Copyright: Copyright (c) 2026 SQLBI Corp. Released under the MIT License.
-CopyrightUrl: https://github.com/sql-bi/SQLBI-Whiteboard/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Ben Lovely. Released under the MIT License.
 ShortDescription: A native Windows whiteboard for pen, touch, and live application capture.
 Description: |-
-  SQLBI Whiteboard is a pen-first canvas for live explanation. Draw on DAX and SQL code, pin a live application window onto the board, and keep your ink attached to whatever you are talking about.
+  Ostraboard is a pen-first canvas for live explanation. Forked from SQLBI Whiteboard 1.8.0.
 
   It is a native Windows application, not a service. There is no account to create, nothing to sign in to, and your boards are ordinary files on your own disk.
 
@@ -38,7 +31,7 @@ Description: |-
   Full-screen presenting: F11 fills the display and hides everything but the canvas.
 
   Free and open source under the MIT License.
-Moniker: whiteboard
+Moniker: ostraboard
 Tags:
 - annotation
 - canvas
@@ -49,11 +42,5 @@ Tags:
 - sql
 - teaching
 - whiteboard
-ReleaseNotesUrl: https://github.com/sql-bi/SQLBI-Whiteboard/releases
-Documentations:
-- DocumentLabel: Guide
-  DocumentUrl: https://whiteboard.sqlbi.com/guide.html
-- DocumentLabel: Keyboard shortcuts
-  DocumentUrl: https://whiteboard.sqlbi.com/shortcuts.html
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0
