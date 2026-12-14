@@ -31,29 +31,33 @@
                            TextWrapping="Wrap"
                            Text="{loc:Text About_ProductName}" />
                 <TextBlock x:Name="VersionLabel"
-                           Margin="0,4,0,0"
+                           Margin="4,4,0,0"
                            FontFamily="Segoe UI"
                            FontSize="18"
                            Foreground="#FF4B5563"
                            TextWrapping="Wrap" />
+	        <TextBlock Margin="4,20,0,0"
+        	           FontFamily="Segoe UI"
+                	   FontSize="13"
+	                   Foreground="#FF1F2937"
+        	           Text="{loc:Text About_Copyright}" />
             </StackPanel>
         </Grid>
         <TextBlock Margin="0,20,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13"
-                   Foreground="#FF1F2937"
-                   Text="{loc:Text About_Copyright}" />
-        <TextBlock Margin="0,8,0,0"
-                   FontFamily="Segoe UI"
-                   FontSize="13"
                    Foreground="#FF4B5563"
                    TextWrapping="Wrap"
                    Text="{loc:Text About_ForkCredit}" />
-        <TextBlock Margin="0,4,0,0"
+       <TextBlock Margin="0,16,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13"
-                   Foreground="#FF4B5563"
-                   Text="{loc:Text About_License}" />
+                   Foreground="#FF4B5563">
+            <Hyperlink NavigateUri="https://github.com/benlovely/Ostraboard/blob/main/LICENSE"
+                       RequestNavigate="SiteLink_RequestNavigate">
+                MIT License
+            </Hyperlink>
+        </TextBlock>
         <TextBlock Margin="0,16,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13">
