@@ -237,14 +237,6 @@ public sealed class AppSettings
     public bool SuggestMouseMode { get; set; }
 
     /// <summary>
-    /// Whether the Eraser button stays on the toolbar when nothing else puts it
-    /// there. Off by default because the pen's reverse end already erases and
-    /// the row costs the toolbar its height; on for the pens that have no
-    /// reverse end, which otherwise cannot reach the Eraser at all.
-    /// </summary>
-    public bool ShowEraserButton { get; set; }
-
-    /// <summary>
     /// Whether Calligraphy appears in the pen tool family (chevron, size-row
     /// nibs, and dual-palette pen row). Off by default to keep the ink UI compact.
     /// </summary>
@@ -255,6 +247,13 @@ public sealed class AppSettings
     /// works with Space or touch navigation regardless.
     /// </summary>
     public bool ShowPanButton { get; set; }
+
+    /// <summary>
+    /// Whether the laser pointer stays on the compact and dual-palette toolbars,
+    /// to the right of Select. On by default because it is the usual way to reach
+    /// the laser without the pen button.
+    /// </summary>
+    public bool ShowLaserButton { get; set; } = true;
 
     public GridStyle Grid { get; set; } = GridStyle.Dots;
 

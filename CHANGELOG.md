@@ -7,6 +7,21 @@ remain on [GitHub Releases](https://github.com/sql-bi/SQLBI-Whiteboard/releases)
 **Adding an entry.** One `## <version> - <date>` heading, then one `###` heading per thing a
 person would notice. The heading shape is parsed by `scripts/release-notes.ps1`.
 
+## 2.1.1 - 13 December 2026
+
+### Branding and version
+New application icon and About artwork. User-visible dialogs that still said SQLBI Whiteboard
+now say **Ostraboard** (recovery, no-digitizer notice, import gaps). Version **2.1.1**.
+
+### Toolbar
+In the Chevron and Icons beside the size chips layouts, the tool row keeps a minimum width of
+about six icons and centers shorter rows. **Preferences → Toolbar → Show laser pointer** adds or
+removes the laser icon to the right of Select on those layouts and on the dual-palette side rail.
+
+### Text tool
+While editing, hovering over the dashed move band around a text box shows the same move cursor
+as after you press there.
+
 ## 2.0.0 - 10 December 2026
 
 First **Ostraboard** release. Forked from SQLBI Whiteboard 1.8.0, maintained by Ben Lovely.

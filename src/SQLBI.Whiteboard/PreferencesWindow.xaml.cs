@@ -674,35 +674,6 @@ public partial class PreferencesWindow : Window
             ? SampleBoard(SampleToolbarRows(access))
             : null;
 
-    // The Eraser's two pictures are the same toolbar twice, drawn in whichever
-    // arrangement Layout has chosen, differing only in the Eraser itself - which
-    // is in the accent color because it is the only difference.
-    private FrameworkElement CreateEraserButtonSample(string id)
-    {
-        var access = _settings.CalligraphyAccess;
-        var rows = SampleToolbarRows(access);
-        var eraser = SampleEraser(shown: id == SettingsCatalog.BooleanChoice.On);
-        if (access == CalligraphyAccess.DualPalette)
-        {
-            // Its own row under the palette, which is where it goes there. The
-            // row is added either way, so that turning the Eraser on adds the
-            // Eraser rather than moving everything else.
-            var row = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                Margin = new Thickness(0, 2, 0, 2),
-            };
-            row.Children.Add(eraser);
-            rows.Children.Add(row);
-        }
-        else
-        {
-            ((StackPanel)rows.Children[^1]).Children.Add(eraser);
-        }
-
-        return SampleBoard(rows);
-    }
-
     private static StackPanel SampleToolbarRows(CalligraphyAccess access)
     {
         var rows = new StackPanel
@@ -730,20 +701,6 @@ public partial class PreferencesWindow : Window
 
         return rows;
     }
-
-    // Hidden rather than absent when the Eraser is off, so that the two pictures
-    // are the same picture in everything but the one icon.
-    private System.Windows.Shapes.Path SampleEraser(bool shown) => new()
-    {
-        Width = 10,
-        Height = 10,
-        Stretch = Stretch.Uniform,
-        Fill = SampleAccentBrush,
-        Data = (Geometry)FindResource("EraserGeometry"),
-        Margin = new Thickness(3, 0, 0, 0),
-        VerticalAlignment = VerticalAlignment.Center,
-        Visibility = shown ? Visibility.Visible : Visibility.Hidden,
-    };
 
     // The board a toolbar miniature sits on, at the size the rows drawn before
     // 1.6.0 use.
@@ -817,7 +774,8 @@ public partial class PreferencesWindow : Window
         {
             SettingsCatalog.Ids.ShowCalligraphy => CreateFollowingChoice(setting, CreateShowCalligraphySample),
             SettingsCatalog.Ids.ShowPanButton => CreateFollowingChoice(setting, CreateShowPanSample),
-            _ => CreateFollowingChoice(setting, CreateEraserButtonSample),
+            SettingsCatalog.Ids.ShowLaserButton => CreateFollowingChoice(setting, CreateShowLaserSample),
+            _ => throw new InvalidOperationException($"No sample for {setting.Id}."),
         };
 
     private FrameworkElement CreateShowCalligraphySample(string id)
@@ -878,6 +836,25 @@ public partial class PreferencesWindow : Window
                 Fill = SampleInkBrush,
             };
             ((StackPanel)rows.Children[^1]).Children.Add(pan);
+        }
+
+        return SampleBoard(rows);
+    }
+
+    private FrameworkElement CreateShowLaserSample(string id)
+    {
+        var shown = id == SettingsCatalog.BooleanChoice.On;
+        var rows = SampleToolbarRows(_settings.CalligraphyAccess);
+        if (shown)
+        {
+            var laser = new Ellipse
+            {
+                Width = 4,
+                Height = 4,
+                Margin = new Thickness(2, 0, 0, 0),
+                Fill = SampleAccentBrush,
+            };
+            ((StackPanel)rows.Children[^1]).Children.Add(laser);
         }
 
         return SampleBoard(rows);
@@ -1229,9 +1206,9 @@ public partial class PreferencesWindow : Window
             SettingsCatalog.Ids.WarnWhenNoDigitizer => _settings.WarnWhenNoDigitizer,
             SettingsCatalog.Ids.RestoreLastSession => _settings.RestoreLastSession,
             SettingsCatalog.Ids.SuggestMouseMode => _settings.SuggestMouseMode,
-            SettingsCatalog.Ids.ShowEraserButton => _settings.ShowEraserButton,
             SettingsCatalog.Ids.ShowCalligraphy => _settings.ShowCalligraphy,
             SettingsCatalog.Ids.ShowPanButton => _settings.ShowPanButton,
+            SettingsCatalog.Ids.ShowLaserButton => _settings.ShowLaserButton,
             SettingsCatalog.Ids.InsertOnToolbar => _settings.InsertOnToolbar,
             SettingsCatalog.Ids.InsertPalette => _settings.InsertPaletteShown,
             SettingsCatalog.Ids.CheckForUpdates => _settings.CheckForUpdates,
@@ -1309,13 +1286,13 @@ public partial class PreferencesWindow : Window
         {
             _settings.SuggestMouseMode = value;
         }
-        else if (setting.Id == SettingsCatalog.Ids.ShowEraserButton)
-        {
-            _settings.ShowEraserButton = value;
-        }
         else if (setting.Id == SettingsCatalog.Ids.ShowCalligraphy)
         {
             _settings.ShowCalligraphy = value;
+        }
+        else if (setting.Id == SettingsCatalog.Ids.ShowLaserButton)
+        {
+            _settings.ShowLaserButton = value;
         }
         else if (setting.Id == SettingsCatalog.Ids.ShowPanButton)
         {

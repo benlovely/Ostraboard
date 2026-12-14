@@ -13,7 +13,7 @@ How the project is developed and shipped is documented separately:
 [docs/release-management.md](docs/release-management.md) for the process, and
 [docs/decisions.md](docs/decisions.md) for the choices behind it.
 
-**Ostraboard 2.0.0** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
+**Ostraboard 2.1.1** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
 touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
 SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
 zoom control, a reworked text tool on the pen toolbar, revised toolbar layouts and defaults,
@@ -112,7 +112,7 @@ application serves both, and a tested binary can be promoted without being rebui
 Build all of them locally with:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.0.0
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.1.1
 ```
 
 Packaging is almost entirely CAB compression, so building every variant is slow. Pass
@@ -197,7 +197,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Ctrl + left mouse | Select/move/resize a container and return to the previous drawing tool — what the left button does on its own when Mouse drawing is off |
 | Double-click container | Center and fit the image, text, or LiveView to the canvas. With Mouse drawing on and an ink or eraser tool selected, hold Ctrl: two plain clicks are two strokes |
 | Double-click empty canvas | Center and fit all board content, or reset an empty board |
-| Pen eraser | Erase ink under the dashed circle. The upper side button erases too, because Windows reports it the same way as a pen turned round. A pen with neither reaches the Eraser through **Help → Preferences → Toolbar → Always show the Eraser** |
+| Pen eraser | Erase ink under the dashed circle. The upper side button erases too, because Windows reports it the same way as a pen turned round. The Eraser is always on the toolbar for pens without a reverse end |
 | Pen barrel | Hold for Laser, or hold before starting a stroke for Straight line, as assigned in Preferences. Releasing ends the action; a mid-stroke press cannot start Straight line |
 | One finger | Pan. With Finger drawing on, uses the current tool instead |
 | Two fingers | Pan and pinch zoom. Cancels an in-progress finger stroke when Finger drawing is on |
@@ -238,7 +238,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Ctrl + tap or drag | Add what is tapped, or what the area takes, to the selection instead of replacing it |
 | Shift + drag a shape | Constrain the new shape to a square |
 | Ctrl at release (connector) | Bind the endpoint to the nearest point anywhere on the object's border, rather than to one of its eight binding points. **Anchors → Auto** on the property bar moves a bound end to the side facing the other end instead |
-| Help > Preferences | Searchable settings: interface language, mode, startup monitor, full screen at startup or when idle, no-pen warning, finger drawing, mouse drawing, pen button, snippet format order, area selection, background grid, laser trail, toolbar position and layout, Insert and Lasso on the toolbar, the Insert palette, after inserting an object, always show the Eraser, the LiveView source window shortcut, update checks. Each setting is one line; its chevron opens the reasoning behind it. Search marks what it matched, and marks the chevron when the match is in the text behind it |
+| Help > Preferences | Searchable settings: interface language, mode, startup monitor, full screen at startup or when idle, no-pen warning, finger drawing, mouse drawing, pen button, snippet format order, area selection, background grid, laser trail, toolbar position and layout, Insert and Lasso on the toolbar, the Insert palette, after inserting an object, laser pointer and Pan on the toolbar, the LiveView source window shortcut, update checks. Each setting is one line; its chevron opens the reasoning behind it. Search marks what it matched, and marks the chevron when the match is in the text behind it |
 | View > Bring to front / Bring forward / Send backward / Send to back | Reorder the selection (and its linked strokes) as one block. Letters B, W, K, and S while the View strip is open, and the same four behind the property bar's … |
 | Help > About | Version, channel, license, the product site, and a download link when a newer release is known |
 | View > LiveView | Capture, freeze, disconnect, or reconnect a window or display. **Go to source window** is available when the captured window can be identified uniquely; **Ctrl+Alt+Shift+W**, or the keys chosen in Preferences, switches between that window and Whiteboard across virtual desktops and resumes the feed on return |
@@ -320,7 +320,7 @@ Test these on the target device before tuning stroke algorithms:
 3. Rest a palm while drawing and verify the board does not pan.
 4. Lift the pen, then immediately pan and pinch with touch.
 5. Draw near all display edges and across the Windows display-scaling boundary, if multiple monitors use different scaling.
-6. Turn on **Always show the Eraser**: it joins the row of tools, and moves to its own row under the palette when the layout is Dual palette. Pan does not appear either way, the tip erases while the Eraser is selected, and turning the setting back off returns to the last drawing tool.
+6. Confirm the Eraser is on the toolbar (and under the palette in Dual palette). With the Eraser selected, the pen tip erases; Pan appears only when **Show Pan** is on in Preferences.
 
 Wacom driver settings can remap the barrel and eraser controls, so validate both Windows Ink mode and the intended application profile.
 

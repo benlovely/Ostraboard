@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>{0} にはインポートするものがありません。</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} には、Ostraboard が予期せず終了したときに残された {1} の未保存の変更があります。&#10;&#10;保存されたファイルの代わりにこの変更を開きますか? [いいえ] を選択すると、保存されたファイルが開き、変更は破棄されます。</value>
+    <value>{0} には、Ostraboard が予期せず終了したときに残された {1} の未保存の変更があります。
+
+保存されたファイルの代わりにこの変更を開きますか? [いいえ] を選択すると、保存されたファイルが開き、変更は破棄されます。</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} はテキストとしてインポートするには大きすぎます。</value>
@@ -295,10 +297,14 @@
     <value>スライド {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>ボードを開いている間に Ostraboard が予期せず終了しました。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
+    <value>ボードを開いている間に Ostraboard が予期せず終了しました。
+
+回復しますか? [いいえ] を選択すると破棄されます。</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>{0} 個のボードを開いている間に Ostraboard が予期せず終了しました。最新のボードは今すぐ回復でき、その他のボードは次回の起動時に回復できます。&#10;&#10;回復しますか? [いいえ] を選択すると破棄されます。</value>
+    <value>{0} 個のボードを開いている間に Ostraboard が予期せず終了しました。最新のボードは今すぐ回復でき、その他のボードは次回の起動時に回復できます。
+
+回復しますか? [いいえ] を選択すると破棄されます。</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>授業</value>
@@ -313,7 +319,9 @@
     <value>ボードにエクスポートするものがありません。</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>次のオブジェクトは Ostraboard に対応するものがないため、インポートされませんでした:&#10;&#10;{0}</value>
+    <value>次のオブジェクトは Ostraboard に対応するものがないため、インポートされませんでした:
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard ドキュメント|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0} は Microsoft Whiteboard のエクスポートではありません。</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>カスタム オブジェクト&#10;{0}</value>
+    <value>カスタム オブジェクト
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>グループ アイテム</value>
@@ -784,7 +793,15 @@
     <value>[ツールを維持] では、図形、コネクタ、テキストのツールがアクティブなままになり、次にドラッグすると同じものがもう 1 つ描画されます。[選択に戻る] では、オブジェクトを 1 つ描画するとすぐに選択ツールに戻り、そのオブジェクトが選択された状態になるため、次にドラッグすると新しく描画せずにそのオブジェクトが移動します。</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>挿入&#10;図形&#10;コネクタ&#10;テキスト&#10;ツール&#10;付箋&#10;選択&#10;後&#10;insert</value>
+    <value>挿入
+図形
+コネクタ
+テキスト
+ツール
+付箋
+選択
+後
+insert</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>次のドラッグでも挿入ツールを使い続けるかどうか</value>
@@ -802,7 +819,17 @@
     <value>[一部が内側のオブジェクト] では、範囲に触れたものがすべて選択されるため、すばやく囲むだけで図全体を選択できます。[完全に内側のオブジェクトのみ] では、ストロークやオブジェクトは全体が範囲内にある場合にのみ選択されるため、ほかのものの中から 1 つだけを選び出せます。</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>選択&#10;選択範囲&#10;範囲&#10;領域&#10;ラバーバンド&#10;なげなわ&#10;投げ縄&#10;矩形&#10;内側&#10;一部&#10;完全</value>
+    <value>選択
+選択範囲
+範囲
+領域
+ラバーバンド
+なげなわ
+投げ縄
+矩形
+内側
+一部
+完全</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>オブジェクト全体が範囲内にある必要があるかどうか</value>
@@ -853,7 +880,12 @@
     <value>1 日に 1 回、新しいリリース ビルドがあるかどうかを GitHub に問い合わせます。コンピューターの識別子は送信しません。Microsoft Store からインストールした場合は Store によって更新されるため、この問い合わせは行いません。</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>更新&#10;アップデート&#10;バージョン&#10;github&#10;ダウンロード&#10;リリース</value>
+    <value>更新
+アップデート
+バージョン
+github
+ダウンロード
+リリース</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>新しいビルドがあるかどうかを 1 日に 1 回 GitHub に確認します</value>
@@ -862,7 +894,14 @@
     <value>新しいバージョンを確認する</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>重なり順&#10;前面&#10;背面&#10;複製&#10;順序&#10;z オーダー&#10;z-order&#10;カスタム</value>
+    <value>重なり順
+前面
+背面
+複製
+順序
+z オーダー
+z-order
+カスタム</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>前面へ移動、背面へ移動、複製</value>
@@ -871,7 +910,14 @@
     <value>重なり順と複製</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>挿入&#10;図形&#10;コネクタ&#10;テキスト&#10;パレット&#10;回転&#10;ハンドル&#10;カスタム</value>
+    <value>挿入
+図形
+コネクタ
+テキスト
+パレット
+回転
+ハンドル
+カスタム</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>[挿入] タブとパレット、図形、コネクタ、テキストのツール</value>
@@ -883,7 +929,17 @@
     <value>Whiteboard でペン、タッチ、マウス、キーボードの入力が 20 秒間ないと、フォーカスを奪わずにモニター全体に表示します。他のアプリを使用してもカウントダウンはやり直しになりません。F11 キーと Esc キーではこれまでどおり全画面表示を終了し、20 秒のカウントがやり直しになります。</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>全画面&#10;全画面表示&#10;フルスクリーン&#10;fullscreen&#10;自動&#10;アイドル&#10;無操作&#10;20 秒&#10;バックグラウンド&#10;フォーカス&#10;f11</value>
+    <value>全画面
+全画面表示
+フルスクリーン
+fullscreen
+自動
+アイドル
+無操作
+20 秒
+バックグラウンド
+フォーカス
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>入力が 20 秒間ないとモニター全体に表示します</value>
@@ -904,7 +960,16 @@
     <value>[無視] では、範囲で選択したとおりの選択範囲を維持します。[1 回] では、選択範囲に触れているものを 1 回だけ追加するため、画像の横のラベルも含まれます。[再帰] では、追加するものがなくなるまで繰り返すため、1 本のストロークでつながった図全体が選択されます。</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>選択&#10;選択範囲&#10;拡張&#10;接触&#10;触れている&#10;広げる&#10;再帰&#10;接続&#10;つながった&#10;隣接</value>
+    <value>選択
+選択範囲
+拡張
+接触
+触れている
+広げる
+再帰
+接続
+つながった
+隣接</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>選択範囲を触れているものまで広げるかどうか</value>
@@ -913,7 +978,14 @@
     <value>接触しているものに拡張</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>選択&#10;ストローク&#10;なげなわ&#10;投げ縄&#10;範囲&#10;拡張&#10;接触&#10;カスタム</value>
+    <value>選択
+ストローク
+なげなわ
+投げ縄
+範囲
+拡張
+接触
+カスタム</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>タップでのストローク選択、なげなわ、2 つの選択の設定</value>
@@ -934,7 +1006,14 @@
     <value>[オフ] では、1 本の指はボードの画面移動に使います。[オン] では、1 本の指で現在のツールを使って描画し、ツール バーに消しゴムと画面移動が追加されます。[ペンが検出されない場合] では、Windows がペンを検出しないコンピューターでのみ指で描画します。</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>指&#10;タッチ&#10;ペン&#10;描画&#10;描く&#10;タブレット&#10;スタイラス&#10;デジタイザー</value>
+    <value>指
+タッチ
+ペン
+描画
+描く
+タブレット
+スタイラス
+デジタイザー</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>1 本の指で描画するか画面移動するか</value>
@@ -955,7 +1034,16 @@
     <value>[線] または [点] では、画面上のすべての背後に薄いグリッドを描画します。エクスポート、プレビュー、エクスプローラーの縮小版には描画されません。</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>グリッド&#10;格子&#10;線&#10;点&#10;ドット&#10;背景&#10;ボード&#10;ズーム&#10;方眼紙&#10;方眼</value>
+    <value>グリッド
+格子
+線
+点
+ドット
+背景
+ボード
+ズーム
+方眼紙
+方眼</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>ボードの背後に線または点の薄いグリッドを表示します</value>
@@ -967,7 +1055,14 @@
     <value>ズーム 100% でのピクセル数です。次の .wimport ファイルに適用され、既存のコンテナーは並べ替えられません。既定値は 32 px です。</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>インポート&#10;wimport&#10;水平&#10;横&#10;間隔&#10;すき間&#10;ピクセル&#10;レイアウト</value>
+    <value>インポート
+wimport
+水平
+横
+間隔
+すき間
+ピクセル
+レイアウト</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>1 行に並ぶインポートされたコンテナーの間隔</value>
@@ -982,7 +1077,16 @@
     <value>ズーム 100% でのピクセル数で、前の行で最も高いアイテムの下から測ります。次の .wimport ファイルの明示的な改行と自動折り返しに適用されます。既定値は 32 px です。</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>インポート&#10;wimport&#10;垂直&#10;縦&#10;間隔&#10;すき間&#10;ピクセル&#10;行&#10;改行&#10;レイアウト</value>
+    <value>インポート
+wimport
+垂直
+縦
+間隔
+すき間
+ピクセル
+行
+改行
+レイアウト</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>インポートされた行の間隔</value>
@@ -997,7 +1101,17 @@
     <value>オフの場合、図形、コネクタ、テキストはタブ バーの [挿入] タブから使用し、[選択] ボタンを長押しすると空いているキャンバスでのドラッグで描くものが切り替わります。オンの場合、フローティング ツール バーの [選択] の横に [挿入] ボタンが追加されてそのポップアップから同じものを使用でき、[選択] に四角形となげなわを選べる山形のボタンが付きます。</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>挿入&#10;図形&#10;ツール バー&#10;ツールバー&#10;なげなわ&#10;投げ縄&#10;選択&#10;山形&#10;シェブロン&#10;ポップアップ&#10;ボタン</value>
+    <value>挿入
+図形
+ツール バー
+ツールバー
+なげなわ
+投げ縄
+選択
+山形
+シェブロン
+ポップアップ
+ボタン</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>幅の広いツール バーに [挿入] ボタンとなげなわの山形ボタンを表示します</value>
@@ -1009,7 +1123,15 @@
     <value>オンの場合、9 種類の図形、3 種類のコネクタ、テキストをまとめたパネルが表示され、描画しながら使用できます。左端のつまみをマウス、ペン、指でドラッグすると、ウィンドウ内の好きな場所に移動できます。</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>挿入&#10;パレット&#10;図形&#10;コネクタ&#10;テキスト&#10;固定&#10;フローティング&#10;移動&#10;ドラッグ</value>
+    <value>挿入
+パレット
+図形
+コネクタ
+テキスト
+固定
+フローティング
+移動
+ドラッグ</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>図形、コネクタ、テキストを含む移動可能なパレット</value>
@@ -1018,7 +1140,11 @@
     <value>挿入パレット</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>レーザー&#10;フェード&#10;消える&#10;減衰&#10;軌跡</value>
+    <value>レーザー
+フェード
+消える
+減衰
+軌跡</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>保持時間の後、軌跡が消えるまでにかかる時間</value>
@@ -1039,7 +1165,10 @@
     <value>新しいストロークで前の軌跡を残し続けるか、新しいストローク独自のタイマーを開始するかを指定します。</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>レーザー&#10;保持&#10;共有&#10;ストローク</value>
+    <value>レーザー
+保持
+共有
+ストローク</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>新しいストロークで前の軌跡を残し続けるかどうか</value>
@@ -1048,7 +1177,11 @@
     <value>保持</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>レーザー&#10;減衰&#10;保持&#10;軌跡&#10;時間</value>
+    <value>レーザー
+減衰
+保持
+軌跡
+時間</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>ペンを離した後、レーザーが完全に表示されたままになる時間</value>
@@ -1072,7 +1205,12 @@
     <value>すばやくタップすると、ペンが報告する筆圧はわずかです。各オプションでは、そのタップを強いストロークの上に示しています。オプションによって軽いタップを細くする度合いが異なり、強いストロークは変わりません。</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>レーザー&#10;太さ&#10;幅&#10;筆圧&#10;圧力&#10;軌跡</value>
+    <value>レーザー
+太さ
+幅
+筆圧
+圧力
+軌跡</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>軽いタッチをどれだけ細くするか</value>
@@ -1084,7 +1222,20 @@
     <value>Whiteboard では、選択した LiveView、または最後に移動した LiveView のソース ウィンドウに移動します。他のアプリケーションや仮想デスクトップからは、Whiteboard に戻ってその LiveView を再開します。LiveView がウィンドウを表示している間は、同じキーを使う他のアプリケーションにそのキーは渡されません。</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;ライブビュー&#10;ショートカット&#10;ホットキー&#10;キーボード&#10;キー&#10;切り替え&#10;ソース&#10;ウィンドウ&#10;戻る&#10;仮想デスクトップ&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+ライブビュー
+ショートカット
+ホットキー
+キーボード
+キー
+切り替え
+ソース
+ウィンドウ
+戻る
+仮想デスクトップ
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Whiteboard と LiveView のウィンドウを切り替えます</value>
@@ -1105,7 +1256,15 @@
     <value>[デザイン] ではすべてのツールを使用できます。[授業] では注釈ツールとなげなわを残し、それ以外を非表示にします。[カスタム] では下のグループの設定を使用します。</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>モード&#10;授業&#10;ティーチング&#10;デザイン&#10;カスタム&#10;シンプル&#10;非表示&#10;ツール&#10;挿入</value>
+    <value>モード
+授業
+ティーチング
+デザイン
+カスタム
+シンプル
+非表示
+ツール
+挿入</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>ボードに表示するデザイン コントロール</value>
@@ -1126,7 +1285,14 @@
     <value>[オフ] では、左ボタンはコンテナーの移動とサイズ変更に使います。[オン] では、左ボタンで現在のツールを使って描画し、ツール バーに消しゴムと画面移動が追加されます。この場合、コンテナーを移動するには Ctrl キーを押しながら左ボタンを使います。[ペンもタッチスクリーンもない場合] では、Windows がどちらも検出しないコンピューターでのみ描画します。</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>マウス&#10;描画&#10;描く&#10;ポインター&#10;ペンなし&#10;デジタイザー&#10;左ボタン&#10;ctrl</value>
+    <value>マウス
+描画
+描く
+ポインター
+ペンなし
+デジタイザー
+左ボタン
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>マウスの左ボタンの動作</value>
@@ -1138,7 +1304,15 @@
     <value>他のアプリケーションがフォアグラウンドにある間はキャプチャを停止し、最後のフレームを表示したままにします。手動で一時停止した LiveView は一時停止したままです。Whiteboard のダイアログはアプリケーションの切り替えとは見なされません。</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;ライブビュー&#10;キャプチャ&#10;一時停止&#10;再開&#10;フォーカス&#10;バックグラウンド&#10;GPU</value>
+    <value>liveview
+live view
+ライブビュー
+キャプチャ
+一時停止
+再開
+フォーカス
+バックグラウンド
+GPU</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>戻ったときに、アクティブだった LiveView を再開します</value>
@@ -1156,7 +1330,18 @@
     <value>バレル ボタンを押し続けるとレーザー、ストロークを始める前に押し続けると直線になります。ボタンを離すと操作が終了します。ストロークの途中で押しても直線にはなりません。ペンの反対側の端と上側のボタンは常に消去に使われます。</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>ペン&#10;バレル&#10;ボタン&#10;サイド ボタン&#10;レーザー&#10;直線&#10;線&#10;shift&#10;スタイラス&#10;消しゴム&#10;wacom&#10;cintiq</value>
+    <value>ペン
+バレル
+ボタン
+サイド ボタン
+レーザー
+直線
+線
+shift
+スタイラス
+消しゴム
+wacom
+cintiq</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>バレル ボタンを押し続けたときの動作</value>
@@ -1195,7 +1380,14 @@
     <value>Wacom / Cintiq (ある場合)</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>プロパティ&#10;バー&#10;色&#10;太さ&#10;塗りつぶし&#10;フォント&#10;メニュー&#10;カスタム</value>
+    <value>プロパティ
+バー
+色
+太さ
+塗りつぶし
+フォント
+メニュー
+カスタム</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>選択範囲の上に表示されるバー: 色、太さ、塗りつぶし、フォント</value>
@@ -1207,7 +1399,14 @@
     <value>前回アプリケーションを終了したときに開いていたボードを、そのときのズームと位置で再び開きます。オフの場合は、起動するたびに空白のボードになります。LiveView コンテナーは最後のフレームで戻り、[再接続] が必要です。</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>セッション&#10;復元&#10;再度開く&#10;自動保存&#10;回復&#10;クラッシュ&#10;起動&#10;前回</value>
+    <value>セッション
+復元
+再度開く
+自動保存
+回復
+クラッシュ
+起動
+前回</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>前回終了したときに開いていたものに戻ります</value>
@@ -1215,29 +1414,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>前回のボードを再び開く</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>オフ</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>オン</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>オフの場合、ペンの反対側の端で消去できるため、消しゴムは指またはマウスでの描画によって追加されるときにのみツール バーに表示されます。オンの場合、ペンでも消しゴムが表示されたままになり、反対側の端がないペンで消しゴムを使うにはこれが唯一の方法です。コンパクトなレイアウトではツールの列に加わり、[デュアル パレット] ではパレットの下に表示されます。画面移動には影響せず、他の設定によって追加される場合にのみツール バーに表示されます。</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>消しゴム&#10;ツール バー&#10;ツールバー&#10;ボタン&#10;ペン&#10;消去&#10;消す&#10;消しゴムなし</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>消しゴムのないペンのためにツール バーに表示したままにします</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>消しゴムを常に表示する</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>貼り付けでは上から順に形式を試し、テキストを受け付けた最初の形式を使用します。プレーン テキストはどのテキストも受け付けるため最後にあり、コードと Markdown はそれより先に認識されます。すべての貼り付けをプレーン テキストにするには、先頭に移動します。認識されるファイル拡張子 (.dax、.sql、.kql、.txt) では、その言語が維持されます。コンテナーで手動で選択する言語は、この一覧に含まれません。</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>スニペット&#10;言語&#10;dax&#10;sql&#10;kql&#10;貼り付け&#10;形式&#10;書式&#10;テキスト&#10;順序</value>
+    <value>スニペット
+言語
+dax
+sql
+kql
+貼り付け
+形式
+書式
+テキスト
+順序</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>貼り付けたテキストを最初にどの形式として試すか</value>
@@ -1249,7 +1439,12 @@
     <value>次回アプリケーションを起動したときに、現在のモニター全体に表示し、タイトルとタブを非表示にします。このセッションでも F11 キーで切り替えられます。Ctrl+F11 キーでは、モニター全体に表示せずにタイトルとタブを非表示にします。</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>全画面&#10;全画面表示&#10;フルスクリーン&#10;fullscreen&#10;f11&#10;最大化</value>
+    <value>全画面
+全画面表示
+フルスクリーン
+fullscreen
+f11
+最大化</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>起動時にモニター全体に表示し、タイトルとタブを非表示にします</value>
@@ -1258,7 +1453,11 @@
     <value>全画面表示で起動する</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>モニター&#10;ディスプレイ&#10;cintiq&#10;wacom&#10;画面</value>
+    <value>モニター
+ディスプレイ
+cintiq
+wacom
+画面</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>起動時にウィンドウを表示するディスプレイ</value>
@@ -1270,7 +1469,13 @@
     <value>マウス描画がオフのときに、マウスでツール バーからツールを選択すると、マウス描画をオンにするよう提案します。提案はセッションごとに 1 回で、今後表示しないことを選択した後は表示されません。</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>マウス&#10;提案&#10;プロンプト&#10;ダイアログ&#10;ツール バー&#10;ツールバー&#10;確認</value>
+    <value>マウス
+提案
+プロンプト
+ダイアログ
+ツール バー
+ツールバー
+確認</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>マウス描画がオフの間、セッションごとに 1 回確認します</value>
@@ -1291,7 +1496,13 @@
     <value>[デュアル パレット] では、両方のツールの色とサイズが表示されたままになります。その他のレイアウトでは、コンパクトなバーと 1 つのツール用のパネルを使用します。</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>ツール バー&#10;ツールバー&#10;レイアウト&#10;カリグラフィ&#10;パレット&#10;山形&#10;シェブロン</value>
+    <value>ツール バー
+ツールバー
+レイアウト
+カリグラフィ
+パレット
+山形
+シェブロン</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>色とサイズの配置</value>
@@ -1318,7 +1529,12 @@
     <value>[右上] では、録画中によくある発表者のピクチャ イン ピクチャの下にツール バーが収まります。</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>ツール バー&#10;ツールバー&#10;位置&#10;配置&#10;ピクチャ イン ピクチャ&#10;pip</value>
+    <value>ツール バー
+ツールバー
+位置
+配置
+ピクチャ イン ピクチャ
+pip</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>ツール バーを配置する隅</value>
@@ -1330,7 +1546,14 @@
     <value>自動 (システムの言語)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>言語&#10;ロケール&#10;日本語&#10;英語&#10;ロシア語&#10;再起動&#10;翻訳&#10;language</value>
+    <value>言語
+ロケール
+日本語
+英語
+ロシア語
+再起動
+翻訳
+language</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>新しい言語は Whiteboard の再起動後に有効になります</value>
@@ -1342,7 +1565,15 @@
     <value>Windows がペン タブレットもタッチスクリーンも検出しない場合に、起動時にそのことを通知し、ペンの代わりにマウス描画で何ができるかを説明します。ペンかタッチスクリーンがあるコンピューターで通知が表示される場合は、オフにしてください。</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>ペン&#10;タッチ&#10;タッチスクリーン&#10;デジタイザー&#10;タブレット&#10;マウス&#10;警告&#10;通知&#10;起動</value>
+    <value>ペン
+タッチ
+タッチスクリーン
+デジタイザー
+タブレット
+マウス
+警告
+通知
+起動</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Windows がデジタイザーを検出しない場合に起動時に通知します</value>

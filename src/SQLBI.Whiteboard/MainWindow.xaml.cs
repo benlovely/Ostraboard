@@ -416,6 +416,15 @@ public partial class MainWindow : Window
     /// <summary>Toolbar icon button width (40) plus its horizontal margin (1 each side).</summary>
     private const double ToolbarIconSlotWidth = 42;
 
+    /// <summary>
+    /// In Chevron and SizeRow layouts the tool row holds at least this many icon
+    /// slots so it lines up with the color and size strip beneath it.
+    /// </summary>
+    private const int CompactToolbarMinIconSlots = 6;
+
+    private static readonly double CompactToolbarMinWidth =
+        CompactToolbarMinIconSlots * ToolbarIconSlotWidth;
+
     private bool _syntheticLaserContact;
     private bool _penInverted;
 
@@ -2406,18 +2415,28 @@ public partial class MainWindow : Window
         ApplyExtraTools();
     }
 
-    // Finger or mouse drawing still surfaces the Eraser when the pen has no
-    // reverse end. Pan is separate and only appears when Show Pan is on.
+    // Pan is separate and only appears when Show Pan is on.
     private void ApplyExtraTools()
     {
-        var eraserTool = IsFingerModeEffective || IsMouseModeEffective || _settings.ShowEraserButton;
+        const bool eraserTool = true;
         var panTool = _settings.ShowPanButton;
+        var laserTool = _settings.ShowLaserButton;
         var dual = IsDualLayout;
         PlaceEraserButton(dual);
         PlacePanButton(dual);
         if (!dual)
         {
             ApplyCompactToolbarOrder();
+        }
+
+        if (CompactLaserToolButton is not null)
+        {
+            CompactLaserToolButton.Visibility = laserTool ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        if (DualLaserButton is not null)
+        {
+            DualLaserButton.Visibility = laserTool ? Visibility.Visible : Visibility.Collapsed;
         }
 
         if (_isInsertOptionsOpen)
@@ -2442,10 +2461,39 @@ public partial class MainWindow : Window
         }
 
         if ((!eraserTool && _activeTool is BoardTool.Eraser) ||
-            (!panTool && _activeTool is BoardTool.Pan))
+            (!panTool && _activeTool is BoardTool.Pan) ||
+            (!laserTool && _activeTool is BoardTool.Laser))
         {
             SetActiveTool(_lastDrawingTool);
         }
+
+        ApplyCompactToolbarWidth();
+    }
+
+    private void ApplyCompactToolbarWidth()
+    {
+        if (ToolButtonsChrome is null || ToolButtonsRow is null || IsDualLayout)
+        {
+            return;
+        }
+
+        if (_settings.CalligraphyAccess is not (CalligraphyAccess.Chevron or CalligraphyAccess.SizeRow))
+        {
+            ToolButtonsChrome.MinWidth = 0;
+            ToolButtonsChrome.Width = double.NaN;
+            return;
+        }
+
+        var visible = CountVisibleToolbarIconSlots(ToolButtonsRow);
+        if (visible > CompactToolbarMinIconSlots)
+        {
+            ToolButtonsChrome.MinWidth = 0;
+            ToolButtonsChrome.Width = double.NaN;
+            return;
+        }
+
+        ToolButtonsChrome.MinWidth = CompactToolbarMinWidth;
+        ToolButtonsChrome.Width = CompactToolbarMinWidth;
     }
 
     private void ApplyCompactToolbarOrder()
@@ -2462,6 +2510,7 @@ public partial class MainWindow : Window
             CompactTextToolButton,
             EraserToolButton,
             SelectFamilyCluster,
+            CompactLaserToolButton,
             PanToolButton,
             InsertToolButton,
         ];
@@ -5761,8 +5810,17 @@ public partial class MainWindow : Window
 
     private void TextEditorLayer_PreviewMouseMove(object sender, MouseEventArgs e)
     {
-        if (!_textEditFrameDragging || _textEditBefore is null)
+        if (_textEditBefore is null || e.StylusDevice is not null)
         {
+            return;
+        }
+
+        if (!_textEditFrameDragging)
+        {
+            Point hover = e.GetPosition(TextEditorLayer);
+            TextEditorLayer.Cursor = IsOnTextEditFrameDragBand(hover)
+                ? Cursors.SizeAll
+                : null;
             return;
         }
 
@@ -5790,6 +5848,28 @@ public partial class MainWindow : Window
 
     private bool TryBeginTextEditFrameDrag(Point layerPoint)
     {
+        if (!IsOnTextEditFrameDragBand(layerPoint))
+        {
+            return false;
+        }
+
+        _textEditFrameDragging = true;
+        _textEditFrameDragStartScreen = layerPoint;
+        _textEditFrameDragStartBoundsTopLeft =
+            new PointD(_textEditBounds.Left, _textEditBounds.Top);
+        TextEditorLayer.Cursor = Cursors.SizeAll;
+        return true;
+    }
+
+    private void EndTextEditFrameDrag()
+    {
+        _textEditFrameDragging = false;
+        TextEditorLayer.ReleaseMouseCapture();
+        TextEditorLayer.Cursor = null;
+    }
+
+    private bool IsOnTextEditFrameDragBand(Point layerPoint)
+    {
         if (!TryGetTextEditScreenBounds(out Rect screenBounds))
         {
             return false;
@@ -5809,24 +5889,7 @@ public partial class MainWindow : Window
                            layerPoint.X < screenBounds.Right - band &&
                            layerPoint.Y > screenBounds.Top + band &&
                            layerPoint.Y < screenBounds.Bottom - band;
-        if (!insideOuter || insideInner)
-        {
-            return false;
-        }
-
-        _textEditFrameDragging = true;
-        _textEditFrameDragStartScreen = layerPoint;
-        _textEditFrameDragStartBoundsTopLeft =
-            new PointD(_textEditBounds.Left, _textEditBounds.Top);
-        TextEditorLayer.Cursor = Cursors.SizeAll;
-        return true;
-    }
-
-    private void EndTextEditFrameDrag()
-    {
-        _textEditFrameDragging = false;
-        TextEditorLayer.ReleaseMouseCapture();
-        TextEditorLayer.Cursor = null;
+        return insideOuter && !insideInner;
     }
 
     private bool TryGetTextEditScreenBounds(out Rect screenBounds)
@@ -6753,6 +6816,11 @@ public partial class MainWindow : Window
             PanToolButton.IsChecked = tool == BoardTool.Pan;
         }
 
+        if (CompactLaserToolButton is not null)
+        {
+            CompactLaserToolButton.IsChecked = tool == BoardTool.Laser;
+        }
+
         UpdateDualToolChecks();
         // Ink here is the finger's; the pen's is collected by AppendPenInk. A
         // stylus reading as inverted is a pen the wrong way round, and erasing
@@ -7137,8 +7205,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_settings.ShowCalligraphy &&
-            _settings.CalligraphyAccess == CalligraphyAccess.Chevron)
+        if (!IsDualLayout &&
+            _settings.CalligraphyAccess is CalligraphyAccess.Chevron or CalligraphyAccess.SizeRow)
         {
             InkOptionsPanel.MinWidth = ChevronInkOptionsWidth;
             InkOptionsPanel.Width = ChevronInkOptionsWidth;

@@ -16,16 +16,16 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Image Width="48"
-                   Height="48"
+            <Image Width="150"
+                   Height="150"
                    SnapsToDevicePixels="True"
                    RenderOptions.BitmapScalingMode="HighQuality"
                    Source="pack://application:,,,/Assets/Ostraboard.png" />
             <StackPanel Grid.Column="1"
-                        Margin="16,0,0,0"
+                        Margin="24,0,0,0"
                         VerticalAlignment="Center">
                 <TextBlock FontFamily="Segoe UI"
-                           FontSize="18"
+                           FontSize="36"
                            FontWeight="SemiBold"
                            Foreground="#FF1F2937"
                            TextWrapping="Wrap"
@@ -33,7 +33,7 @@
                 <TextBlock x:Name="VersionLabel"
                            Margin="0,4,0,0"
                            FontFamily="Segoe UI"
-                           FontSize="13"
+                           FontSize="18"
                            Foreground="#FF4B5563"
                            TextWrapping="Wrap" />
             </StackPanel>

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
 PackageIdentifier: BenLovely.Ostraboard
-PackageVersion: 2.0.0
+PackageVersion: 2.1.1
 PackageLocale: en-US
 Publisher: Ben Lovely
 PublisherSupportUrl: mailto:benlovely@gmail.com

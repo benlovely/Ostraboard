@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>{0}에 가져올 항목이 없습니다.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0}에 Ostraboard가 예기치 않게 종료되면서 남은 저장되지 않은 변경 내용({1})이 있습니다.&#10;&#10;저장된 파일 대신 이 변경 내용을 여시겠습니까? '아니요'를 선택하면 저장된 파일이 열리고 변경 내용은 삭제됩니다.</value>
+    <value>{0}에 Ostraboard가 예기치 않게 종료되면서 남은 저장되지 않은 변경 내용({1})이 있습니다.
+
+저장된 파일 대신 이 변경 내용을 여시겠습니까? '아니요'를 선택하면 저장된 파일이 열리고 변경 내용은 삭제됩니다.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0}은(는) 너무 커서 텍스트로 가져올 수 없습니다.</value>
@@ -295,10 +297,14 @@
     <value>슬라이드 {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>보드가 열려 있는 동안 Ostraboard가 예기치 않게 종료되었습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
+    <value>보드가 열려 있는 동안 Ostraboard가 예기치 않게 종료되었습니다.
+
+복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>보드 {0}개가 열려 있는 상태에서 Ostraboard가 예기치 않게 종료되었습니다. 가장 최근 보드는 지금 복구할 수 있으며, 나머지는 다음에 시작할 때 복구할 수 있습니다.&#10;&#10;복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
+    <value>보드 {0}개가 열려 있는 상태에서 Ostraboard가 예기치 않게 종료되었습니다. 가장 최근 보드는 지금 복구할 수 있으며, 나머지는 다음에 시작할 때 복구할 수 있습니다.
+
+복구하시겠습니까? '아니요'를 선택하면 삭제됩니다.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>강의</value>
@@ -313,7 +319,9 @@
     <value>보드에 내보낼 내용이 없습니다.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>다음 개체는 Ostraboard에 대응하는 항목이 없어 가져오지 않았습니다.&#10;&#10;{0}</value>
+    <value>다음 개체는 Ostraboard에 대응하는 항목이 없어 가져오지 않았습니다.
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard 문서|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0}은(는) Microsoft Whiteboard 내보내기 파일이 아닙니다.</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>사용자 지정 개체&#10;{0}</value>
+    <value>사용자 지정 개체
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>그룹 항목</value>
@@ -784,7 +793,22 @@
     <value>도구 유지를 선택하면 도형, 연결선 또는 텍스트 도구가 계속 활성화되어 다음에 끌 때 같은 개체를 하나 더 그립니다. 선택으로 돌아가기를 선택하면 개체를 하나 그리자마자 그 개체가 선택된 상태로 선택 도구로 돌아가므로, 다음에 끌면 새 개체를 그리지 않고 그 개체를 이동합니다.</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>삽입&#10;도형&#10;연결선&#10;텍스트&#10;도구&#10;스티커 메모&#10;선택&#10;이후&#10;insert&#10;shape&#10;connector&#10;text&#10;tool&#10;sticky&#10;select&#10;after</value>
+    <value>삽입
+도형
+연결선
+텍스트
+도구
+스티커 메모
+선택
+이후
+insert
+shape
+connector
+text
+tool
+sticky
+select
+after</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>다음에 끌 때 삽입 도구를 유지할지 여부</value>
@@ -802,7 +826,24 @@
     <value>일부라도 안쪽에 있는 개체를 선택하면 영역에 닿는 모든 것이 선택되므로 빠르게 쓸어서 다이어그램 전체를 선택할 수 있습니다. 완전히 안쪽에 있는 개체만을 선택하면 획이나 개체 전체가 영역 안에 있을 때만 선택되므로 여러 개체 중 하나만 골라낼 수 있습니다.</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>선택&#10;영역&#10;고무줄&#10;올가미&#10;윤곽 선택&#10;안쪽&#10;일부&#10;완전히&#10;select&#10;selection&#10;area&#10;rubber&#10;band&#10;lasso&#10;marquee&#10;inside&#10;partly&#10;fully</value>
+    <value>선택
+영역
+고무줄
+올가미
+윤곽 선택
+안쪽
+일부
+완전히
+select
+selection
+area
+rubber
+band
+lasso
+marquee
+inside
+partly
+fully</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>개체가 영역 안에 완전히 들어가야 하는지 여부</value>
@@ -853,7 +894,17 @@
     <value>하루에 한 번 GitHub에 더 새로운 릴리스 빌드가 있는지 확인합니다. 컴퓨터 식별자는 보내지 않습니다. Microsoft Store에서 설치한 경우 Store에서 업데이트하므로 이 요청을 보내지 않습니다.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>업데이트&#10;버전&#10;깃허브&#10;다운로드&#10;릴리스&#10;새 버전&#10;update&#10;version&#10;github&#10;download&#10;release</value>
+    <value>업데이트
+버전
+깃허브
+다운로드
+릴리스
+새 버전
+update
+version
+github
+download
+release</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>하루에 한 번 GitHub에 새 빌드가 있는지 확인</value>
@@ -862,7 +913,21 @@
     <value>새 버전 확인</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>깊이&#10;앞으로&#10;뒤로&#10;복제&#10;순서&#10;Z 순서&#10;정렬&#10;사용자 지정&#10;depth&#10;forward&#10;backward&#10;duplicate&#10;order&#10;z-order&#10;custom</value>
+    <value>깊이
+앞으로
+뒤로
+복제
+순서
+Z 순서
+정렬
+사용자 지정
+depth
+forward
+backward
+duplicate
+order
+z-order
+custom</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>앞으로 가져오기, 뒤로 보내기, 복제</value>
@@ -871,7 +936,22 @@
     <value>순서 및 복제</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>삽입&#10;도형&#10;연결선&#10;텍스트&#10;팔레트&#10;회전&#10;핸들&#10;사용자 지정&#10;insert&#10;shape&#10;connector&#10;text&#10;palette&#10;rotation&#10;handle&#10;custom</value>
+    <value>삽입
+도형
+연결선
+텍스트
+팔레트
+회전
+핸들
+사용자 지정
+insert
+shape
+connector
+text
+palette
+rotation
+handle
+custom</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>삽입 탭과 팔레트, 도형, 연결선, 텍스트 도구</value>
@@ -883,7 +963,23 @@
     <value>Whiteboard에서 펜, 터치, 마우스, 키보드 입력이 20초 동안 없으면 포커스를 가져오지 않고 모니터를 채웁니다. 다른 앱을 사용해도 카운트다운은 다시 시작되지 않습니다. F11 키와 Esc 키를 누르면 평소처럼 전체 화면이 해제되고 20초가 다시 시작됩니다.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>전체 화면&#10;전체화면&#10;자동&#10;유휴&#10;비활성&#10;20초&#10;백그라운드&#10;포커스&#10;f11&#10;fullscreen&#10;full screen&#10;automatic&#10;idle&#10;inactivity&#10;20 seconds&#10;background&#10;focus</value>
+    <value>전체 화면
+전체화면
+자동
+유휴
+비활성
+20초
+백그라운드
+포커스
+f11
+fullscreen
+full screen
+automatic
+idle
+inactivity
+20 seconds
+background
+focus</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>입력이 20초 동안 없으면 모니터 채우기</value>
@@ -904,7 +1000,24 @@
     <value>무시를 선택하면 영역으로 만든 선택이 그대로 유지됩니다. 한 번을 선택하면 선택 항목에 닿는 개체를 한 번 더 추가하므로 그림 옆의 레이블도 포함됩니다. 반복을 선택하면 더 추가할 개체가 없을 때까지 반복하므로 획 하나로 연결된 다이어그램 전체를 선택할 수 있습니다.</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>선택&#10;확장&#10;닿는&#10;접촉&#10;늘리기&#10;반복&#10;재귀&#10;연결&#10;인접&#10;select&#10;selection&#10;extend&#10;touching&#10;grow&#10;recursive&#10;connected&#10;neighbour&#10;neighbor</value>
+    <value>선택
+확장
+닿는
+접촉
+늘리기
+반복
+재귀
+연결
+인접
+select
+selection
+extend
+touching
+grow
+recursive
+connected
+neighbour
+neighbor</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>선택이 닿아 있는 개체까지 확장되는지 여부</value>
@@ -913,7 +1026,20 @@
     <value>닿아 있는 개체로 확장</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>선택&#10;획&#10;올가미&#10;영역&#10;확장&#10;닿는&#10;사용자 지정&#10;selection&#10;stroke&#10;lasso&#10;area&#10;extend&#10;touching&#10;custom</value>
+    <value>선택
+획
+올가미
+영역
+확장
+닿는
+사용자 지정
+selection
+stroke
+lasso
+area
+extend
+touching
+custom</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>탭으로 획 선택, 올가미, 선택 설정 두 가지</value>
@@ -934,7 +1060,20 @@
     <value>끔을 선택하면 한 손가락은 보드 화면 이동에 사용됩니다. 켬을 선택하면 한 손가락으로 현재 도구를 사용해 그리고 도구 모음에 지우개와 화면 이동이 표시됩니다. 펜이 감지되지 않을 때를 선택하면 Windows에서 펜이 없다고 보고하는 컴퓨터에서만 그립니다.</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>손가락&#10;터치&#10;펜&#10;그리기&#10;태블릿&#10;스타일러스&#10;디지타이저&#10;finger&#10;touch&#10;pen&#10;draw&#10;tablet&#10;stylus&#10;digitizer</value>
+    <value>손가락
+터치
+펜
+그리기
+태블릿
+스타일러스
+디지타이저
+finger
+touch
+pen
+draw
+tablet
+stylus
+digitizer</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>한 손가락으로 그릴지 화면을 이동할지 여부</value>
@@ -955,7 +1094,24 @@
     <value>선 또는 점을 선택하면 화면의 모든 항목 아래에 흐린 눈금을 그립니다. 내보내기, 미리 보기, 파일 탐색기 미리 보기 이미지에는 그리지 않습니다.</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>눈금&#10;격자&#10;그리드&#10;선&#10;점&#10;배경&#10;보드&#10;확대/축소&#10;모눈종이&#10;방안지&#10;grid&#10;lines&#10;dots&#10;background&#10;board&#10;zoom&#10;graph paper&#10;squared</value>
+    <value>눈금
+격자
+그리드
+선
+점
+배경
+보드
+확대/축소
+모눈종이
+방안지
+grid
+lines
+dots
+background
+board
+zoom
+graph paper
+squared</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>보드 뒤의 흐린 선 또는 점 눈금</value>
@@ -967,7 +1123,19 @@
     <value>100% 확대/축소 기준 픽셀입니다. 다음 .wimport 파일부터 적용되며 기존 컨테이너는 다시 배치하지 않습니다. 기본값은 32px입니다.</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>가져오기&#10;wimport&#10;가로&#10;간격&#10;여백&#10;픽셀&#10;레이아웃&#10;import&#10;horizontal&#10;spacing&#10;gap&#10;pixels&#10;layout</value>
+    <value>가져오기
+wimport
+가로
+간격
+여백
+픽셀
+레이아웃
+import
+horizontal
+spacing
+gap
+pixels
+layout</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>한 행에서 가져온 컨테이너 사이의 간격</value>
@@ -982,7 +1150,23 @@
     <value>100% 확대/축소 기준 픽셀이며, 이전 행에서 가장 높은 항목의 아래쪽부터 잽니다. 다음 .wimport 파일의 명시적 줄 바꿈과 자동 줄 바꿈에 적용됩니다. 기본값은 32px입니다.</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>가져오기&#10;wimport&#10;세로&#10;간격&#10;여백&#10;픽셀&#10;행&#10;줄&#10;레이아웃&#10;import&#10;vertical&#10;spacing&#10;gap&#10;pixels&#10;row&#10;line&#10;layout</value>
+    <value>가져오기
+wimport
+세로
+간격
+여백
+픽셀
+행
+줄
+레이아웃
+import
+vertical
+spacing
+gap
+pixels
+row
+line
+layout</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>가져온 행 사이의 간격</value>
@@ -997,7 +1181,23 @@
     <value>끄면 도형, 연결선, 텍스트는 탭 표시줄의 삽입 탭에서 가져오고, 선택 단추를 길게 누르면 빈 캔버스에서 끌 때 그리는 항목이 바뀝니다. 켜면 부동 도구 모음의 선택 옆에 삽입 단추가 추가되어 플라이아웃에서 같은 항목을 제공하고, 선택에 사각형과 올가미를 제공하는 갈매기형 단추가 추가됩니다.</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>삽입&#10;도형&#10;도구 모음&#10;올가미&#10;선택&#10;갈매기형&#10;플라이아웃&#10;단추&#10;버튼&#10;insert&#10;shape&#10;toolbar&#10;lasso&#10;select&#10;chevron&#10;flyout&#10;button</value>
+    <value>삽입
+도형
+도구 모음
+올가미
+선택
+갈매기형
+플라이아웃
+단추
+버튼
+insert
+shape
+toolbar
+lasso
+select
+chevron
+flyout
+button</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>더 넓은 도구 모음의 삽입 단추와 올가미 갈매기형 단추</value>
@@ -1009,7 +1209,24 @@
     <value>켜면 그리는 동안 손이 닿는 곳에 도형 9개, 연결선 3개, 텍스트를 담은 패널이 표시됩니다. 왼쪽 가장자리의 손잡이를 마우스, 펜 또는 손가락으로 끌어 창의 아무 곳으로나 옮길 수 있습니다.</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>삽입&#10;팔레트&#10;도형&#10;연결선&#10;텍스트&#10;고정&#10;부동&#10;이동&#10;끌기&#10;insert&#10;palette&#10;shape&#10;connector&#10;text&#10;pin&#10;float&#10;move&#10;drag</value>
+    <value>삽입
+팔레트
+도형
+연결선
+텍스트
+고정
+부동
+이동
+끌기
+insert
+palette
+shape
+connector
+text
+pin
+float
+move
+drag</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>도형, 연결선, 텍스트가 있는 이동 가능한 팔레트</value>
@@ -1018,7 +1235,16 @@
     <value>삽입 팔레트</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>레이저&#10;페이드&#10;사라짐&#10;감쇠&#10;잔상&#10;자취&#10;laser&#10;fade&#10;decay&#10;trail</value>
+    <value>레이저
+페이드
+사라짐
+감쇠
+잔상
+자취
+laser
+fade
+decay
+trail</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>유지 시간이 끝난 후 자취가 사라지는 데 걸리는 시간</value>
@@ -1039,7 +1265,14 @@
     <value>새 획이 이전 자취를 유지할지, 자체 타이머를 시작할지 정합니다.</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>레이저&#10;유지&#10;공유&#10;획&#10;laser&#10;hold&#10;shared&#10;stroke</value>
+    <value>레이저
+유지
+공유
+획
+laser
+hold
+shared
+stroke</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>새 획이 이전 자취를 유지할지 여부</value>
@@ -1048,7 +1281,17 @@
     <value>유지</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>레이저&#10;감쇠&#10;유지&#10;자취&#10;잔상&#10;시간&#10;laser&#10;decay&#10;hold&#10;trail&#10;duration</value>
+    <value>레이저
+감쇠
+유지
+자취
+잔상
+시간
+laser
+decay
+hold
+trail
+duration</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>펜을 뗀 후 레이저가 완전히 보이는 시간</value>
@@ -1072,7 +1315,18 @@
     <value>펜은 빠르게 탭하면 압력을 거의 보고하지 않습니다. 각 옵션은 그런 탭을 힘 있게 그은 획 위에 보여 줍니다. 옵션마다 가벼운 탭을 가늘게 하는 정도가 다르며, 힘 있게 그은 획은 바뀌지 않습니다.</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>레이저&#10;굵기&#10;두께&#10;너비&#10;압력&#10;자취&#10;laser&#10;weight&#10;thickness&#10;width&#10;pressure&#10;trail</value>
+    <value>레이저
+굵기
+두께
+너비
+압력
+자취
+laser
+weight
+thickness
+width
+pressure
+trail</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>가벼운 터치를 얼마나 가늘게 할지</value>
@@ -1084,7 +1338,29 @@
     <value>Whiteboard에서는 선택한 LiveView 또는 마지막으로 방문한 LiveView의 원본 창으로 이동합니다. 다른 애플리케이션이나 가상 데스크톱에서는 Whiteboard로 돌아가 해당 LiveView를 다시 시작합니다. LiveView가 창을 표시하는 동안에는 같은 키를 사용하는 다른 애플리케이션이 이 키를 받지 못합니다.</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;라이브 뷰&#10;바로 가기&#10;단축키&#10;키보드&#10;키&#10;전환&#10;원본&#10;창&#10;돌아가기&#10;가상 데스크톱&#10;ctrl&#10;alt&#10;live view&#10;shortcut&#10;hotkey&#10;keyboard&#10;keys&#10;switch&#10;source&#10;window&#10;return&#10;virtual desktop</value>
+    <value>liveview
+라이브 뷰
+바로 가기
+단축키
+키보드
+키
+전환
+원본
+창
+돌아가기
+가상 데스크톱
+ctrl
+alt
+live view
+shortcut
+hotkey
+keyboard
+keys
+switch
+source
+window
+return
+virtual desktop</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Whiteboard와 LiveView 창 간 전환</value>
@@ -1105,7 +1381,23 @@
     <value>디자인은 모든 도구를 제공합니다. 강의는 주석 도구와 올가미만 남기고 나머지를 숨깁니다. 사용자 지정은 아래 그룹을 사용합니다.</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>모드&#10;강의&#10;교육&#10;디자인&#10;사용자 지정&#10;간단&#10;숨기기&#10;도구&#10;삽입&#10;mode&#10;teaching&#10;design&#10;custom&#10;simple&#10;hide&#10;tools&#10;insert</value>
+    <value>모드
+강의
+교육
+디자인
+사용자 지정
+간단
+숨기기
+도구
+삽입
+mode
+teaching
+design
+custom
+simple
+hide
+tools
+insert</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>보드에서 제공할 디자인 컨트롤</value>
@@ -1126,7 +1418,21 @@
     <value>끔을 선택하면 왼쪽 단추로 컨테이너를 이동하고 크기를 조정합니다. 켬을 선택하면 왼쪽 단추로 현재 도구를 사용해 그리고 도구 모음에 지우개와 화면 이동이 표시되며, 이때 컨테이너는 Ctrl 키와 왼쪽 단추로 이동합니다. 펜이나 터치스크린이 없을 때를 선택하면 Windows에서 둘 다 없다고 보고하는 컴퓨터에서만 그립니다.</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>마우스&#10;그리기&#10;포인터&#10;펜 없음&#10;디지타이저&#10;왼쪽 단추&#10;왼쪽 버튼&#10;ctrl&#10;mouse&#10;draw&#10;drawing&#10;pointer&#10;no pen&#10;digitizer&#10;left button</value>
+    <value>마우스
+그리기
+포인터
+펜 없음
+디지타이저
+왼쪽 단추
+왼쪽 버튼
+ctrl
+mouse
+draw
+drawing
+pointer
+no pen
+digitizer
+left button</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>마우스 왼쪽 단추의 동작</value>
@@ -1138,7 +1444,20 @@
     <value>다른 애플리케이션이 포그라운드에 있는 동안 캡처를 중지하고 마지막 프레임을 계속 표시합니다. 수동으로 일시 중지한 LiveView는 일시 중지 상태로 유지됩니다. Whiteboard 대화 상자는 애플리케이션 전환으로 간주하지 않습니다.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;라이브 뷰&#10;캡처&#10;일시 중지&#10;다시 시작&#10;포커스&#10;백그라운드&#10;GPU&#10;live view&#10;capture&#10;pause&#10;resume&#10;focus&#10;background</value>
+    <value>liveview
+라이브 뷰
+캡처
+일시 중지
+다시 시작
+포커스
+백그라운드
+GPU
+live view
+capture
+pause
+resume
+focus
+background</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>돌아오면 이전에 활성 상태였던 LiveView 다시 시작</value>
@@ -1156,7 +1475,28 @@
     <value>레이저를 사용하려면 측면 단추를 길게 누르고, 직선을 그리려면 획을 시작하기 전에 길게 누릅니다. 단추를 놓으면 동작이 끝나며, 획을 그리는 도중에 누르면 직선이 시작되지 않습니다. 펜 반대쪽 끝과 위쪽 단추는 항상 지웁니다.</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>펜&#10;측면 단추&#10;배럴&#10;단추&#10;버튼&#10;레이저&#10;직선&#10;선&#10;shift&#10;스타일러스&#10;지우개&#10;와콤&#10;wacom&#10;cintiq&#10;pen&#10;barrel&#10;button&#10;laser&#10;straight&#10;line&#10;stylus&#10;eraser</value>
+    <value>펜
+측면 단추
+배럴
+단추
+버튼
+레이저
+직선
+선
+shift
+스타일러스
+지우개
+와콤
+wacom
+cintiq
+pen
+barrel
+button
+laser
+straight
+line
+stylus
+eraser</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>측면 단추를 길게 누를 때의 동작</value>
@@ -1195,7 +1535,23 @@
     <value>Wacom / Cintiq(있는 경우)</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>속성&#10;표시줄&#10;색&#10;색상&#10;두께&#10;채우기&#10;글꼴&#10;메뉴&#10;사용자 지정&#10;property&#10;bar&#10;color&#10;thickness&#10;fill&#10;font&#10;menu&#10;custom</value>
+    <value>속성
+표시줄
+색
+색상
+두께
+채우기
+글꼴
+메뉴
+사용자 지정
+property
+bar
+color
+thickness
+fill
+font
+menu
+custom</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>선택 영역 위의 표시줄: 색, 두께, 채우기, 글꼴</value>
@@ -1207,7 +1563,22 @@
     <value>애플리케이션을 마지막으로 닫을 때 열려 있던 보드를 마지막 확대/축소 배율과 위치 그대로 다시 엽니다. 끄면 시작할 때마다 빈 보드가 열립니다. LiveView 컨테이너는 마지막 프레임으로 돌아오며 다시 연결해야 합니다.</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>세션&#10;복원&#10;다시 열기&#10;자동 저장&#10;복구&#10;충돌&#10;시작&#10;마지막&#10;session&#10;restore&#10;reopen&#10;autosave&#10;recover&#10;crash&#10;startup&#10;last</value>
+    <value>세션
+복원
+다시 열기
+자동 저장
+복구
+충돌
+시작
+마지막
+session
+restore
+reopen
+autosave
+recover
+crash
+startup
+last</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>마지막으로 닫을 때 열려 있던 내용으로 돌아가기</value>
@@ -1215,29 +1586,26 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>마지막 보드 다시 열기</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>끔</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>켬</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>끄면 펜 반대쪽 끝으로 이미 지울 수 있으므로 손가락 그리기나 마우스 그리기가 켜져 있을 때만 도구 모음에 지우개가 표시됩니다. 켜면 펜을 사용할 때도 지우개가 표시되며, 반대쪽 끝이 없는 펜으로 지우개를 사용하는 유일한 방법입니다. 간단한 레이아웃에서는 도구 행에 들어가고, 이중 팔레트에서는 팔레트 아래에 놓입니다. 화면 이동은 영향을 받지 않으며 다른 설정에 의해 표시될 때만 도구 모음에 남습니다.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>지우개&#10;도구 모음&#10;단추&#10;버튼&#10;펜&#10;지우기&#10;지우개 없음&#10;eraser&#10;toolbar&#10;button&#10;pen&#10;rubber&#10;erase&#10;no eraser</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>지우개가 없는 펜을 위해 도구 모음에 유지</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>항상 지우개 표시</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>붙여넣기는 위에서 아래로 형식을 시도하여 텍스트를 받아들이는 첫 번째 형식을 사용합니다. 일반 텍스트는 모든 텍스트를 받아들이므로 마지막에 있어 코드와 Markdown이 먼저 인식됩니다. 항상 일반 텍스트로 붙여 넣으려면 맨 위로 옮기세요. 인식되는 파일 확장명(.dax, .sql, .kql, .txt)은 해당 언어를 유지합니다. 컨테이너에서 직접 선택한 언어는 이 목록에 없습니다.</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>코드 조각&#10;스니펫&#10;언어&#10;dax&#10;sql&#10;kql&#10;붙여넣기&#10;형식&#10;텍스트&#10;순서&#10;snippet&#10;language&#10;paste&#10;format&#10;text&#10;order</value>
+    <value>코드 조각
+스니펫
+언어
+dax
+sql
+kql
+붙여넣기
+형식
+텍스트
+순서
+snippet
+language
+paste
+format
+text
+order</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>붙여 넣은 텍스트에 먼저 시도할 형식</value>
@@ -1249,7 +1617,13 @@
     <value>다음에 애플리케이션을 시작할 때 현재 모니터를 채우고 제목과 탭을 숨깁니다. 이번 세션에서는 F11 키로 계속 전환할 수 있습니다. Ctrl+F11 키를 누르면 모니터를 채우지 않고 창 요소를 숨깁니다.</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>전체 화면&#10;전체화면&#10;f11&#10;최대화&#10;fullscreen&#10;full screen&#10;maximize</value>
+    <value>전체 화면
+전체화면
+f11
+최대화
+fullscreen
+full screen
+maximize</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>시작할 때 모니터를 채우고 창 요소 숨기기</value>
@@ -1258,7 +1632,15 @@
     <value>전체 화면으로 시작</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>모니터&#10;디스플레이&#10;화면&#10;와콤&#10;cintiq&#10;wacom&#10;monitor&#10;display&#10;screen</value>
+    <value>모니터
+디스플레이
+화면
+와콤
+cintiq
+wacom
+monitor
+display
+screen</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>시작할 때 창을 표시할 디스플레이</value>
@@ -1270,7 +1652,20 @@
     <value>마우스 그리기가 꺼져 있을 때 마우스로 도구 모음에서 도구를 선택하면 마우스 그리기를 켜도록 제안합니다. 세션당 한 번 묻고, 다시 묻지 않도록 거절한 후에는 묻지 않습니다.</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>마우스&#10;제안&#10;프롬프트&#10;대화 상자&#10;도구 모음&#10;추천&#10;묻기&#10;mouse&#10;offer&#10;prompt&#10;dialog&#10;toolbar&#10;suggest&#10;ask</value>
+    <value>마우스
+제안
+프롬프트
+대화 상자
+도구 모음
+추천
+묻기
+mouse
+offer
+prompt
+dialog
+toolbar
+suggest
+ask</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>마우스 그리기가 꺼져 있으면 세션당 한 번 묻기</value>
@@ -1291,7 +1686,16 @@
     <value>이중 팔레트는 두 도구의 색과 크기를 모두 표시합니다. 다른 레이아웃은 간단한 표시줄과 단일 도구 패널을 사용합니다.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>도구 모음&#10;레이아웃&#10;캘리그래피&#10;팔레트&#10;갈매기형&#10;toolbar&#10;layout&#10;calligraphy&#10;palette&#10;chevron</value>
+    <value>도구 모음
+레이아웃
+캘리그래피
+팔레트
+갈매기형
+toolbar
+layout
+calligraphy
+palette
+chevron</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>색과 크기를 배열하는 방식</value>
@@ -1318,7 +1722,14 @@
     <value>오른쪽 위를 선택하면 녹화 중에 일반적인 발표자 PIP(화면 속 화면) 아래에 도구 모음이 놓입니다.</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>도구 모음&#10;위치&#10;배치&#10;pip&#10;화면 속 화면&#10;toolbar&#10;position&#10;placement</value>
+    <value>도구 모음
+위치
+배치
+pip
+화면 속 화면
+toolbar
+position
+placement</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>도구 모음을 놓을 모서리</value>
@@ -1330,7 +1741,19 @@
     <value>자동(시스템 언어)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>언어&#10;로캘&#10;러시아어&#10;영어&#10;한국어&#10;다시 시작&#10;번역&#10;language&#10;locale&#10;russian&#10;english&#10;restart&#10;translation</value>
+    <value>언어
+로캘
+러시아어
+영어
+한국어
+다시 시작
+번역
+language
+locale
+russian
+english
+restart
+translation</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>새 언어는 Whiteboard를 다시 시작한 후 적용됩니다</value>
@@ -1342,7 +1765,24 @@
     <value>Windows에서 펜 태블릿과 터치스크린이 모두 없다고 보고하면 시작할 때 알리고, 펜 대신 마우스 그리기로 할 수 있는 작업을 알려 줍니다. 펜이나 터치스크린이 있는 컴퓨터에서 알림이 표시되면 이 설정을 끄세요.</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>펜&#10;터치&#10;터치스크린&#10;디지타이저&#10;태블릿&#10;마우스&#10;경고&#10;알림&#10;시작&#10;pen&#10;touch&#10;touchscreen&#10;digitizer&#10;tablet&#10;mouse&#10;warning&#10;notice&#10;startup</value>
+    <value>펜
+터치
+터치스크린
+디지타이저
+태블릿
+마우스
+경고
+알림
+시작
+pen
+touch
+touchscreen
+digitizer
+tablet
+mouse
+warning
+notice
+startup</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Windows에서 디지타이저가 없다고 보고하면 시작할 때 알림</value>

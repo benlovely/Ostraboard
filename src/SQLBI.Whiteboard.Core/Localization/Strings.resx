@@ -180,7 +180,7 @@
     <comment>{0} is the file name.</comment>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} has unsaved changes from {1}, left behind when SQLBI Whiteboard closed unexpectedly.&#10;&#10;Open those changes instead of the saved file? Choosing No opens the saved file and discards them.</value>
+    <value>{0} has unsaved changes from {1}, left behind when Ostraboard closed unexpectedly.&#10;&#10;Open those changes instead of the saved file? Choosing No opens the saved file and discards them.</value>
     <comment>Yes/No message. {0} is the file name, {1} is the date and time the changes were written.</comment>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
@@ -365,11 +365,11 @@
     <comment>Default title of a new frame (a slide drawn on the board). {0} is the frame number.</comment>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard closed unexpectedly while a board was open.&#10;&#10;Recover it? Choosing No discards it.</value>
+    <value>Ostraboard closed unexpectedly while a board was open.&#10;&#10;Recover it? Choosing No discards it.</value>
     <comment>Yes/No message shown at startup after a crash.</comment>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>SQLBI Whiteboard closed unexpectedly with {0} boards open. The most recent one can be recovered now, and the others are offered the next time you start.&#10;&#10;Recover it? Choosing No discards it.</value>
+    <value>Ostraboard closed unexpectedly with {0} boards open. The most recent one can be recovered now, and the others are offered the next time you start.&#10;&#10;Recover it? Choosing No discards it.</value>
     <comment>Yes/No message shown at startup after a crash. {0} is the number of boards that were open, always more than one.</comment>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
@@ -386,7 +386,7 @@
     <value>There is nothing on the board to export.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>These objects have no counterpart in SQLBI Whiteboard and were not imported:&#10;&#10;{0}</value>
+    <value>These objects have no counterpart in Ostraboard and were not imported:&#10;&#10;{0}</value>
     <comment>{0} is a list of object types with their counts, one per line.</comment>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
@@ -1548,6 +1548,27 @@
   <data name="Settings_ShowCalligraphy_Title" xml:space="preserve">
     <value>Show Calligraphy</value>
   </data>
+  <data name="Settings_ShowLaserButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>Option of the "Show laser pointer" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowLaserButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+    <comment>Option of the "Show laser pointer" setting in Preferences.</comment>
+  </data>
+  <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
+    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
+    <value>laser&#10;pointer&#10;toolbar&#10;spotlight&#10;present</value>
+    <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
+  </data>
+  <data name="Settings_ShowLaserButton_Summary" xml:space="preserve">
+    <value>Keep the laser pointer on the toolbar</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Title" xml:space="preserve">
+    <value>Show laser pointer</value>
+  </data>
   <data name="Settings_ShowPanButton_Choice_Off" xml:space="preserve">
     <value>Off</value>
     <comment>Option of the "Show Pan" setting in Preferences.</comment>
@@ -1568,27 +1589,6 @@
   </data>
   <data name="Settings_ShowPanButton_Title" xml:space="preserve">
     <value>Show Pan</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>Off</value>
-    <comment>Option of the "Always show the Eraser" setting in Preferences.</comment>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>On</value>
-    <comment>Option of the "Always show the Eraser" setting in Preferences.</comment>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>Off, the Eraser is on the toolbar only when finger or mouse drawing puts it there, because the pen's reverse end already erases. On, it stays there for the pen too, which is the only way to reach the Eraser with a pen that has no reverse end. It joins the row of tools in the compact layouts and sits under the palette in Dual palette. Pan is not affected, and stays on the toolbar only when something else puts it there.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>eraser&#10;toolbar&#10;button&#10;pen&#10;rubber&#10;erase&#10;no eraser</value>
-    <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>Keep it on the toolbar for a pen without one</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>Always show the Eraser</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>Paste tries formats from top to bottom and uses the first that accepts the text. Plain text accepts any text and comes last, so code and Markdown are recognized before it. Put it first to keep every paste plain. Recognized file extensions (.dax, .sql, .kql, .txt) keep their language. Languages you choose by hand on a container are not in this list.</value>
@@ -1979,7 +1979,7 @@
     <comment>Button.</comment>
   </data>
   <data name="MouseModeOffer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard is designed for a pen and a touchscreen. If you would rather use a mouse, Mouse drawing can be turned on in Preferences.</value>
+    <value>Ostraboard is designed for a pen and a touchscreen. If you would rather use a mouse, Mouse drawing can be turned on in Preferences.</value>
   </data>
   <data name="MouseModeOffer_Details" xml:space="preserve">
     <value>The left button then uses the selected tool, and Ctrl with the left button moves and resizes a container. To pan, drag with the right or middle button, hold Space and drag, or press H for the Pan tool. A mouse reports no pressure, so ink is drawn at an even width. Nothing about the pen changes.</value>
@@ -2000,7 +2000,7 @@
     <comment>Window title and heading.</comment>
   </data>
   <data name="NoDigitizer_Intro" xml:space="preserve">
-    <value>SQLBI Whiteboard is built for drawing with a pen or a finger. Windows reports no pen tablet and no touchscreen on this computer.</value>
+    <value>Ostraboard is built for drawing with a pen or a finger. Windows reports no pen tablet and no touchscreen on this computer.</value>
   </data>
   <data name="PowerPointImport_FrameEachSlide" xml:space="preserve">
     <value>A frame around each slide</value>

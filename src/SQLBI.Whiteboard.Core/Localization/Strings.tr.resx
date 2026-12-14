@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>İçeri aktarılacak bir şey yok: {0}</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} dosyasında, Ostraboard beklenmedik şekilde kapandığında geride kalan kaydedilmemiş değişiklikler var (zaman: {1}).&#10;&#10;Kaydedilmiş dosya yerine bu değişiklikler açılsın mı? Hayır seçilirse kaydedilmiş dosya açılır ve değişiklikler atılır.</value>
+    <value>{0} dosyasında, Ostraboard beklenmedik şekilde kapandığında geride kalan kaydedilmemiş değişiklikler var (zaman: {1}).
+
+Kaydedilmiş dosya yerine bu değişiklikler açılsın mı? Hayır seçilirse kaydedilmiş dosya açılır ve değişiklikler atılır.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>Dosya metin olarak içeri aktarılamayacak kadar büyük: {0}</value>
@@ -295,10 +297,14 @@
     <value>Slayt {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Ostraboard bir tahta açıkken beklenmedik şekilde kapandı.&#10;&#10;Kurtarılsın mı? Hayır seçilirse tahta atılır.</value>
+    <value>Ostraboard bir tahta açıkken beklenmedik şekilde kapandı.
+
+Kurtarılsın mı? Hayır seçilirse tahta atılır.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Ostraboard, açık tahta sayısı {0} iken beklenmedik şekilde kapandı. En son tahta şimdi kurtarılabilir; diğerleri bir sonraki başlatmada sunulur.&#10;&#10;Kurtarılsın mı? Hayır seçilirse tahta atılır.</value>
+    <value>Ostraboard, açık tahta sayısı {0} iken beklenmedik şekilde kapandı. En son tahta şimdi kurtarılabilir; diğerleri bir sonraki başlatmada sunulur.
+
+Kurtarılsın mı? Hayır seçilirse tahta atılır.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Öğretim</value>
@@ -313,7 +319,9 @@
     <value>Tahtada dışarı aktarılacak bir şey yok.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Şu nesnelerin Ostraboard içinde karşılığı yok ve içeri aktarılmadı:&#10;&#10;{0}</value>
+    <value>Şu nesnelerin Ostraboard içinde karşılığı yok ve içeri aktarılmadı:
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard belgesi|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>Bu bir Microsoft Whiteboard dışarı aktarımı değil: {0}</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>Özel nesne&#10;{0}</value>
+    <value>Özel nesne
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>Grup öğeleri</value>
@@ -802,7 +811,16 @@
     <value>Aracı koru, şekil, bağlayıcı veya metin aracını etkin bırakır; böylece bir sonraki sürükleme aynı türden bir nesne daha çizer. Seç aracına dön, bir nesne çizilir çizilmez o nesne seçili olarak Seç aracını geri getirir; böylece bir sonraki sürükleme yeni bir nesne başlatmak yerine onu taşır.</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>ekle&#10;ekleme&#10;şekil&#10;bağlayıcı&#10;metin&#10;araç&#10;yapışkan&#10;not&#10;seç&#10;sonra</value>
+    <value>ekle
+ekleme
+şekil
+bağlayıcı
+metin
+araç
+yapışkan
+not
+seç
+sonra</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>Ekleme aracının bir sonraki sürükleme için kalıp kalmayacağı</value>
@@ -820,7 +838,16 @@
     <value>Kısmen içerideki nesneler, alanın dokunduğu her şeyi seçer; böylece hızlı bir tarama tüm diyagramı alır. Yalnızca tamamen içerideki nesneler, bir darbeyi veya nesneyi yalnızca tamamı alanın içindeyse seçer; böylece başka nesnelerin arasından tek bir şeyi seçebilirsiniz.</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>seç&#10;seçim&#10;alan&#10;lastik&#10;bant&#10;kement&#10;seçim kutusu&#10;içinde&#10;kısmen&#10;tamamen</value>
+    <value>seç
+seçim
+alan
+lastik
+bant
+kement
+seçim kutusu
+içinde
+kısmen
+tamamen</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>Bir nesnenin tamamen alanın içinde olması gerekip gerekmediği</value>
@@ -871,7 +898,13 @@
     <value>Uygulama günde bir kez GitHub üzerinde daha yeni bir yayımlanmış derleme olup olmadığını sorar. Makine tanımlayıcısı göndermez. Microsoft Store yüklemeleri Store tarafından güncelleştirilir ve bu isteği hiçbir zaman yapmaz.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>güncelleştirme&#10;güncelleme&#10;sürüm&#10;github&#10;indir&#10;indirme&#10;yayın</value>
+    <value>güncelleştirme
+güncelleme
+sürüm
+github
+indir
+indirme
+yayın</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>Günde bir kez GitHub üzerinde daha yeni bir derleme olup olmadığını sor</value>
@@ -880,7 +913,15 @@
     <value>Yeni sürümleri denetle</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>derinlik&#10;öne&#10;geriye&#10;çoğalt&#10;yinele&#10;sıra&#10;z sırası&#10;katman&#10;özel</value>
+    <value>derinlik
+öne
+geriye
+çoğalt
+yinele
+sıra
+z sırası
+katman
+özel</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>Öne getir, Geriye gönder ve Çoğalt</value>
@@ -889,7 +930,14 @@
     <value>Derinlik ve çoğaltma</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>ekle&#10;şekil&#10;bağlayıcı&#10;metin&#10;palet&#10;döndürme&#10;tutamaç&#10;özel</value>
+    <value>ekle
+şekil
+bağlayıcı
+metin
+palet
+döndürme
+tutamaç
+özel</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>Ekle sekmesi ve paleti, şekil, bağlayıcı ve metin araçları</value>
@@ -901,7 +949,15 @@
     <value>Whiteboard içinde 20 saniye boyunca kalem, dokunma, fare veya klavye girişi olmazsa, odağı almadan monitörü doldurur. Başka bir uygulamayı kullanmak geri sayımı yeniden başlatmaz. F11 ve Esc her zamanki gibi tam ekrandan çıkar ve 20 saniyeyi yeniden başlatır.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>tam ekran&#10;tamekran&#10;otomatik&#10;boşta&#10;hareketsizlik&#10;20 saniye&#10;arka plan&#10;odak&#10;f11</value>
+    <value>tam ekran
+tamekran
+otomatik
+boşta
+hareketsizlik
+20 saniye
+arka plan
+odak
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>Giriş olmadan 20 saniye geçince monitörü doldur</value>
@@ -922,7 +978,15 @@
     <value>Yoksay, alanın yaptığı seçimi korur. Tek, seçime dokunan nesneleri de bir kez ekler; böylece bir resmin yanındaki etiket de dahil olur. Özyinelemeli, eklenecek bir şey kalmayana kadar tekrarlar; böylece tek bir darbe bağlantılı diyagramın tamamını seçer.</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>seç&#10;seçim&#10;genişlet&#10;dokunan&#10;büyüt&#10;özyinelemeli&#10;bağlantılı&#10;komşu&#10;bitişik</value>
+    <value>seç
+seçim
+genişlet
+dokunan
+büyüt
+özyinelemeli
+bağlantılı
+komşu
+bitişik</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>Seçimin dokunduğu nesnelere doğru büyüyüp büyümeyeceği</value>
@@ -931,7 +995,13 @@
     <value>Dokunanlara genişlet</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>seçim&#10;darbe&#10;kement&#10;alan&#10;genişlet&#10;dokunan&#10;özel</value>
+    <value>seçim
+darbe
+kement
+alan
+genişlet
+dokunan
+özel</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>Darbeleri dokunarak seçme, kement, iki Seçim ayarı</value>
@@ -952,7 +1022,14 @@
     <value>Kapalı, tek parmağı tahtayı kaydırmak için ayırır. Açık, tek parmağın geçerli araçla çizmesini sağlar ve araç çubuğuna Silgi ile Kaydır araçlarını ekler. Kalem algılanmadığında, yalnızca Windows'un kalem bildirmediği bir makinede çizer.</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>parmak&#10;dokunma&#10;dokunmatik&#10;kalem&#10;çiz&#10;tablet&#10;stylus&#10;sayısallaştırıcı</value>
+    <value>parmak
+dokunma
+dokunmatik
+kalem
+çiz
+tablet
+stylus
+sayısallaştırıcı</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>Tek parmağın çizip çizmeyeceği veya kaydırıp kaydırmayacağı</value>
@@ -973,7 +1050,15 @@
     <value>Çizgiler veya Noktalar, ekrandaki her şeyin altına soluk bir kılavuz çizer; dışarı aktarmada, önizlemede veya Gezgin küçük resminde hiçbir zaman çizmez.</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>kılavuz&#10;ızgara&#10;çizgiler&#10;noktalar&#10;arka plan&#10;tahta&#10;yakınlaştırma&#10;milimetrik kağıt&#10;kareli</value>
+    <value>kılavuz
+ızgara
+çizgiler
+noktalar
+arka plan
+tahta
+yakınlaştırma
+milimetrik kağıt
+kareli</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>Tahtanın arkasında soluk bir çizgi veya nokta kılavuzu</value>
@@ -985,7 +1070,13 @@
     <value>%100 yakınlaştırmada piksel. Mevcut kapsayıcıları yeniden düzenlemeden bir sonraki .wimport dosyasına uygulanır. Varsayılan değer 32 px.</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>içeri aktar&#10;wimport&#10;yatay&#10;aralık&#10;boşluk&#10;piksel&#10;düzen</value>
+    <value>içeri aktar
+wimport
+yatay
+aralık
+boşluk
+piksel
+düzen</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>Bir satırdaki içeri aktarılan kapsayıcılar arasındaki boşluk</value>
@@ -1000,7 +1091,15 @@
     <value>%100 yakınlaştırmada piksel; önceki satırdaki en uzun öğenin altından ölçülür. Bir sonraki .wimport dosyasındaki açık satır sonlarına ve otomatik kaydırmaya uygulanır. Varsayılan değer 32 px.</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>içeri aktar&#10;wimport&#10;dikey&#10;aralık&#10;boşluk&#10;piksel&#10;satır&#10;çizgi&#10;düzen</value>
+    <value>içeri aktar
+wimport
+dikey
+aralık
+boşluk
+piksel
+satır
+çizgi
+düzen</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>İçeri aktarılan satırlar arasındaki boşluk</value>
@@ -1015,7 +1114,14 @@
     <value>Kapalıyken şekiller, bağlayıcılar ve metin, sekme şeridindeki Ekle sekmesinden gelir; Seç düğmesini basılı tutmak, tuvalin boş bir yerinde sürüklemenin ne çizeceğini değiştirir. Açıkken kayan araç çubuğunda Seç düğmesinin yanına, açılır menüsü aynı öğeleri sunan bir Ekle düğmesi ve Seç düğmesine Dikdörtgen ile Kement seçeneklerini sunan bir ok eklenir.</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>ekle&#10;şekil&#10;araç çubuğu&#10;kement&#10;seç&#10;ok&#10;açılır menü&#10;düğme</value>
+    <value>ekle
+şekil
+araç çubuğu
+kement
+seç
+ok
+açılır menü
+düğme</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>Daha geniş bir araç çubuğunda Ekle düğmesi ve Kement oku</value>
@@ -1027,7 +1133,15 @@
     <value>Açıkken bir panel dokuz şekli, üç bağlayıcıyı ve Metin aracını çizim yaparken ulaşabileceğiniz bir yerde tutar. Sol kenarındaki tutamaçla panel fare, kalem veya parmakla pencerede istediğiniz yere sürüklenir.</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>ekle&#10;palet&#10;şekil&#10;bağlayıcı&#10;metin&#10;sabitle&#10;kayan&#10;taşı&#10;sürükle</value>
+    <value>ekle
+palet
+şekil
+bağlayıcı
+metin
+sabitle
+kayan
+taşı
+sürükle</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>Şekiller, bağlayıcılar ve Metin ile taşınabilir bir palet</value>
@@ -1036,7 +1150,10 @@
     <value>Ekleme paleti</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>lazer&#10;solma&#10;kaybolma&#10;iz</value>
+    <value>lazer
+solma
+kaybolma
+iz</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>Bekleme süresinden sonra izin kaybolması için geçen süre</value>
@@ -1057,7 +1174,11 @@
     <value>Yeni bir darbenin önceki izi canlı tutması mı, yoksa kendi zamanlayıcısını başlatması mı.</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>lazer&#10;bekleme&#10;tutma&#10;ortak&#10;darbe</value>
+    <value>lazer
+bekleme
+tutma
+ortak
+darbe</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>Yeni bir darbenin önceki izi canlı tutup tutmayacağı</value>
@@ -1066,7 +1187,11 @@
     <value>Bekleme</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>lazer&#10;kaybolma&#10;bekleme&#10;iz&#10;süre</value>
+    <value>lazer
+kaybolma
+bekleme
+iz
+süre</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>Kaldırdıktan sonra lazerin tamamen görünür kalma süresi</value>
@@ -1090,7 +1215,11 @@
     <value>Kalem hızlı bir dokunuşta az basınç bildirir. Her seçenek, bu dokunuşu sıkı bir darbenin üstünde gösterir. Seçenekler hafif dokunuşu farklı oranlarda inceltir ve sıkı darbeyi değiştirmez.</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>lazer&#10;kalınlık&#10;genişlik&#10;basınç&#10;iz</value>
+    <value>lazer
+kalınlık
+genişlik
+basınç
+iz</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>Hafif bir dokunuşun ne kadar inceltileceği</value>
@@ -1102,7 +1231,19 @@
     <value>Whiteboard içinde, seçili LiveView görünümünün veya en son ziyaret edilenin kaynak penceresine gider. Başka bir uygulamadan veya sanal masaüstünden Whiteboard uygulamasına döner ve o LiveView görünümünü sürdürür. Bir LiveView bir pencere gösterirken aynı tuşları kullanan başka bir uygulama bu tuşları almaz.</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;kısayol&#10;kısayol tuşu&#10;klavye&#10;tuşlar&#10;geçiş&#10;kaynak&#10;pencere&#10;dön&#10;sanal masaüstü&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+kısayol
+kısayol tuşu
+klavye
+tuşlar
+geçiş
+kaynak
+pencere
+dön
+sanal masaüstü
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Whiteboard ile LiveView penceresi arasında geçiş yap</value>
@@ -1123,7 +1264,15 @@
     <value>Tasarım tüm araçları sunar. Öğretim, not alma araçlarını ve kementi tutar, gerisini gizler. Özel, aşağıdaki grupları kullanır.</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>mod&#10;öğretim&#10;ders&#10;tasarım&#10;özel&#10;basit&#10;gizle&#10;araçlar&#10;ekle</value>
+    <value>mod
+öğretim
+ders
+tasarım
+özel
+basit
+gizle
+araçlar
+ekle</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>Tahtanın hangi tasarım denetimlerini sunduğu</value>
@@ -1144,7 +1293,14 @@
     <value>Kapalı, sol düğmeyi kapsayıcıları taşımak ve yeniden boyutlandırmak için ayırır. Açık, sol düğmenin geçerli araçla çizmesini sağlar ve araç çubuğuna Silgi ile Kaydır araçlarını ekler; bu durumda bir kapsayıcıyı Ctrl ve sol düğme taşır. Kalem veya dokunmatik ekran yokken, yalnızca Windows'un ikisini de bildirmediği bir makinede çizer.</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>fare&#10;çiz&#10;çizim&#10;işaretçi&#10;kalem yok&#10;sayısallaştırıcı&#10;sol düğme&#10;ctrl</value>
+    <value>fare
+çiz
+çizim
+işaretçi
+kalem yok
+sayısallaştırıcı
+sol düğme
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>Sol fare düğmesinin ne yaptığı</value>
@@ -1156,7 +1312,14 @@
     <value>Başka bir uygulama ön plandayken yakalamayı durdurur ve son kareyi görünür tutar. El ile duraklattığınız LiveView görünümleri duraklatılmış kalır. Whiteboard iletişim kutuları uygulama değiştirme sayılmaz.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;yakalama&#10;duraklat&#10;sürdür&#10;odak&#10;arka plan&#10;GPU</value>
+    <value>liveview
+live view
+yakalama
+duraklat
+sürdür
+odak
+arka plan
+GPU</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>Döndüğünüzde önceden etkin olan LiveView görünümlerini sürdür</value>
@@ -1174,7 +1337,17 @@
     <value>Lazer için yan düğmeyi basılı tutun; Düz çizgi için bir darbeye başlamadan önce basılı tutun. Bırakmak işlemi bitirir; darbenin ortasında basmak Düz çizgi başlatmaz. Arka uç ve üst düğme her zaman siler.</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>kalem&#10;yan düğme&#10;düğme&#10;lazer&#10;düz&#10;çizgi&#10;shift&#10;stylus&#10;silgi&#10;wacom&#10;cintiq</value>
+    <value>kalem
+yan düğme
+düğme
+lazer
+düz
+çizgi
+shift
+stylus
+silgi
+wacom
+cintiq</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>Yan düğmeyi basılı tutmanın ne yaptığı</value>
@@ -1213,7 +1386,14 @@
     <value>Varsa Wacom / Cintiq</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>özellik&#10;çubuk&#10;renk&#10;kalınlık&#10;dolgu&#10;yazı tipi&#10;menü&#10;özel</value>
+    <value>özellik
+çubuk
+renk
+kalınlık
+dolgu
+yazı tipi
+menü
+özel</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>Seçimin üstündeki çubuk: renk, kalınlık, dolgu ve yazı tipi</value>
@@ -1225,7 +1405,14 @@
     <value>Uygulama son kapandığında açık olan tahtaya, bıraktığınız yakınlaştırma ve konumda döner; kapalıyken her başlatma boş bir tahta açar. LiveView kapsayıcısı son karesiyle döner ve Yeniden bağlan gerektirir.</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>oturum&#10;geri yükle&#10;yeniden aç&#10;otomatik kaydetme&#10;kurtar&#10;çökme&#10;başlangıç&#10;son</value>
+    <value>oturum
+geri yükle
+yeniden aç
+otomatik kaydetme
+kurtar
+çökme
+başlangıç
+son</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>Son kapattığınızda açık olana geri dön</value>
@@ -1233,29 +1420,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>Son tahtayı yeniden aç</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>Kapalı</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>Açık</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>Kapalıyken Silgi, yalnızca parmakla veya fareyle çizim onu eklediğinde araç çubuğunda bulunur, çünkü kalemin arka ucu zaten siler. Açıkken kalem için de orada kalır; arka ucu olmayan bir kalemle Silgi aracına ulaşmanın tek yolu budur. Kompakt düzenlerde araç satırına katılır, Çift palet düzeninde paletin altında durur. Kaydır aracı etkilenmez ve yalnızca başka bir ayar eklediğinde araç çubuğunda kalır.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>silgi&#10;araç çubuğu&#10;düğme&#10;kalem&#10;lastik&#10;sil&#10;silgi yok</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>Silgisi olmayan bir kalem için araç çubuğunda tut</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>Silgiyi her zaman göster</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>Yapıştırma, biçimleri yukarıdan aşağıya dener ve metni kabul eden ilk biçimi kullanır. Düz metin her metni kabul eder ve en sonda gelir; böylece kod ve Markdown ondan önce tanınır. Her yapıştırmayı düz tutmak için onu en başa koyun. Tanınan dosya uzantıları (.dax, .sql, .kql, .txt) dillerini korur. Bir kapsayıcıda el ile seçtiğiniz diller bu listede yer almaz.</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>parçacık&#10;kod&#10;dil&#10;dax&#10;sql&#10;kql&#10;yapıştır&#10;biçim&#10;metin&#10;sıra</value>
+    <value>parçacık
+kod
+dil
+dax
+sql
+kql
+yapıştır
+biçim
+metin
+sıra</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>Yapıştırılan metnin önce hangi biçimde deneneceği</value>
@@ -1267,7 +1445,11 @@
     <value>Uygulama bir sonraki başlatıldığında geçerli monitörü doldurur ve başlığı ile sekmeleri gizler. F11 bu oturumda yine açıp kapatır. Ctrl+F11, monitörü doldurmadan pencere öğelerini gizler.</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>tam ekran&#10;tamekran&#10;f11&#10;ekranı kapla&#10;büyüt</value>
+    <value>tam ekran
+tamekran
+f11
+ekranı kapla
+büyüt</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>Başlatırken monitörü doldur ve pencere öğelerini gizle</value>
@@ -1276,7 +1458,11 @@
     <value>Tam ekran başlat</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>monitör&#10;ekran&#10;cintiq&#10;wacom&#10;görüntü</value>
+    <value>monitör
+ekran
+cintiq
+wacom
+görüntü</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>Pencerenin başlatırken hangi ekranı kullandığı</value>
@@ -1288,7 +1474,13 @@
     <value>Fareyle çizim kapalıyken araç çubuğundan fareyle bir araç seçmek, bu ayarı açmayı önerir. Oturum başına bir kez sorulur ve öneri kalıcı olarak reddedildikten sonra bir daha sorulmaz.</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>fare&#10;öneri&#10;istem&#10;iletişim kutusu&#10;araç çubuğu&#10;öner&#10;sor</value>
+    <value>fare
+öneri
+istem
+iletişim kutusu
+araç çubuğu
+öner
+sor</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>Fareyle çizim kapalıyken oturum başına bir kez sor</value>
@@ -1309,7 +1501,11 @@
     <value>Çift palet, iki aracın da renklerini ve boyutlarını görünür tutar. Diğer düzenler kompakt bir çubuk ve tek araçlık bir panel kullanır.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>araç çubuğu&#10;düzen&#10;kaligrafi&#10;palet&#10;ok</value>
+    <value>araç çubuğu
+düzen
+kaligrafi
+palet
+ok</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>Renklerin ve boyutların nasıl düzenlendiği</value>
@@ -1336,7 +1532,12 @@
     <value>Sağ üst, kayıt sırasında araç çubuğunu sunucunun tipik resim içinde resim görüntüsünün altında tutar.</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>araç çubuğu&#10;konum&#10;yerleşim&#10;köşe&#10;pip&#10;resim içinde resim</value>
+    <value>araç çubuğu
+konum
+yerleşim
+köşe
+pip
+resim içinde resim</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>Araç çubuğunun hangi köşede durduğu</value>
@@ -1348,7 +1549,13 @@
     <value>Otomatik (sistem dili)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>dil&#10;yerel ayar&#10;rusça&#10;ingilizce&#10;türkçe&#10;yeniden başlat&#10;çeviri</value>
+    <value>dil
+yerel ayar
+rusça
+ingilizce
+türkçe
+yeniden başlat
+çeviri</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>Yeni dil, Whiteboard yeniden başlatıldıktan sonra etkinleşir</value>
@@ -1360,7 +1567,15 @@
     <value>Windows ne kalem tableti ne de dokunmatik ekran bildirdiğinde başlangıçta bunu belirtir ve kalem yerine Fareyle çizimin ne sunduğunu açıklar. Bu bildirim kalem veya dokunmatik ekranı olan bir makinede görünüyorsa kapatın.</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>kalem&#10;dokunma&#10;dokunmatik ekran&#10;sayısallaştırıcı&#10;tablet&#10;fare&#10;uyarı&#10;bildirim&#10;başlangıç</value>
+    <value>kalem
+dokunma
+dokunmatik ekran
+sayısallaştırıcı
+tablet
+fare
+uyarı
+bildirim
+başlangıç</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Windows sayısallaştırıcı bildirmediğinde başlangıçta belirt</value>

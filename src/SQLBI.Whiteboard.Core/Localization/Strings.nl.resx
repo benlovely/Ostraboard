@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>{0} bevat niets om te importeren.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} heeft niet-opgeslagen wijzigingen van {1}, achtergebleven toen Ostraboard onverwacht werd afgesloten.&#10;&#10;Die wijzigingen openen in plaats van het opgeslagen bestand? Als je Nee kiest, wordt het opgeslagen bestand geopend en worden de wijzigingen verwijderd.</value>
+    <value>{0} heeft niet-opgeslagen wijzigingen van {1}, achtergebleven toen Ostraboard onverwacht werd afgesloten.
+
+Die wijzigingen openen in plaats van het opgeslagen bestand? Als je Nee kiest, wordt het opgeslagen bestand geopend en worden de wijzigingen verwijderd.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} is te groot om als tekst te importeren.</value>
@@ -295,10 +297,14 @@
     <value>Dia {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Ostraboard is onverwacht afgesloten terwijl er een bord geopend was.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
+    <value>Ostraboard is onverwacht afgesloten terwijl er een bord geopend was.
+
+Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Ostraboard is onverwacht afgesloten terwijl er {0} borden geopend waren. Het meest recente bord kan nu worden hersteld; de andere worden aangeboden wanneer je de app de volgende keer start.&#10;&#10;Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
+    <value>Ostraboard is onverwacht afgesloten terwijl er {0} borden geopend waren. Het meest recente bord kan nu worden hersteld; de andere worden aangeboden wanneer je de app de volgende keer start.
+
+Het bord herstellen? Als je Nee kiest, wordt het verwijderd.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Lesgeven</value>
@@ -313,7 +319,9 @@
     <value>Er staat niets op het bord om te exporteren.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Deze objecten hebben geen tegenhanger in Ostraboard en zijn niet geïmporteerd:&#10;&#10;{0}</value>
+    <value>Deze objecten hebben geen tegenhanger in Ostraboard en zijn niet geïmporteerd:
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard-document|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0} is geen Microsoft Whiteboard-export.</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>Aangepast object&#10;{0}</value>
+    <value>Aangepast object
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>Groepsitems</value>
@@ -802,7 +811,16 @@
     <value>Met Hulpmiddel behouden blijft het hulpmiddel voor vormen, verbindingslijnen of tekst actief, zodat je met de volgende sleepbeweging nog zo een tekent. Met Terug naar Selecteren wordt Selecteren weer actief zodra er één object is getekend, met dat object geselecteerd, zodat je het met de volgende sleepbeweging verplaatst in plaats van een nieuw te beginnen.</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>invoegen&#10;vorm&#10;verbindingslijn&#10;connector&#10;tekst&#10;hulpmiddel&#10;gereedschap&#10;notitie&#10;selecteren&#10;na</value>
+    <value>invoegen
+vorm
+verbindingslijn
+connector
+tekst
+hulpmiddel
+gereedschap
+notitie
+selecteren
+na</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>Of het hulpmiddel Invoegen actief blijft voor de volgende sleepbeweging</value>
@@ -820,7 +838,17 @@
     <value>Met Objecten die er deels in liggen selecteer je alles wat het gebied raakt, zodat je met één snelle beweging een heel diagram oppakt. Met Alleen objecten die er volledig in liggen wordt een streek of object alleen geselecteerd als het helemaal binnen het gebied ligt, zodat je één ding tussen andere kunt uitkiezen.</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>selecteren&#10;selectie&#10;gebied&#10;selectiekader&#10;kader&#10;lasso&#10;rechthoek&#10;binnen&#10;deels&#10;gedeeltelijk&#10;volledig</value>
+    <value>selecteren
+selectie
+gebied
+selectiekader
+kader
+lasso
+rechthoek
+binnen
+deels
+gedeeltelijk
+volledig</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>Of een object helemaal binnen het gebied moet liggen</value>
@@ -871,7 +899,14 @@
     <value>Eén keer per dag vraagt de toepassing aan GitHub of er een nieuwere uitgebrachte build bestaat. Er wordt geen computer-id verzonden. Installaties uit de Microsoft Store worden door de Store bijgewerkt en doen dit verzoek nooit.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>update&#10;bijwerken&#10;versie&#10;github&#10;download&#10;downloaden&#10;release&#10;uitgave</value>
+    <value>update
+bijwerken
+versie
+github
+download
+downloaden
+release
+uitgave</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>Eén keer per dag aan GitHub vragen of er een nieuwere build is</value>
@@ -880,7 +915,14 @@
     <value>Controleren op nieuwe versies</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>diepte&#10;naar voren&#10;naar achteren&#10;dupliceren&#10;volgorde&#10;z-volgorde&#10;laag&#10;aangepast</value>
+    <value>diepte
+naar voren
+naar achteren
+dupliceren
+volgorde
+z-volgorde
+laag
+aangepast</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>Naar voren, Naar achteren en Dupliceren</value>
@@ -889,7 +931,16 @@
     <value>Diepte en dupliceren</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>invoegen&#10;vorm&#10;verbindingslijn&#10;connector&#10;tekst&#10;palet&#10;draaien&#10;rotatie&#10;greep&#10;aangepast</value>
+    <value>invoegen
+vorm
+verbindingslijn
+connector
+tekst
+palet
+draaien
+rotatie
+greep
+aangepast</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>Tabblad Invoegen en palet, hulpmiddelen voor vormen, verbindingslijnen en tekst</value>
@@ -901,7 +952,16 @@
     <value>Na 20 seconden zonder invoer met pen, aanraking, muis of toetsenbord in Whiteboard het scherm vullen zonder de focus over te nemen. Het gebruik van een andere app start het aftellen niet opnieuw. Met F11 en Esc verlaat je zoals gewoonlijk het volledige scherm en beginnen de 20 seconden opnieuw.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>volledig scherm&#10;volledigscherm&#10;fullscreen&#10;automatisch&#10;inactief&#10;inactiviteit&#10;20 seconden&#10;achtergrond&#10;focus&#10;f11</value>
+    <value>volledig scherm
+volledigscherm
+fullscreen
+automatisch
+inactief
+inactiviteit
+20 seconden
+achtergrond
+focus
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>Het scherm vullen na 20 seconden zonder invoer</value>
@@ -922,7 +982,16 @@
     <value>Met Negeren blijft de selectie zoals het gebied die maakte. Eenmalig voegt ook één keer toe wat de selectie raakt, zodat een label naast een afbeelding wordt meegenomen. Recursief herhaalt dit tot er niets meer bij komt, zodat één streek het hele verbonden diagram selecteert.</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>selecteren&#10;selectie&#10;uitbreiden&#10;raken&#10;aanraken&#10;groeien&#10;recursief&#10;verbonden&#10;buur&#10;aangrenzend</value>
+    <value>selecteren
+selectie
+uitbreiden
+raken
+aanraken
+groeien
+recursief
+verbonden
+buur
+aangrenzend</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>Of de selectie groeit met wat ze raakt</value>
@@ -931,7 +1000,14 @@
     <value>Uitbreiden tot wat raakt</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>selectie&#10;streek&#10;lijn&#10;lasso&#10;gebied&#10;uitbreiden&#10;raken&#10;aangepast</value>
+    <value>selectie
+streek
+lijn
+lasso
+gebied
+uitbreiden
+raken
+aangepast</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>Streken selecteren door te tikken, de lasso, twee instellingen voor Selectie</value>
@@ -952,7 +1028,14 @@
     <value>Met Uit gebruik je één vinger om het bord te verschuiven. Met Aan tekent één vinger met het huidige hulpmiddel en komen Gum en Verschuiven op de werkbalk. Met Als er geen pen is gedetecteerd teken je alleen op een computer waar Windows geen pen meldt.</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>vinger&#10;aanraking&#10;aanraakscherm&#10;pen&#10;tekenen&#10;tablet&#10;stylus&#10;digitizer</value>
+    <value>vinger
+aanraking
+aanraakscherm
+pen
+tekenen
+tablet
+stylus
+digitizer</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>Of één vinger tekent of verschuift</value>
@@ -973,7 +1056,15 @@
     <value>Lijnen of Stippen tekenen een licht raster onder alles op het scherm, en nooit in een export, een voorbeeld of de miniatuur in Verkenner.</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>raster&#10;lijnen&#10;stippen&#10;punten&#10;achtergrond&#10;bord&#10;zoomen&#10;ruitjespapier&#10;geruit</value>
+    <value>raster
+lijnen
+stippen
+punten
+achtergrond
+bord
+zoomen
+ruitjespapier
+geruit</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>Een licht raster van lijnen of stippen achter het bord</value>
@@ -985,7 +1076,14 @@
     <value>Pixels bij 100% zoom. Geldt voor het volgende .wimport-bestand, zonder bestaande containers te herschikken. De standaardwaarde is 32 px.</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>importeren&#10;wimport&#10;horizontaal&#10;afstand&#10;tussenruimte&#10;ruimte&#10;pixels&#10;indeling</value>
+    <value>importeren
+wimport
+horizontaal
+afstand
+tussenruimte
+ruimte
+pixels
+indeling</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>Ruimte tussen geïmporteerde containers in een rij</value>
@@ -1000,7 +1098,16 @@
     <value>Pixels bij 100% zoom, gemeten onder het hoogste item in de vorige rij. Geldt voor expliciete regeleinden en automatische terugloop in het volgende .wimport-bestand. De standaardwaarde is 32 px.</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>importeren&#10;wimport&#10;verticaal&#10;afstand&#10;tussenruimte&#10;ruimte&#10;pixels&#10;rij&#10;regel&#10;indeling</value>
+    <value>importeren
+wimport
+verticaal
+afstand
+tussenruimte
+ruimte
+pixels
+rij
+regel
+indeling</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>Ruimte tussen geïmporteerde rijen</value>
@@ -1015,7 +1122,15 @@
     <value>Met Uit komen vormen, verbindingslijnen en tekst van het tabblad Invoegen in de tabbladstrook, en bepaal je door de knop Selecteren ingedrukt te houden wat een sleepbeweging op een leeg canvas tekent. Met Aan krijgt de zwevende werkbalk naast Selecteren een knop Invoegen met een menu dat hetzelfde biedt, en een punthaak op Selecteren met Rechthoek en Lasso.</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>invoegen&#10;vorm&#10;werkbalk&#10;lasso&#10;selecteren&#10;punthaak&#10;chevron&#10;menu&#10;knop</value>
+    <value>invoegen
+vorm
+werkbalk
+lasso
+selecteren
+punthaak
+chevron
+menu
+knop</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>Een knop Invoegen en een Lasso-punthaak op een bredere werkbalk</value>
@@ -1027,7 +1142,16 @@
     <value>Met Aan staan de negen vormen, de drie verbindingslijnen en Tekst in een deelvenster waar je ze tijdens het tekenen kunt bereiken. Met de greep langs de linkerrand sleep je het deelvenster met een muis, een pen of een vinger naar elke plek in het venster.</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>invoegen&#10;palet&#10;vorm&#10;verbindingslijn&#10;connector&#10;tekst&#10;vastmaken&#10;zwevend&#10;verplaatsen&#10;slepen</value>
+    <value>invoegen
+palet
+vorm
+verbindingslijn
+connector
+tekst
+vastmaken
+zwevend
+verplaatsen
+slepen</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>Een verplaatsbaar palet met de vormen, verbindingslijnen en Tekst</value>
@@ -1036,7 +1160,10 @@
     <value>Palet Invoegen</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>laser&#10;vervagen&#10;verdwijnen&#10;spoor</value>
+    <value>laser
+vervagen
+verdwijnen
+spoor</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>Hoe lang het spoor nodig heeft om na het vasthouden te verdwijnen</value>
@@ -1057,7 +1184,10 @@
     <value>Of een nieuwe streek het vorige spoor zichtbaar houdt of een eigen timer start.</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>laser&#10;vasthouden&#10;gedeeld&#10;streek</value>
+    <value>laser
+vasthouden
+gedeeld
+streek</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>Of een nieuwe streek het vorige spoor zichtbaar houdt</value>
@@ -1066,7 +1196,11 @@
     <value>Vasthouden</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>laser&#10;vervagen&#10;vasthouden&#10;spoor&#10;duur</value>
+    <value>laser
+vervagen
+vasthouden
+spoor
+duur</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>Hoe lang de laser volledig zichtbaar blijft nadat je de pen optilt</value>
@@ -1090,7 +1224,12 @@
     <value>Een pen meldt weinig druk bij een snelle tik. Elke optie toont die tik boven een stevige streek. De opties maken de lichte tik in verschillende mate dunner en laten de stevige streek ongewijzigd.</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>laser&#10;dikte&#10;breedte&#10;druk&#10;spoor&#10;gewicht</value>
+    <value>laser
+dikte
+breedte
+druk
+spoor
+gewicht</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>Hoeveel een lichte aanraking wordt verdund</value>
@@ -1102,7 +1241,19 @@
     <value>In Whiteboard ga je naar het bronvenster van de geselecteerde LiveView, of van de laatst bezochte. Vanuit een andere toepassing of virtueel bureaublad keer je terug naar Whiteboard en wordt die LiveView hervat. Een andere toepassing die dezelfde toetsen gebruikt, ontvangt ze niet zolang een LiveView een venster toont.</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;sneltoets&#10;toetscombinatie&#10;toetsenbord&#10;toetsen&#10;wisselen&#10;bron&#10;venster&#10;terugkeren&#10;virtueel bureaublad&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+sneltoets
+toetscombinatie
+toetsenbord
+toetsen
+wisselen
+bron
+venster
+terugkeren
+virtueel bureaublad
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Wisselen tussen Whiteboard en het venster van een LiveView</value>
@@ -1123,7 +1274,16 @@
     <value>Ontwerpen biedt alle hulpmiddelen. Lesgeven behoudt de aantekeningshulpmiddelen en de lasso en verbergt de rest. Aangepast gebruikt de groepen hieronder.</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>modus&#10;lesgeven&#10;les&#10;ontwerpen&#10;ontwerp&#10;aangepast&#10;eenvoudig&#10;verbergen&#10;hulpmiddelen&#10;invoegen</value>
+    <value>modus
+lesgeven
+les
+ontwerpen
+ontwerp
+aangepast
+eenvoudig
+verbergen
+hulpmiddelen
+invoegen</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>Welke ontwerpbesturingselementen het bord biedt</value>
@@ -1144,7 +1304,14 @@
     <value>Met Uit gebruik je de linkerknop om containers te verplaatsen en het formaat ervan te wijzigen. Met Aan tekent de linkerknop met het huidige hulpmiddel en komen Gum en Verschuiven op de werkbalk; met Ctrl en de linkerknop verplaats je dan een container. Met Als er geen pen of aanraakscherm is teken je alleen op een computer waar Windows geen van beide meldt.</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>muis&#10;tekenen&#10;aanwijzer&#10;geen pen&#10;digitizer&#10;linkerknop&#10;linkermuisknop&#10;ctrl</value>
+    <value>muis
+tekenen
+aanwijzer
+geen pen
+digitizer
+linkerknop
+linkermuisknop
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>Wat de linkermuisknop doet</value>
@@ -1156,7 +1323,15 @@
     <value>Stopt de opname zolang een andere toepassing op de voorgrond staat en houdt het laatste frame zichtbaar. LiveViews die je handmatig hebt onderbroken, blijven onderbroken. Dialoogvensters van Whiteboard tellen niet als wisselen van toepassing.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;opname&#10;onderbreken&#10;pauzeren&#10;hervatten&#10;focus&#10;achtergrond&#10;GPU</value>
+    <value>liveview
+live view
+opname
+onderbreken
+pauzeren
+hervatten
+focus
+achtergrond
+GPU</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>Eerder actieve LiveViews hervatten wanneer je terugkeert</value>
@@ -1174,7 +1349,17 @@
     <value>Houd de zijknop ingedrukt voor Laser, of houd deze ingedrukt voordat je een streek begint voor Rechte lijn. Door los te laten beëindig je de actie; indrukken tijdens een streek start geen Rechte lijn. De achterkant en de bovenste knop gummen altijd.</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>pen&#10;zijknop&#10;knop&#10;laser&#10;recht&#10;lijn&#10;shift&#10;stylus&#10;gum&#10;wacom&#10;cintiq</value>
+    <value>pen
+zijknop
+knop
+laser
+recht
+lijn
+shift
+stylus
+gum
+wacom
+cintiq</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>Wat het ingedrukt houden van de zijknop doet</value>
@@ -1213,7 +1398,15 @@
     <value>Wacom / Cintiq indien aanwezig</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>eigenschap&#10;balk&#10;kleur&#10;dikte&#10;opvulling&#10;vulling&#10;lettertype&#10;menu&#10;aangepast</value>
+    <value>eigenschap
+balk
+kleur
+dikte
+opvulling
+vulling
+lettertype
+menu
+aangepast</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>De balk boven een selectie: kleur, dikte, opvulling en lettertype</value>
@@ -1225,7 +1418,15 @@
     <value>Terugkeren naar het bord dat geopend was toen de toepassing de laatste keer werd gesloten, op de zoomfactor en positie waar je het liet; met Uit krijg je bij elke start een leeg bord. Een LiveView-container komt terug als zijn laatste frame en moet opnieuw worden verbonden.</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>sessie&#10;herstellen&#10;opnieuw openen&#10;automatisch opslaan&#10;autosave&#10;crash&#10;vastlopen&#10;opstarten&#10;laatste</value>
+    <value>sessie
+herstellen
+opnieuw openen
+automatisch opslaan
+autosave
+crash
+vastlopen
+opstarten
+laatste</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>Terugkeren naar wat geopend was toen je de app de laatste keer sloot</value>
@@ -1233,29 +1434,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>Het laatste bord opnieuw openen</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>Uit</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>Aan</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>Met Uit staat de Gum alleen op de werkbalk als tekenen met vinger of muis hem daar zet, omdat de achterkant van de pen al gumt. Met Aan blijft hij er ook voor de pen staan; dat is de enige manier om de Gum te bereiken met een pen zonder achterkant. Hij komt in de rij hulpmiddelen in de compacte indelingen en staat onder het palet in Dubbel palet. Verschuiven wordt niet beïnvloed en staat alleen op de werkbalk als iets anders het daar zet.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>gum&#10;werkbalk&#10;knop&#10;pen&#10;gummetje&#10;gummen&#10;wissen&#10;geen gum</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>Op de werkbalk houden voor een pen zonder gum</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>Gum altijd weergeven</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>Plakken probeert de indelingen van boven naar beneden en gebruikt de eerste die de tekst accepteert. Platte tekst accepteert elke tekst en komt als laatste, zodat code en Markdown eerder worden herkend. Zet deze bovenaan om alles als platte tekst te plakken. Herkende bestandsextensies (.dax, .sql, .kql, .txt) behouden hun taal. Talen die je handmatig voor een container kiest, staan niet in deze lijst.</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>fragment&#10;taal&#10;dax&#10;sql&#10;kql&#10;plakken&#10;indeling&#10;opmaak&#10;tekst&#10;volgorde</value>
+    <value>fragment
+taal
+dax
+sql
+kql
+plakken
+indeling
+opmaak
+tekst
+volgorde</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>Als welke indeling geplakte tekst eerst wordt geprobeerd</value>
@@ -1267,7 +1459,11 @@
     <value>De volgende keer dat de toepassing start de huidige monitor vullen en de titel en tabbladen verbergen. F11 schakelt dit nog steeds om voor deze sessie. Ctrl+F11 verbergt de vensterrand zonder de monitor te vullen.</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>volledig scherm&#10;volledigscherm&#10;fullscreen&#10;f11&#10;maximaliseren</value>
+    <value>volledig scherm
+volledigscherm
+fullscreen
+f11
+maximaliseren</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>Bij het starten de monitor vullen en de vensterrand verbergen</value>
@@ -1276,7 +1472,11 @@
     <value>Starten in volledig scherm</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>monitor&#10;beeldscherm&#10;scherm&#10;cintiq&#10;wacom</value>
+    <value>monitor
+beeldscherm
+scherm
+cintiq
+wacom</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>Welk beeldscherm het venster bij het starten gebruikt</value>
@@ -1288,7 +1488,14 @@
     <value>Als Tekenen met muis is uitgeschakeld en je met de muis een hulpmiddel op de werkbalk kiest, wordt aangeboden het in te schakelen. Dit wordt één keer per sessie gevraagd, en niet meer zodra je het aanbod definitief hebt afgewezen.</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>muis&#10;aanbieden&#10;vraag&#10;melding&#10;dialoogvenster&#10;werkbalk&#10;voorstellen&#10;vragen</value>
+    <value>muis
+aanbieden
+vraag
+melding
+dialoogvenster
+werkbalk
+voorstellen
+vragen</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>Eén keer per sessie vragen zolang tekenen met muis uit is</value>
@@ -1309,7 +1516,13 @@
     <value>Dubbel palet houdt de kleuren en groottes van beide hulpmiddelen zichtbaar. De andere indelingen gebruiken een compacte balk en een deelvenster voor één hulpmiddel.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>werkbalk&#10;indeling&#10;lay-out&#10;kalligrafie&#10;palet&#10;punthaak&#10;chevron</value>
+    <value>werkbalk
+indeling
+lay-out
+kalligrafie
+palet
+punthaak
+chevron</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>Hoe de kleuren en groottes zijn gerangschikt</value>
@@ -1336,7 +1549,12 @@
     <value>Met Rechtsboven blijft de werkbalk onder een gebruikelijk beeld-in-beeld van de presentator tijdens een opname.</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>werkbalk&#10;positie&#10;plaats&#10;plaatsing&#10;pip&#10;beeld-in-beeld</value>
+    <value>werkbalk
+positie
+plaats
+plaatsing
+pip
+beeld-in-beeld</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>In welke hoek de werkbalk staat</value>
@@ -1348,7 +1566,13 @@
     <value>Automatisch (systeemtaal)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>taal&#10;landinstelling&#10;nederlands&#10;russisch&#10;engels&#10;opnieuw starten&#10;vertaling</value>
+    <value>taal
+landinstelling
+nederlands
+russisch
+engels
+opnieuw starten
+vertaling</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>De nieuwe taal wordt actief nadat je Whiteboard opnieuw hebt gestart</value>
@@ -1360,7 +1584,16 @@
     <value>Bij het opstarten melden wanneer Windows geen pentablet en geen aanraakscherm meldt, en uitleggen wat Tekenen met muis je biedt in plaats van een pen. Schakel dit uit als de melding verschijnt op een computer die er wel een heeft.</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>pen&#10;aanraking&#10;aanraakscherm&#10;touchscreen&#10;digitizer&#10;tablet&#10;muis&#10;waarschuwing&#10;melding&#10;opstarten</value>
+    <value>pen
+aanraking
+aanraakscherm
+touchscreen
+digitizer
+tablet
+muis
+waarschuwing
+melding
+opstarten</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Bij het opstarten melden wanneer Windows geen digitizer meldt</value>

@@ -166,9 +166,9 @@ internal static class SettingsCatalog
         public const string LaserTrailWeight = "laser.trailWeight";
         public const string ToolbarPlacement = "toolbar.placement";
         public const string ToolbarLayout = "toolbar.layout";
-        public const string ShowEraserButton = "toolbar.eraserButton";
         public const string ShowCalligraphy = "toolbar.calligraphy";
         public const string ShowPanButton = "toolbar.panButton";
+        public const string ShowLaserButton = "toolbar.laserButton";
         public const string InsertOnToolbar = "toolbar.insert";
         public const string InsertPalette = "toolbar.insertPalette";
         public const string AfterInsert = "toolbar.afterInsert";
@@ -651,6 +651,21 @@ internal static class SettingsCatalog
         },
         new()
         {
+            Id = Ids.ShowLaserButton,
+            Category = Toolbar,
+            TitleKey = "Settings_ShowLaserButton_Title",
+            SummaryKey = "Settings_ShowLaserButton_Summary",
+            DescriptionKey = "Settings_ShowLaserButton_Description",
+            KeywordsKey = "Settings_ShowLaserButton_Keywords",
+            Editor = SettingEditorKind.EraserButtonChoice,
+            Choices =
+            [
+                new() { Id = BooleanChoice.Off, TitleKey = "Settings_ShowLaserButton_Choice_Off" },
+                new() { Id = BooleanChoice.On, TitleKey = "Settings_ShowLaserButton_Choice_On" },
+            ],
+        },
+        new()
+        {
             Id = Ids.ShowPanButton,
             Category = Toolbar,
             TitleKey = "Settings_ShowPanButton_Title",
@@ -662,21 +677,6 @@ internal static class SettingsCatalog
             [
                 new() { Id = BooleanChoice.Off, TitleKey = "Settings_ShowPanButton_Choice_Off" },
                 new() { Id = BooleanChoice.On, TitleKey = "Settings_ShowPanButton_Choice_On" },
-            ],
-        },
-        new()
-        {
-            Id = Ids.ShowEraserButton,
-            Category = Toolbar,
-            TitleKey = "Settings_ShowEraserButton_Title",
-            SummaryKey = "Settings_ShowEraserButton_Summary",
-            DescriptionKey = "Settings_ShowEraserButton_Description",
-            KeywordsKey = "Settings_ShowEraserButton_Keywords",
-            Editor = SettingEditorKind.EraserButtonChoice,
-            Choices =
-            [
-                new() { Id = BooleanChoice.Off, TitleKey = "Settings_ShowEraserButton_Choice_Off" },
-                new() { Id = BooleanChoice.On, TitleKey = "Settings_ShowEraserButton_Choice_On" },
             ],
         },
         new()

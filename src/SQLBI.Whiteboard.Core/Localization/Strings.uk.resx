@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>У файлі {0} немає нічого для імпорту.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>Файл {0} має незбережені зміни від {1}, що залишилися після неочікуваного завершення роботи Ostraboard.&#10;&#10;Відкрити ці зміни замість збереженого файлу? Якщо вибрати «Ні», відкриється збережений файл, а зміни буде відкинуто.</value>
+    <value>Файл {0} має незбережені зміни від {1}, що залишилися після неочікуваного завершення роботи Ostraboard.
+
+Відкрити ці зміни замість збереженого файлу? Якщо вибрати «Ні», відкриється збережений файл, а зміни буде відкинуто.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>Файл {0} завеликий для імпорту як тексту.</value>
@@ -295,10 +297,14 @@
     <value>Слайд {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Робота Ostraboard неочікувано завершилася, коли була відкрита дошка.&#10;&#10;Відновити її? Якщо вибрати «Ні», її буде відкинуто.</value>
+    <value>Робота Ostraboard неочікувано завершилася, коли була відкрита дошка.
+
+Відновити її? Якщо вибрати «Ні», її буде відкинуто.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Робота Ostraboard неочікувано завершилася, коли було відкрито дошок: {0}. Найновішу з них можна відновити зараз, а решту буде запропоновано під час наступного запуску.&#10;&#10;Відновити її? Якщо вибрати «Ні», її буде відкинуто.</value>
+    <value>Робота Ostraboard неочікувано завершилася, коли було відкрито дошок: {0}. Найновішу з них можна відновити зараз, а решту буде запропоновано під час наступного запуску.
+
+Відновити її? Якщо вибрати «Ні», її буде відкинуто.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Навчання</value>
@@ -313,7 +319,9 @@
     <value>На дошці немає нічого для експорту.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Ці об’єкти не мають відповідників у Ostraboard і не були імпортовані:&#10;&#10;{0}</value>
+    <value>Ці об’єкти не мають відповідників у Ostraboard і не були імпортовані:
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Документ Whiteboard|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0} не є експортом Microsoft Whiteboard.</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>Настроюваний об’єкт&#10;{0}</value>
+    <value>Настроюваний об’єкт
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>Елементи груп</value>
@@ -820,7 +829,17 @@
     <value>«Залишити інструмент» лишає активним інструмент фігури, з’єднувача чи тексту, тож наступне перетягування малює ще один такий самий об’єкт. «Повернутися до виділення» вмикає інструмент «Виділити», щойно намальовано один об’єкт, і цей об’єкт лишається виділеним, тож наступне перетягування переміщує його, а не починає новий.</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>вставлення&#10;вставити&#10;фігура&#10;з’єднувач&#10;текст&#10;інструмент&#10;нотатка&#10;стікер&#10;виділити&#10;вибрати&#10;після</value>
+    <value>вставлення
+вставити
+фігура
+з’єднувач
+текст
+інструмент
+нотатка
+стікер
+виділити
+вибрати
+після</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>Чи лишається інструмент вставлення для наступного перетягування</value>
@@ -838,7 +857,15 @@
     <value>«Об’єкти частково всередині» виділяє все, чого торкається область, тож швидкий рух захоплює всю діаграму. «Лише об’єкти повністю всередині» виділяє штрих або об’єкт, лише коли він цілком усередині, тож можна вибрати щось одне серед інших.</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>виділення&#10;виділити&#10;вибрати&#10;область&#10;рамка&#10;ласо&#10;всередині&#10;частково&#10;повністю</value>
+    <value>виділення
+виділити
+вибрати
+область
+рамка
+ласо
+всередині
+частково
+повністю</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>Чи має об’єкт бути цілком усередині області</value>
@@ -889,7 +916,13 @@
     <value>Раз на день програма запитує в GitHub, чи є новіша випущена збірка. Ідентифікатор комп’ютера не надсилається. Інсталяції з Microsoft Store оновлює Store, і вони цього запиту не надсилають.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>оновлення&#10;оновити&#10;версія&#10;github&#10;завантаження&#10;випуск&#10;реліз</value>
+    <value>оновлення
+оновити
+версія
+github
+завантаження
+випуск
+реліз</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>Раз на день запитувати в GitHub, чи є новіша збірка</value>
@@ -898,7 +931,15 @@
     <value>Перевіряти наявність нових версій</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>глибина&#10;вперед&#10;назад&#10;дублювати&#10;копія&#10;порядок&#10;z-порядок&#10;шар&#10;власний</value>
+    <value>глибина
+вперед
+назад
+дублювати
+копія
+порядок
+z-порядок
+шар
+власний</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>Перемістити вперед, Перемістити назад і Дублювати</value>
@@ -907,7 +948,14 @@
     <value>Глибина й дублювання</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>вставлення&#10;фігура&#10;з’єднувач&#10;текст&#10;палітра&#10;обертання&#10;маркер&#10;власний</value>
+    <value>вставлення
+фігура
+з’єднувач
+текст
+палітра
+обертання
+маркер
+власний</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>Вкладка «Вставлення» й палітра, інструменти фігур, з’єднувачів і тексту</value>
@@ -919,7 +967,16 @@
     <value>Через 20 секунд без введення пером, дотиком, мишею чи з клавіатури у Whiteboard вікно заповнює монітор, не перехоплюючи фокус. Робота в іншій програмі не перезапускає відлік. F11 і Esc, як завжди, виходять із повноекранного режиму й перезапускають ці 20 секунд.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>повноекранний&#10;на весь екран&#10;повний екран&#10;автоматично&#10;простій&#10;бездіяльність&#10;20 секунд&#10;фон&#10;фокус&#10;f11</value>
+    <value>повноекранний
+на весь екран
+повний екран
+автоматично
+простій
+бездіяльність
+20 секунд
+фон
+фокус
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>Заповнювати монітор після 20 секунд без введення</value>
@@ -940,7 +997,15 @@
     <value>«Ігнорувати» залишає виділення, створене областю. «Один раз» також додає те, що торкається виділення, тож підпис біля зображення теж буде виділено. «Рекурсивно» повторює це, доки нічого не додається, тож один штрих виділяє всю пов’язану діаграму.</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>виділення&#10;виділити&#10;розширити&#10;дотик&#10;суміжні&#10;збільшити&#10;рекурсивно&#10;пов’язаний&#10;сусідній</value>
+    <value>виділення
+виділити
+розширити
+дотик
+суміжні
+збільшити
+рекурсивно
+пов’язаний
+сусідній</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>Чи розширюється виділення на те, чого воно торкається</value>
@@ -949,7 +1014,13 @@
     <value>Розширення на суміжні</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>виділення&#10;штрих&#10;ласо&#10;область&#10;розширити&#10;суміжні&#10;власний</value>
+    <value>виділення
+штрих
+ласо
+область
+розширити
+суміжні
+власний</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>Виділення штрихів торканням, ласо, два параметри виділення</value>
@@ -970,7 +1041,14 @@
     <value>«Вимк.» залишає один палець для панорамування дошки. «Увімк.» дає змогу одним пальцем малювати поточним інструментом і додає на панель інструментів «Гумку» й «Панорамування». «Коли перо не виявлено» малює, лише якщо Windows не виявляє перо.</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>палець&#10;дотик&#10;сенсор&#10;перо&#10;малювати&#10;планшет&#10;стилус&#10;дигітайзер</value>
+    <value>палець
+дотик
+сенсор
+перо
+малювати
+планшет
+стилус
+дигітайзер</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>Чи один палець малює, чи панорамує</value>
@@ -991,7 +1069,16 @@
     <value>«Лінії» або «Крапки» малюють бліду сітку під усім, що на екрані, але ніколи в експорті, попередньому перегляді чи ескізі в Провіднику.</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>сітка&#10;лінії&#10;крапки&#10;точки&#10;фон&#10;дошка&#10;масштаб&#10;міліметрівка&#10;клітинка&#10;у клітинку</value>
+    <value>сітка
+лінії
+крапки
+точки
+фон
+дошка
+масштаб
+міліметрівка
+клітинка
+у клітинку</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>Бліда сітка з ліній або крапок за дошкою</value>
@@ -1003,7 +1090,14 @@
     <value>Пікселі за масштабу 100 %. Застосовується до наступного файлу .wimport, не переставляючи наявні контейнери. Типове значення — 32 пікс.</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>імпорт&#10;wimport&#10;горизонтальний&#10;інтервал&#10;відступ&#10;проміжок&#10;пікселі&#10;макет</value>
+    <value>імпорт
+wimport
+горизонтальний
+інтервал
+відступ
+проміжок
+пікселі
+макет</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>Відстань між імпортованими контейнерами в рядку</value>
@@ -1018,7 +1112,16 @@
     <value>Пікселі за масштабу 100 %, від низу найвищого елемента попереднього рядка. Застосовується до явних розривів рядків і автоматичного переносу в наступному файлі .wimport. Типове значення — 32 пікс.</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>імпорт&#10;wimport&#10;вертикальний&#10;інтервал&#10;відступ&#10;проміжок&#10;пікселі&#10;рядок&#10;лінія&#10;макет</value>
+    <value>імпорт
+wimport
+вертикальний
+інтервал
+відступ
+проміжок
+пікселі
+рядок
+лінія
+макет</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>Відстань між імпортованими рядками</value>
@@ -1033,7 +1136,14 @@
     <value>Коли вимкнено, фігури, з’єднувачі й текст беруться з вкладки «Вставлення» на смузі вкладок, а утримання кнопки «Виділити» змінює те, що малює перетягування по порожньому полотну. Коли ввімкнено, на плаваючій панелі інструментів поруч із «Виділити» з’являється кнопка «Вставити», спливне меню якої пропонує те саме, а на «Виділити» — шеврон із варіантами «Прямокутник» і «Ласо».</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>вставлення&#10;фігура&#10;панель інструментів&#10;ласо&#10;виділити&#10;шеврон&#10;спливне меню&#10;кнопка</value>
+    <value>вставлення
+фігура
+панель інструментів
+ласо
+виділити
+шеврон
+спливне меню
+кнопка</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>Кнопка «Вставити» й шеврон ласо на ширшій панелі</value>
@@ -1045,7 +1155,15 @@
     <value>Коли ввімкнено, на панелі є дев’ять фігур, три з’єднувачі й «Текст» там, де їх легко дістати під час малювання. За маркер уздовж лівого краю панель можна перетягнути будь-куди у вікні мишею, пером або пальцем.</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>вставлення&#10;палітра&#10;фігура&#10;з’єднувач&#10;текст&#10;закріпити&#10;плаваюча&#10;перемістити&#10;перетягнути</value>
+    <value>вставлення
+палітра
+фігура
+з’єднувач
+текст
+закріпити
+плаваюча
+перемістити
+перетягнути</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>Переміщувана палітра з фігурами, з’єднувачами й текстом</value>
@@ -1054,7 +1172,10 @@
     <value>Палітра вставлення</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>лазер&#10;згасання&#10;затухання&#10;слід</value>
+    <value>лазер
+згасання
+затухання
+слід</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>Скільки часу слід зникає після утримання</value>
@@ -1075,7 +1196,10 @@
     <value>Чи новий штрих підтримує попередній слід, чи запускає власний таймер.</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>лазер&#10;утримання&#10;спільний&#10;штрих</value>
+    <value>лазер
+утримання
+спільний
+штрих</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>Чи новий штрих підтримує попередній слід</value>
@@ -1084,7 +1208,11 @@
     <value>Утримання</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>лазер&#10;згасання&#10;утримання&#10;слід&#10;тривалість</value>
+    <value>лазер
+згасання
+утримання
+слід
+тривалість</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>Скільки часу лазер лишається повністю видимим після відривання пера</value>
@@ -1108,7 +1236,12 @@
     <value>Під час швидкого торкання перо передає слабкий натиск. Кожен варіант показує таке торкання над упевненим штрихом. Варіанти по-різному стоншують легке торкання й не змінюють упевнений штрих.</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>лазер&#10;товщина&#10;ширина&#10;натиск&#10;тиск&#10;слід</value>
+    <value>лазер
+товщина
+ширина
+натиск
+тиск
+слід</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>Наскільки стоншується легкий дотик</value>
@@ -1120,7 +1253,19 @@
     <value>У Whiteboard переходить до вікна джерела вибраного LiveView або останнього відвіданого. З будь-якої іншої програми чи віртуального робочого стола повертає до Whiteboard і відновлює цей LiveView. Інша програма, що використовує ті самі клавіші, не отримує їх, поки LiveView показує вікно.</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;сполучення клавіш&#10;гаряча клавіша&#10;клавіатура&#10;клавіші&#10;перемкнути&#10;джерело&#10;вікно&#10;повернутися&#10;віртуальний робочий стіл&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+сполучення клавіш
+гаряча клавіша
+клавіатура
+клавіші
+перемкнути
+джерело
+вікно
+повернутися
+віртуальний робочий стіл
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Перемикання між Whiteboard і вікном LiveView</value>
@@ -1141,7 +1286,14 @@
     <value>«Дизайн» пропонує всі інструменти. «Навчання» залишає інструменти анотування й ласо, а решту приховує. «Власний» використовує групи нижче.</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>режим&#10;навчання&#10;дизайн&#10;власний&#10;простий&#10;сховати&#10;інструменти&#10;вставлення</value>
+    <value>режим
+навчання
+дизайн
+власний
+простий
+сховати
+інструменти
+вставлення</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>Які елементи дизайну пропонує дошка</value>
@@ -1162,7 +1314,14 @@
     <value>«Вимк.» залишає ліву кнопку для переміщення контейнерів і зміни їхнього розміру. «Увімк.» дає змогу малювати нею поточним інструментом і додає на панель інструментів «Гумку» й «Панорамування»; тоді контейнер переміщують Ctrl і ліва кнопка. «Коли немає пера чи сенсорного екрана» малює, лише якщо Windows не виявляє ні того, ні іншого.</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>миша&#10;малювати&#10;малювання&#10;вказівник&#10;без пера&#10;дигітайзер&#10;ліва кнопка&#10;ctrl</value>
+    <value>миша
+малювати
+малювання
+вказівник
+без пера
+дигітайзер
+ліва кнопка
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>Що робить ліва кнопка миші</value>
@@ -1174,7 +1333,15 @@
     <value>Зупиняє захоплення, поки на передньому плані інша програма, і залишає видимим останній кадр. LiveView, призупинені вручну, лишаються призупиненими. Діалогові вікна Whiteboard не вважаються перемиканням програм.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;захоплення&#10;пауза&#10;призупинити&#10;відновити&#10;фокус&#10;фон&#10;GPU</value>
+    <value>liveview
+live view
+захоплення
+пауза
+призупинити
+відновити
+фокус
+фон
+GPU</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>Відновлювати раніше активні LiveView, коли ви повертаєтеся</value>
@@ -1192,7 +1359,17 @@
     <value>Утримуйте бічну кнопку для «Лазера» або натисніть і утримуйте її перед початком штриха для «Прямої лінії». Відпускання кнопки завершує дію; натискання посеред штриха не вмикає «Пряму лінію». Зворотний кінець і верхня кнопка завжди стирають.</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>перо&#10;бічна кнопка&#10;кнопка&#10;лазер&#10;пряма&#10;лінія&#10;shift&#10;стилус&#10;гумка&#10;wacom&#10;cintiq</value>
+    <value>перо
+бічна кнопка
+кнопка
+лазер
+пряма
+лінія
+shift
+стилус
+гумка
+wacom
+cintiq</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>Що робить утримання бічної кнопки</value>
@@ -1231,7 +1408,14 @@
     <value>Wacom / Cintiq, якщо є</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>властивість&#10;панель&#10;колір&#10;товщина&#10;заливка&#10;шрифт&#10;меню&#10;власний</value>
+    <value>властивість
+панель
+колір
+товщина
+заливка
+шрифт
+меню
+власний</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>Панель над виділенням: колір, товщина, заливка й шрифт</value>
@@ -1243,7 +1427,14 @@
     <value>Повертатися до дошки, яку було відкрито під час останнього закриття програми, з тим самим масштабом і положенням; якщо вимкнено, кожен запуск відкриває порожню дошку. Контейнер LiveView повертається як його останній кадр і потребує команди «Під’єднати знову».</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>сеанс&#10;відновити&#10;відкрити знову&#10;автозбереження&#10;відновлення&#10;збій&#10;запуск&#10;останній</value>
+    <value>сеанс
+відновити
+відкрити знову
+автозбереження
+відновлення
+збій
+запуск
+останній</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>Повертатися до того, що було відкрито під час останнього закриття</value>
@@ -1251,29 +1442,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>Знову відкривати останню дошку</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>Вимк.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>Увімк.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>Коли вимкнено, «Гумка» є на панелі інструментів, лише коли її туди додає малювання пальцем або мишею, бо зворотний кінець пера вже стирає. Коли ввімкнено, вона лишається там і для пера; це єдиний спосіб дістатися до «Гумки» пером без зворотного кінця. У компактних макетах вона стає в ряд інструментів, а в макеті «Подвійна палітра» розміщується під палітрою. На «Панорамування» це не впливає: воно лишається на панелі, лише коли його туди додає щось інше.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>гумка&#10;ластик&#10;панель інструментів&#10;кнопка&#10;перо&#10;стерти&#10;стирання&#10;без гумки</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>Тримати її на панелі для пера без гумки</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>Завжди показувати «Гумку»</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>Вставлення перебирає формати згори вниз і використовує перший, що приймає текст. «Звичайний текст» приймає будь-який текст і стоїть останнім, тож код і Markdown розпізнаються раніше. Поставте його першим, щоб усе вставлялося як звичайний текст. Розпізнані розширення файлів (.dax, .sql, .kql, .txt) зберігають свою мову. Мов, які ви вибираєте вручну в контейнері, у цьому списку немає.</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>фрагмент&#10;мова&#10;dax&#10;sql&#10;kql&#10;вставити&#10;вставлення&#10;формат&#10;текст&#10;порядок</value>
+    <value>фрагмент
+мова
+dax
+sql
+kql
+вставити
+вставлення
+формат
+текст
+порядок</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>Яким форматом спершу пробувати вставлений текст</value>
@@ -1285,7 +1467,11 @@
     <value>Заповнювати поточний монітор і приховувати заголовок і вкладки під час наступного запуску програми. F11 і далі перемикає цей режим у поточному сеансі. Ctrl+F11 приховує елементи інтерфейсу, не заповнюючи монітор.</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>повноекранний&#10;на весь екран&#10;повний екран&#10;f11&#10;розгорнути</value>
+    <value>повноекранний
+на весь екран
+повний екран
+f11
+розгорнути</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>Заповнювати монітор і приховувати елементи інтерфейсу під час запуску</value>
@@ -1294,7 +1480,11 @@
     <value>Запускати в повноекранному режимі</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>монітор&#10;дисплей&#10;екран&#10;cintiq&#10;wacom</value>
+    <value>монітор
+дисплей
+екран
+cintiq
+wacom</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>Який дисплей використовує вікно під час запуску</value>
@@ -1306,7 +1496,13 @@
     <value>Коли малювання мишею вимкнено, вибір інструмента на панелі мишею пропонує його ввімкнути. Пропозиція з’являється раз за сеанс і більше не показується, якщо від неї відмовилися назавжди.</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>миша&#10;пропозиція&#10;запит&#10;діалогове вікно&#10;панель інструментів&#10;запропонувати&#10;запитати</value>
+    <value>миша
+пропозиція
+запит
+діалогове вікно
+панель інструментів
+запропонувати
+запитати</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>Запитувати раз за сеанс, коли малювання мишею вимкнено</value>
@@ -1327,7 +1523,12 @@
     <value>«Подвійна палітра» тримає на виду кольори й розміри обох інструментів. Інші макети використовують компактну панель і панель одного інструмента.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>панель інструментів&#10;макет&#10;розташування&#10;каліграфія&#10;палітра&#10;шеврон</value>
+    <value>панель інструментів
+макет
+розташування
+каліграфія
+палітра
+шеврон</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>Як розташовано кольори й розміри</value>
@@ -1354,7 +1555,12 @@
     <value>«Згори праворуч» тримає панель інструментів під типовим вікном доповідача «картинка в картинці» під час запису.</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>панель інструментів&#10;положення&#10;розташування&#10;позиція&#10;pip&#10;картинка в картинці</value>
+    <value>панель інструментів
+положення
+розташування
+позиція
+pip
+картинка в картинці</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>У якому куті розташована панель інструментів</value>
@@ -1366,7 +1572,14 @@
     <value>Автоматично (мова системи)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>мова&#10;локаль&#10;українська&#10;англійська&#10;російська&#10;перезапуск&#10;переклад&#10;інтерфейс</value>
+    <value>мова
+локаль
+українська
+англійська
+російська
+перезапуск
+переклад
+інтерфейс</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>Нова мова застосовується після перезапуску Whiteboard</value>
@@ -1378,7 +1591,15 @@
     <value>Повідомляти під час запуску, якщо Windows не виявляє ні графічного планшета, ні сенсорного екрана, і пояснювати, що дає малювання мишею замість пера. Вимкніть, якщо повідомлення з’являється на комп’ютері, де такий пристрій є.</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>перо&#10;дотик&#10;сенсорний екран&#10;дигітайзер&#10;планшет&#10;миша&#10;попередження&#10;повідомлення&#10;запуск</value>
+    <value>перо
+дотик
+сенсорний екран
+дигітайзер
+планшет
+миша
+попередження
+повідомлення
+запуск</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Повідомляти під час запуску, якщо Windows не виявляє дигітайзер</value>

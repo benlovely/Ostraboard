@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>{0} 中没有可导入的内容。</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} 有 {1} 时未保存的更改，这些更改是 Ostraboard 意外关闭时遗留的。&#10;&#10;是否打开这些更改而不是已保存的文件？选择“否”将打开已保存的文件并放弃这些更改。</value>
+    <value>{0} 有 {1} 时未保存的更改，这些更改是 Ostraboard 意外关闭时遗留的。
+
+是否打开这些更改而不是已保存的文件？选择“否”将打开已保存的文件并放弃这些更改。</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} 太大，无法作为文本导入。</value>
@@ -295,10 +297,14 @@
     <value>幻灯片 {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>Ostraboard 在打开白板时意外关闭。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
+    <value>Ostraboard 在打开白板时意外关闭。
+
+是否恢复该白板？选择“否”将放弃它。</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>Ostraboard 在打开 {0} 个白板时意外关闭。现在可以恢复最近的一个，其他白板将在下次启动时提供恢复。&#10;&#10;是否恢复该白板？选择“否”将放弃它。</value>
+    <value>Ostraboard 在打开 {0} 个白板时意外关闭。现在可以恢复最近的一个，其他白板将在下次启动时提供恢复。
+
+是否恢复该白板？选择“否”将放弃它。</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>教学</value>
@@ -313,7 +319,9 @@
     <value>白板上没有可导出的内容。</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>以下对象在 Ostraboard 中没有对应项，未导入：&#10;&#10;{0}</value>
+    <value>以下对象在 Ostraboard 中没有对应项，未导入：
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Whiteboard 文档|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0} 不是 Microsoft Whiteboard 导出文件。</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>自定义对象&#10;{0}</value>
+    <value>自定义对象
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>组项目</value>
@@ -784,7 +793,17 @@
     <value>“保留工具”会使形状、连接符或文本工具保持活动状态，因此下一次拖动会再绘制一个同类对象。“返回‘选择’”会在绘制完一个对象后立即切换回“选择”，并选中该对象，因此下一次拖动会移动它，而不是开始绘制另一个。</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>插入&#10;形状&#10;连接符&#10;连接线&#10;文本&#10;文字&#10;工具&#10;便笺&#10;便利贴&#10;选择&#10;之后</value>
+    <value>插入
+形状
+连接符
+连接线
+文本
+文字
+工具
+便笺
+便利贴
+选择
+之后</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>下一次拖动时是否保留插入工具</value>
@@ -802,7 +821,16 @@
     <value>“部分在内的对象”会选择区域触及的所有内容，因此快速一扫即可选中整个关系图。“仅完全在内的对象”只在笔划或对象全部位于区域内时才选择它，因此可以从多个对象中挑出一个。</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>选择&#10;选定&#10;区域&#10;框选&#10;橡皮筋&#10;套索&#10;选框&#10;内部&#10;部分&#10;完全</value>
+    <value>选择
+选定
+区域
+框选
+橡皮筋
+套索
+选框
+内部
+部分
+完全</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>对象是否必须完全位于区域内</value>
@@ -853,7 +881,13 @@
     <value>应用程序每天询问一次 GitHub 是否有更新的发布版本。它不会发送计算机标识符。从 Microsoft Store 安装的版本由应用商店更新，从不发出此请求。</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>更新&#10;升级&#10;版本&#10;github&#10;下载&#10;发布&#10;新版本</value>
+    <value>更新
+升级
+版本
+github
+下载
+发布
+新版本</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>每天询问一次 GitHub 是否有更新的版本</value>
@@ -862,7 +896,16 @@
     <value>检查新版本</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>层次&#10;叠放&#10;上移&#10;下移&#10;创建副本&#10;复制&#10;顺序&#10;z 顺序&#10;z-order&#10;自定义</value>
+    <value>层次
+叠放
+上移
+下移
+创建副本
+复制
+顺序
+z 顺序
+z-order
+自定义</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>上移一层、下移一层和创建副本</value>
@@ -871,7 +914,17 @@
     <value>层次和副本</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>插入&#10;形状&#10;连接符&#10;连接线&#10;文本&#10;面板&#10;调色板&#10;旋转&#10;控点&#10;手柄&#10;自定义</value>
+    <value>插入
+形状
+连接符
+连接线
+文本
+面板
+调色板
+旋转
+控点
+手柄
+自定义</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>“插入”选项卡和面板，以及形状、连接符和文本工具</value>
@@ -883,7 +936,17 @@
     <value>在 Whiteboard 中 20 秒内没有笔、触摸、鼠标或键盘输入后，填满显示器，但不获取焦点。使用其他应用不会重新开始倒计时。F11 和 Esc 照常退出全屏，并重新开始 20 秒计时。</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>全屏&#10;全屏幕&#10;fullscreen&#10;自动&#10;空闲&#10;闲置&#10;不活动&#10;20 秒&#10;后台&#10;焦点&#10;f11</value>
+    <value>全屏
+全屏幕
+fullscreen
+自动
+空闲
+闲置
+不活动
+20 秒
+后台
+焦点
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>20 秒无输入后填满显示器</value>
@@ -904,7 +967,17 @@
     <value>“忽略”保留区域所做的选择。“单次”还会添加一次与所选内容接触的对象，因此图片旁的标签也会包括在内。“递归”会重复添加，直到没有更多对象，因此一个笔划即可选中整个相连的关系图。</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>选择&#10;选定&#10;扩展&#10;扩大&#10;接触&#10;相邻&#10;增长&#10;递归&#10;相连&#10;连接&#10;邻近</value>
+    <value>选择
+选定
+扩展
+扩大
+接触
+相邻
+增长
+递归
+相连
+连接
+邻近</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>所选内容是否扩展到与其接触的对象</value>
@@ -913,7 +986,15 @@
     <value>扩展到接触的对象</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>选择&#10;选定&#10;笔划&#10;笔画&#10;套索&#10;区域&#10;扩展&#10;接触&#10;自定义</value>
+    <value>选择
+选定
+笔划
+笔画
+套索
+区域
+扩展
+接触
+自定义</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>点选笔划、套索，以及两项“选择”设置</value>
@@ -934,7 +1015,16 @@
     <value>“关”时，单指用于平移白板。“开”时，单指使用当前工具绘图，并将橡皮擦和平移放到工具栏上。“未检测到笔时”仅在 Windows 报告没有笔的计算机上用手指绘图。</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>手指&#10;触摸&#10;触控&#10;笔&#10;绘图&#10;画&#10;平板&#10;手写笔&#10;触控笔&#10;数位板</value>
+    <value>手指
+触摸
+触控
+笔
+绘图
+画
+平板
+手写笔
+触控笔
+数位板</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>单指是绘图还是平移</value>
@@ -955,7 +1045,16 @@
     <value>“线”或“点”会在屏幕上所有内容的下方绘制浅色网格，但不会出现在导出、预览或资源管理器缩略图中。</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>网格&#10;格线&#10;线&#10;点&#10;点阵&#10;背景&#10;白板&#10;缩放&#10;方格纸&#10;坐标纸</value>
+    <value>网格
+格线
+线
+点
+点阵
+背景
+白板
+缩放
+方格纸
+坐标纸</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>白板背后由线或点组成的浅色网格</value>
@@ -967,7 +1066,14 @@
     <value>以 100% 缩放比例下的像素为单位。适用于下一个 .wimport 文件，不会重新排列现有容器。默认值为 32 px。</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>导入&#10;wimport&#10;水平&#10;横向&#10;间距&#10;间隔&#10;像素&#10;布局</value>
+    <value>导入
+wimport
+水平
+横向
+间距
+间隔
+像素
+布局</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>同一行中导入的容器之间的间距</value>
@@ -982,7 +1088,16 @@
     <value>以 100% 缩放比例下的像素为单位，从上一行最高项的下方开始测量。适用于下一个 .wimport 文件中的显式换行和自动换行。默认值为 32 px。</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>导入&#10;wimport&#10;垂直&#10;纵向&#10;间距&#10;间隔&#10;像素&#10;行&#10;换行&#10;布局</value>
+    <value>导入
+wimport
+垂直
+纵向
+间距
+间隔
+像素
+行
+换行
+布局</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>导入的行之间的间距</value>
@@ -997,7 +1112,16 @@
     <value>“关”时，形状、连接符和文本来自选项卡栏中的“插入”选项卡，按住“选择”按钮可切换在画布空白处拖动时绘制的内容。“开”时，浮动工具栏在“选择”旁增加一个“插入”按钮，其浮出菜单提供相同的内容，并在“选择”上增加一个提供“矩形”和“套索”的 V 形按钮。</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>插入&#10;形状&#10;工具栏&#10;套索&#10;选择&#10;V 形&#10;箭头&#10;浮出&#10;弹出&#10;按钮</value>
+    <value>插入
+形状
+工具栏
+套索
+选择
+V 形
+箭头
+浮出
+弹出
+按钮</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>在更宽的工具栏上显示“插入”按钮和“套索”V 形按钮</value>
@@ -1009,7 +1133,16 @@
     <value>“开”时，一个面板会放置九种形状、三种连接符和“文本”，便于在绘图时取用。可以用鼠标、笔或手指拖动面板左边缘的手柄，将其移到窗口中的任意位置。</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>插入&#10;面板&#10;调色板&#10;形状&#10;连接符&#10;文本&#10;固定&#10;浮动&#10;移动&#10;拖动</value>
+    <value>插入
+面板
+调色板
+形状
+连接符
+文本
+固定
+浮动
+移动
+拖动</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>包含形状、连接符和“文本”的可移动面板</value>
@@ -1018,7 +1151,13 @@
     <value>插入面板</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>激光&#10;激光笔&#10;淡出&#10;消退&#10;衰减&#10;轨迹&#10;拖尾</value>
+    <value>激光
+激光笔
+淡出
+消退
+衰减
+轨迹
+拖尾</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>保持时间结束后轨迹消失所需的时间</value>
@@ -1039,7 +1178,12 @@
     <value>新笔划是让之前的轨迹继续保留，还是单独开始计时。</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>激光&#10;激光笔&#10;保持&#10;共享&#10;笔划&#10;笔画</value>
+    <value>激光
+激光笔
+保持
+共享
+笔划
+笔画</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>新笔划是否让之前的轨迹继续保留</value>
@@ -1048,7 +1192,14 @@
     <value>保持</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>激光&#10;激光笔&#10;衰减&#10;保持&#10;轨迹&#10;拖尾&#10;时长&#10;持续时间</value>
+    <value>激光
+激光笔
+衰减
+保持
+轨迹
+拖尾
+时长
+持续时间</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>抬笔后激光保持完全可见的时间</value>
@@ -1072,7 +1223,14 @@
     <value>快速点击时，笔报告的压力很小。每个选项都在用力笔划的上方显示这样的点击。各选项对轻点的变细程度不同，而用力笔划保持不变。</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>激光&#10;激光笔&#10;粗细&#10;线宽&#10;宽度&#10;压力&#10;压感&#10;轨迹</value>
+    <value>激光
+激光笔
+粗细
+线宽
+宽度
+压力
+压感
+轨迹</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>轻触的笔迹变细的程度</value>
@@ -1084,7 +1242,20 @@
     <value>在 Whiteboard 中，转到所选 LiveView 或上次访问的 LiveView 的源窗口。在任何其他应用程序或虚拟桌面中，返回 Whiteboard 并恢复该 LiveView。当 LiveView 显示窗口时，使用相同按键的其他应用程序将收不到这些按键。</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;实时视图&#10;快捷键&#10;热键&#10;键盘&#10;按键&#10;切换&#10;源&#10;窗口&#10;返回&#10;虚拟桌面&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+实时视图
+快捷键
+热键
+键盘
+按键
+切换
+源
+窗口
+返回
+虚拟桌面
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>在 Whiteboard 与 LiveView 的窗口之间切换</value>
@@ -1105,7 +1276,16 @@
     <value>“设计”提供所有工具。“教学”保留批注工具和套索，隐藏其余工具。“自定义”使用下方的分组。</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>模式&#10;教学&#10;授课&#10;设计&#10;自定义&#10;简单&#10;简洁&#10;隐藏&#10;工具&#10;插入</value>
+    <value>模式
+教学
+授课
+设计
+自定义
+简单
+简洁
+隐藏
+工具
+插入</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>白板提供哪些设计控件</value>
@@ -1126,7 +1306,15 @@
     <value>“关”时，鼠标左键用于移动容器和调整其大小。“开”时，左键使用当前工具绘图，并将橡皮擦和平移放到工具栏上；此时按住 Ctrl 和左键可移动容器。“没有笔或触摸屏时”仅在 Windows 报告两者都没有的计算机上用鼠标绘图。</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>鼠标&#10;绘图&#10;画&#10;指针&#10;无笔&#10;没有笔&#10;数位板&#10;左键&#10;ctrl</value>
+    <value>鼠标
+绘图
+画
+指针
+无笔
+没有笔
+数位板
+左键
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>鼠标左键的作用</value>
@@ -1138,7 +1326,16 @@
     <value>当其他应用程序位于前台时停止捕获，并保持显示最后一帧。手动暂停的 LiveView 保持暂停。Whiteboard 对话框不算作切换应用程序。</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;实时视图&#10;捕获&#10;暂停&#10;恢复&#10;焦点&#10;后台&#10;GPU&#10;显卡</value>
+    <value>liveview
+live view
+实时视图
+捕获
+暂停
+恢复
+焦点
+后台
+GPU
+显卡</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>返回时恢复之前处于活动状态的 LiveView</value>
@@ -1156,7 +1353,20 @@
     <value>按住笔杆按钮可使用激光，在开始笔划前按住它可绘制直线。松开按钮即结束操作；在笔划中途按下不会开始绘制直线。笔的反端和上方按钮始终用于擦除。</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>笔&#10;笔杆&#10;按钮&#10;侧键&#10;激光&#10;直线&#10;线&#10;shift&#10;手写笔&#10;触控笔&#10;橡皮擦&#10;wacom&#10;cintiq&#10;数位板</value>
+    <value>笔
+笔杆
+按钮
+侧键
+激光
+直线
+线
+shift
+手写笔
+触控笔
+橡皮擦
+wacom
+cintiq
+数位板</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>按住笔杆按钮的作用</value>
@@ -1195,7 +1405,14 @@
     <value>Wacom / Cintiq（如果有）</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>属性&#10;栏&#10;颜色&#10;粗细&#10;填充&#10;字体&#10;菜单&#10;自定义</value>
+    <value>属性
+栏
+颜色
+粗细
+填充
+字体
+菜单
+自定义</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>所选内容上方的栏：颜色、粗细、填充和字体</value>
@@ -1207,7 +1424,15 @@
     <value>回到上次关闭应用程序时打开的白板，并保持当时的缩放比例和位置；关闭此设置时，每次启动都会打开空白白板。LiveView 容器将以其最后一帧返回，需要重新连接。</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>会话&#10;还原&#10;恢复&#10;重新打开&#10;自动保存&#10;崩溃&#10;启动&#10;上次&#10;最近</value>
+    <value>会话
+还原
+恢复
+重新打开
+自动保存
+崩溃
+启动
+上次
+最近</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>回到上次关闭时打开的内容</value>
@@ -1215,29 +1440,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>重新打开上一个白板</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>关</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>开</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>“关”时，只有在手指或鼠标绘图将橡皮擦放到工具栏上时，它才会出现，因为笔的反端已经可以擦除。“开”时，使用笔时也会保留它，这是没有反端的笔使用橡皮擦的唯一方式。在紧凑布局中，它加入工具行；在“双面板”中，它位于面板下方。平移不受影响，只有在其他设置将其放到工具栏上时才会出现。</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>橡皮擦&#10;橡皮&#10;工具栏&#10;按钮&#10;笔&#10;擦除&#10;无橡皮擦&#10;没有橡皮擦</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>为没有橡皮擦的笔保留在工具栏上</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>始终显示橡皮擦</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>粘贴时按从上到下的顺序尝试各种格式，并使用第一个接受该文本的格式。纯文本接受任何文本，并排在最后，因此代码和 Markdown 会先被识别。将其放在首位可使每次粘贴都为纯文本。可识别的文件扩展名（.dax、.sql、.kql、.txt）会保留其语言。在容器上手动选择的语言不在此列表中。</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>代码片段&#10;片段&#10;语言&#10;dax&#10;sql&#10;kql&#10;粘贴&#10;格式&#10;文本&#10;顺序</value>
+    <value>代码片段
+片段
+语言
+dax
+sql
+kql
+粘贴
+格式
+文本
+顺序</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>首先将粘贴的文本尝试识别为哪种格式</value>
@@ -1249,7 +1465,11 @@
     <value>下次启动应用程序时填满当前显示器，并隐藏标题和选项卡。F11 仍可在本次会话中切换。Ctrl+F11 隐藏界面元素，但不填满显示器。</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>全屏&#10;全屏幕&#10;fullscreen&#10;f11&#10;最大化</value>
+    <value>全屏
+全屏幕
+fullscreen
+f11
+最大化</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>启动时填满显示器并隐藏界面元素</value>
@@ -1258,7 +1478,12 @@
     <value>以全屏启动</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>显示器&#10;监视器&#10;屏幕&#10;cintiq&#10;wacom&#10;数位屏</value>
+    <value>显示器
+监视器
+屏幕
+cintiq
+wacom
+数位屏</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>启动时窗口使用哪台显示器</value>
@@ -1270,7 +1495,13 @@
     <value>在鼠标绘图关闭时，用鼠标从工具栏选择工具会提示打开鼠标绘图。每个会话只询问一次，永久拒绝后不再询问。</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>鼠标&#10;提供&#10;提示&#10;对话框&#10;工具栏&#10;建议&#10;询问</value>
+    <value>鼠标
+提供
+提示
+对话框
+工具栏
+建议
+询问</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>鼠标绘图关闭时，每个会话询问一次</value>
@@ -1291,7 +1522,13 @@
     <value>“双面板”同时显示两种工具的颜色和大小。其他布局使用紧凑栏和单工具面板。</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>工具栏&#10;布局&#10;书法&#10;书法笔&#10;面板&#10;调色板&#10;V 形</value>
+    <value>工具栏
+布局
+书法
+书法笔
+面板
+调色板
+V 形</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>颜色和大小的排列方式</value>
@@ -1318,7 +1555,11 @@
     <value>录制时，“右上”可使工具栏位于常见的演讲者画中画下方。</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>工具栏&#10;位置&#10;放置&#10;画中画&#10;pip</value>
+    <value>工具栏
+位置
+放置
+画中画
+pip</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>工具栏位于哪个角</value>
@@ -1330,7 +1571,15 @@
     <value>自动（系统语言）</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>语言&#10;区域设置&#10;中文&#10;简体中文&#10;俄语&#10;英语&#10;重新启动&#10;翻译&#10;界面</value>
+    <value>语言
+区域设置
+中文
+简体中文
+俄语
+英语
+重新启动
+翻译
+界面</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>重新启动 Whiteboard 后新语言才会生效</value>
@@ -1342,7 +1591,17 @@
     <value>当 Windows 报告既没有数位板也没有触摸屏时，在启动时提示，并说明鼠标绘图可以替代笔提供哪些功能。如果计算机确实有数位板或触摸屏却仍出现此通知，请关闭此设置。</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>笔&#10;触摸&#10;触摸屏&#10;触屏&#10;数位板&#10;平板&#10;鼠标&#10;警告&#10;通知&#10;提示&#10;启动</value>
+    <value>笔
+触摸
+触摸屏
+触屏
+数位板
+平板
+鼠标
+警告
+通知
+提示
+启动</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>当 Windows 报告没有数位板时在启动时提示</value>

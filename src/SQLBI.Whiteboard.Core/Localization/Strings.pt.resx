@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -133,7 +133,9 @@
     <value>{0} não tem nada para importar.</value>
   </data>
   <data name="MainWindow_RecoverChangesPrompt" xml:space="preserve">
-    <value>{0} tem alterações não salvas de {1}, deixadas quando o Ostraboard foi fechado inesperadamente.&#10;&#10;Abrir essas alterações em vez do arquivo salvo? Se escolher Não, o arquivo salvo será aberto e as alterações serão descartadas.</value>
+    <value>{0} tem alterações não salvas de {1}, deixadas quando o Ostraboard foi fechado inesperadamente.
+
+Abrir essas alterações em vez do arquivo salvo? Se escolher Não, o arquivo salvo será aberto e as alterações serão descartadas.</value>
   </data>
   <data name="MainWindow_FileTooLarge" xml:space="preserve">
     <value>{0} é grande demais para ser importado como texto.</value>
@@ -295,10 +297,14 @@
     <value>Slide {0}</value>
   </data>
   <data name="MainWindow_CrashRecoveryPrompt" xml:space="preserve">
-    <value>O Ostraboard foi fechado inesperadamente enquanto um quadro estava aberto.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
+    <value>O Ostraboard foi fechado inesperadamente enquanto um quadro estava aberto.
+
+Recuperá-lo? Se escolher Não, ele será descartado.</value>
   </data>
   <data name="MainWindow_CrashRecoveryManyPrompt" xml:space="preserve">
-    <value>O Ostraboard foi fechado inesperadamente com {0} quadros abertos. O mais recente pode ser recuperado agora, e os outros serão oferecidos na próxima vez que você iniciar.&#10;&#10;Recuperá-lo? Se escolher Não, ele será descartado.</value>
+    <value>O Ostraboard foi fechado inesperadamente com {0} quadros abertos. O mais recente pode ser recuperado agora, e os outros serão oferecidos na próxima vez que você iniciar.
+
+Recuperá-lo? Se escolher Não, ele será descartado.</value>
   </data>
   <data name="Chrome_ModeTeaching" xml:space="preserve">
     <value>Ensino</value>
@@ -313,7 +319,9 @@
     <value>Não há nada no quadro para exportar.</value>
   </data>
   <data name="MicrosoftImport_SkippedObjects" xml:space="preserve">
-    <value>Estes objetos não têm equivalente no Ostraboard e não foram importados:&#10;&#10;{0}</value>
+    <value>Estes objetos não têm equivalente no Ostraboard e não foram importados:
+
+{0}</value>
   </data>
   <data name="MainWindow_SaveFilter" xml:space="preserve">
     <value>Documento do Whiteboard|*.wboard</value>
@@ -367,7 +375,8 @@
     <value>{0} não é uma exportação do Microsoft Whiteboard.</value>
   </data>
   <data name="MicrosoftImport_CustomObjectLabel" xml:space="preserve">
-    <value>Objeto personalizado&#10;{0}</value>
+    <value>Objeto personalizado
+{0}</value>
   </data>
   <data name="MicrosoftImport_SkippedGroupItems" xml:space="preserve">
     <value>Itens de grupo</value>
@@ -802,7 +811,15 @@
     <value>Manter a ferramenta deixa ativa a ferramenta de forma, conector ou texto, para que o próximo arraste desenhe outro objeto igual. Voltar a Selecionar devolve Selecionar assim que um objeto é desenhado, com esse objeto selecionado, para que o próximo arraste o mova em vez de iniciar outro.</value>
   </data>
   <data name="Settings_AfterInsert_Keywords" xml:space="preserve">
-    <value>inserir&#10;forma&#10;conector&#10;texto&#10;ferramenta&#10;nota&#10;selecionar&#10;depois&#10;após</value>
+    <value>inserir
+forma
+conector
+texto
+ferramenta
+nota
+selecionar
+depois
+após</value>
   </data>
   <data name="Settings_AfterInsert_Summary" xml:space="preserve">
     <value>Se a ferramenta Inserir continua ativa para o próximo arraste</value>
@@ -820,7 +837,16 @@
     <value>Objetos parcialmente dentro seleciona tudo o que a área toca, para que um gesto rápido pegue um diagrama inteiro. Só objetos totalmente dentro seleciona um traço ou objeto apenas quando ele está inteiro dentro da área, para que você possa separar uma coisa no meio de outras.</value>
   </data>
   <data name="Settings_AreaSelection_Keywords" xml:space="preserve">
-    <value>selecionar&#10;seleção&#10;área&#10;retângulo&#10;elástico&#10;laço&#10;marquise&#10;dentro&#10;parcialmente&#10;totalmente</value>
+    <value>selecionar
+seleção
+área
+retângulo
+elástico
+laço
+marquise
+dentro
+parcialmente
+totalmente</value>
   </data>
   <data name="Settings_AreaSelection_Summary" xml:space="preserve">
     <value>Se um objeto tem de estar inteiro dentro da área</value>
@@ -871,7 +897,14 @@
     <value>Uma vez por dia, o aplicativo pergunta ao GitHub se existe uma versão mais recente publicada. Ele não envia nenhum identificador da máquina. As instalações da Microsoft Store são atualizadas pela Store e nunca fazem essa solicitação.</value>
   </data>
   <data name="Settings_CheckForUpdates_Keywords" xml:space="preserve">
-    <value>atualização&#10;atualizar&#10;versão&#10;github&#10;download&#10;baixar&#10;transferir&#10;lançamento</value>
+    <value>atualização
+atualizar
+versão
+github
+download
+baixar
+transferir
+lançamento</value>
   </data>
   <data name="Settings_CheckForUpdates_Summary" xml:space="preserve">
     <value>Perguntar ao GitHub uma vez por dia se há uma versão mais recente</value>
@@ -880,7 +913,15 @@
     <value>Verificar se há novas versões</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
-    <value>profundidade&#10;avançar&#10;recuar&#10;frente&#10;trás&#10;duplicar&#10;ordem&#10;ordem z&#10;personalizado</value>
+    <value>profundidade
+avançar
+recuar
+frente
+trás
+duplicar
+ordem
+ordem z
+personalizado</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Summary" xml:space="preserve">
     <value>Avançar, Recuar e Duplicar</value>
@@ -889,7 +930,15 @@
     <value>Profundidade e duplicação</value>
   </data>
   <data name="Settings_DesignTools_Keywords" xml:space="preserve">
-    <value>inserir&#10;forma&#10;conector&#10;texto&#10;paleta&#10;rotação&#10;girar&#10;alça&#10;personalizado</value>
+    <value>inserir
+forma
+conector
+texto
+paleta
+rotação
+girar
+alça
+personalizado</value>
   </data>
   <data name="Settings_DesignTools_Summary" xml:space="preserve">
     <value>Guia Inserir e paleta, ferramentas de forma, conector e texto</value>
@@ -901,7 +950,17 @@
     <value>Após 20 segundos sem entrada de caneta, toque, mouse ou teclado no Whiteboard, ocupa o monitor inteiro sem roubar o foco. Usar outro aplicativo não reinicia a contagem. F11 e Esc saem da tela inteira como de costume e reiniciam os 20 segundos.</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Keywords" xml:space="preserve">
-    <value>tela inteira&#10;ecrã inteiro&#10;ecrã completo&#10;tela cheia&#10;automático&#10;ocioso&#10;inatividade&#10;20 segundos&#10;segundo plano&#10;foco&#10;f11</value>
+    <value>tela inteira
+ecrã inteiro
+ecrã completo
+tela cheia
+automático
+ocioso
+inatividade
+20 segundos
+segundo plano
+foco
+f11</value>
   </data>
   <data name="Settings_EnableAutoFullScreen_Summary" xml:space="preserve">
     <value>Ocupar o monitor após 20 segundos sem entrada</value>
@@ -922,7 +981,17 @@
     <value>Ignorar mantém a seleção feita pela área. Única também adiciona uma vez o que toca a seleção, para que um rótulo ao lado de uma imagem seja incluído. Recursiva repete até não haver mais nada a adicionar, para que um traço selecione o diagrama conectado inteiro.</value>
   </data>
   <data name="Settings_ExtendSelection_Keywords" xml:space="preserve">
-    <value>selecionar&#10;seleção&#10;estender&#10;expandir&#10;tocar&#10;encostar&#10;crescer&#10;recursiva&#10;conectado&#10;vizinho&#10;adjacente</value>
+    <value>selecionar
+seleção
+estender
+expandir
+tocar
+encostar
+crescer
+recursiva
+conectado
+vizinho
+adjacente</value>
   </data>
   <data name="Settings_ExtendSelection_Summary" xml:space="preserve">
     <value>Se a seleção cresce para incluir o que ela toca</value>
@@ -931,7 +1000,13 @@
     <value>Estender ao que toca</value>
   </data>
   <data name="Settings_ExtendedSelection_Keywords" xml:space="preserve">
-    <value>seleção&#10;traço&#10;laço&#10;área&#10;estender&#10;tocar&#10;personalizado</value>
+    <value>seleção
+traço
+laço
+área
+estender
+tocar
+personalizado</value>
   </data>
   <data name="Settings_ExtendedSelection_Summary" xml:space="preserve">
     <value>Selecionar traços com um toque, o laço, duas configurações de Seleção</value>
@@ -952,7 +1027,14 @@
     <value>Desativado reserva um dedo para deslocar o quadro. Ativado faz um dedo desenhar com a ferramenta atual e coloca Borracha e Panorâmica na barra de ferramentas. Quando não há caneta detectada só desenha numa máquina em que o Windows não informa nenhuma caneta.</value>
   </data>
   <data name="Settings_FingerMode_Keywords" xml:space="preserve">
-    <value>dedo&#10;toque&#10;caneta&#10;desenhar&#10;tablet&#10;mesa digitalizadora&#10;stylus&#10;digitalizador</value>
+    <value>dedo
+toque
+caneta
+desenhar
+tablet
+mesa digitalizadora
+stylus
+digitalizador</value>
   </data>
   <data name="Settings_FingerMode_Summary" xml:space="preserve">
     <value>Se um dedo desenha ou desloca</value>
@@ -973,7 +1055,16 @@
     <value>Linhas ou Pontos desenham uma grade suave sob tudo o que está na tela, e nunca numa exportação, numa visualização ou na miniatura do Explorador.</value>
   </data>
   <data name="Settings_Grid_Keywords" xml:space="preserve">
-    <value>grade&#10;grelha&#10;linhas&#10;pontos&#10;fundo&#10;plano de fundo&#10;quadro&#10;zoom&#10;papel milimetrado&#10;quadriculado</value>
+    <value>grade
+grelha
+linhas
+pontos
+fundo
+plano de fundo
+quadro
+zoom
+papel milimetrado
+quadriculado</value>
   </data>
   <data name="Settings_Grid_Summary" xml:space="preserve">
     <value>Uma grade suave de linhas ou pontos atrás do quadro</value>
@@ -985,7 +1076,15 @@
     <value>Pixels com zoom de 100%. Aplica-se ao próximo arquivo .wimport, sem reorganizar os contêineres existentes. O padrão é 32 px.</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Keywords" xml:space="preserve">
-    <value>importar&#10;importação&#10;wimport&#10;horizontal&#10;espaçamento&#10;espaço&#10;distância&#10;pixels&#10;layout</value>
+    <value>importar
+importação
+wimport
+horizontal
+espaçamento
+espaço
+distância
+pixels
+layout</value>
   </data>
   <data name="Settings_ImportHorizontalSpacing_Summary" xml:space="preserve">
     <value>Espaço entre os contêineres importados numa linha</value>
@@ -1000,7 +1099,17 @@
     <value>Pixels com zoom de 100%, medidos abaixo do item mais alto da linha anterior. Aplica-se às quebras de linha explícitas e à quebra automática no próximo arquivo .wimport. O padrão é 32 px.</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Keywords" xml:space="preserve">
-    <value>importar&#10;importação&#10;wimport&#10;vertical&#10;espaçamento&#10;espaço&#10;distância&#10;pixels&#10;linha&#10;fileira&#10;layout</value>
+    <value>importar
+importação
+wimport
+vertical
+espaçamento
+espaço
+distância
+pixels
+linha
+fileira
+layout</value>
   </data>
   <data name="Settings_ImportVerticalSpacing_Summary" xml:space="preserve">
     <value>Espaço entre as linhas importadas</value>
@@ -1015,7 +1124,16 @@
     <value>Desativado: formas, conectores e texto vêm da guia Inserir na faixa de guias, e manter o botão Selecionar pressionado alterna o que um arraste numa área vazia da tela desenha. Ativado: a barra de ferramentas flutuante ganha um botão Inserir ao lado de Selecionar, cujo submenu oferece as mesmas opções, e uma divisa em Selecionar que oferece Retângulo e Laço.</value>
   </data>
   <data name="Settings_InsertOnToolbar_Keywords" xml:space="preserve">
-    <value>inserir&#10;forma&#10;barra de ferramentas&#10;laço&#10;selecionar&#10;divisa&#10;seta&#10;submenu&#10;menu suspenso&#10;botão</value>
+    <value>inserir
+forma
+barra de ferramentas
+laço
+selecionar
+divisa
+seta
+submenu
+menu suspenso
+botão</value>
   </data>
   <data name="Settings_InsertOnToolbar_Summary" xml:space="preserve">
     <value>Um botão Inserir e uma divisa de Laço numa barra de ferramentas mais larga</value>
@@ -1027,7 +1145,15 @@
     <value>Ativado: um painel reúne as nove formas, os três conectores e Texto onde você pode alcançá-los enquanto desenha. A alça na borda esquerda arrasta o painel para qualquer lugar da janela com mouse, caneta ou dedo.</value>
   </data>
   <data name="Settings_InsertPalette_Keywords" xml:space="preserve">
-    <value>inserir&#10;paleta&#10;forma&#10;conector&#10;texto&#10;fixar&#10;flutuante&#10;mover&#10;arrastar</value>
+    <value>inserir
+paleta
+forma
+conector
+texto
+fixar
+flutuante
+mover
+arrastar</value>
   </data>
   <data name="Settings_InsertPalette_Summary" xml:space="preserve">
     <value>Uma paleta móvel com as formas, os conectores e Texto</value>
@@ -1036,7 +1162,12 @@
     <value>Paleta Inserir</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Keywords" xml:space="preserve">
-    <value>laser&#10;esmaecer&#10;desvanecer&#10;sumir&#10;rastro&#10;traço</value>
+    <value>laser
+esmaecer
+desvanecer
+sumir
+rastro
+traço</value>
   </data>
   <data name="Settings_LaserFadeSeconds_Summary" xml:space="preserve">
     <value>Quanto tempo o rastro leva para desaparecer depois da retenção</value>
@@ -1057,7 +1188,12 @@
     <value>Se um novo traço mantém vivo o rastro anterior ou inicia o próprio temporizador.</value>
   </data>
   <data name="Settings_LaserHoldMode_Keywords" xml:space="preserve">
-    <value>laser&#10;retenção&#10;manter&#10;compartilhada&#10;partilhada&#10;traço</value>
+    <value>laser
+retenção
+manter
+compartilhada
+partilhada
+traço</value>
   </data>
   <data name="Settings_LaserHoldMode_Summary" xml:space="preserve">
     <value>Se um novo traço mantém vivo o rastro anterior</value>
@@ -1066,7 +1202,12 @@
     <value>Retenção</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Keywords" xml:space="preserve">
-    <value>laser&#10;esmaecer&#10;retenção&#10;manter&#10;rastro&#10;duração</value>
+    <value>laser
+esmaecer
+retenção
+manter
+rastro
+duração</value>
   </data>
   <data name="Settings_LaserHoldSeconds_Summary" xml:space="preserve">
     <value>Quanto tempo o laser fica totalmente visível depois que você levanta a caneta</value>
@@ -1090,7 +1231,12 @@
     <value>Uma caneta informa pouca pressão num toque rápido. Cada opção mostra esse toque acima de um traço firme. As opções afinam o toque leve em graus diferentes e não alteram o traço firme.</value>
   </data>
   <data name="Settings_LaserTrailWeight_Keywords" xml:space="preserve">
-    <value>laser&#10;espessura&#10;grossura&#10;largura&#10;pressão&#10;rastro</value>
+    <value>laser
+espessura
+grossura
+largura
+pressão
+rastro</value>
   </data>
   <data name="Settings_LaserTrailWeight_Summary" xml:space="preserve">
     <value>Quanto um toque leve é afinado</value>
@@ -1102,7 +1248,19 @@
     <value>No Whiteboard, vai para a janela de origem do LiveView selecionado ou do último visitado. A partir de qualquer outro aplicativo ou área de trabalho virtual, volta ao Whiteboard e retoma esse LiveView. Outro aplicativo que usa as mesmas teclas não as recebe enquanto um LiveView mostra uma janela.</value>
   </data>
   <data name="Settings_LiveViewShortcut_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;atalho&#10;tecla de atalho&#10;teclado&#10;teclas&#10;alternar&#10;origem&#10;janela&#10;voltar&#10;área de trabalho virtual&#10;ctrl&#10;alt</value>
+    <value>liveview
+live view
+atalho
+tecla de atalho
+teclado
+teclas
+alternar
+origem
+janela
+voltar
+área de trabalho virtual
+ctrl
+alt</value>
   </data>
   <data name="Settings_LiveViewShortcut_Summary" xml:space="preserve">
     <value>Alternar entre o Whiteboard e a janela de um LiveView</value>
@@ -1123,7 +1281,15 @@
     <value>Design oferece todas as ferramentas. Ensino mantém as ferramentas de anotação e o laço, e oculta o resto. Personalizado usa os grupos abaixo.</value>
   </data>
   <data name="Settings_Mode_Keywords" xml:space="preserve">
-    <value>modo&#10;ensino&#10;aula&#10;design&#10;personalizado&#10;simples&#10;ocultar&#10;ferramentas&#10;inserir</value>
+    <value>modo
+ensino
+aula
+design
+personalizado
+simples
+ocultar
+ferramentas
+inserir</value>
   </data>
   <data name="Settings_Mode_Summary" xml:space="preserve">
     <value>Quais controles de design o quadro oferece</value>
@@ -1144,7 +1310,15 @@
     <value>Desativado reserva o botão esquerdo para mover e redimensionar contêineres. Ativado faz o botão desenhar com a ferramenta atual e coloca Borracha e Panorâmica na barra de ferramentas; nesse caso, Ctrl com o botão esquerdo move um contêiner. Quando não há caneta nem tela sensível ao toque só desenha numa máquina em que o Windows não informa nenhuma das duas.</value>
   </data>
   <data name="Settings_MouseMode_Keywords" xml:space="preserve">
-    <value>mouse&#10;rato&#10;desenhar&#10;desenho&#10;ponteiro&#10;sem caneta&#10;digitalizador&#10;botão esquerdo&#10;ctrl</value>
+    <value>mouse
+rato
+desenhar
+desenho
+ponteiro
+sem caneta
+digitalizador
+botão esquerdo
+ctrl</value>
   </data>
   <data name="Settings_MouseMode_Summary" xml:space="preserve">
     <value>O que o botão esquerdo do mouse faz</value>
@@ -1156,7 +1330,14 @@
     <value>Interrompe a captura enquanto outro aplicativo está em primeiro plano e mantém visível o último quadro. Os LiveViews que você pausou manualmente continuam pausados. As caixas de diálogo do Whiteboard não contam como troca de aplicativo.</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Keywords" xml:space="preserve">
-    <value>liveview&#10;live view&#10;captura&#10;pausar&#10;retomar&#10;foco&#10;segundo plano&#10;GPU</value>
+    <value>liveview
+live view
+captura
+pausar
+retomar
+foco
+segundo plano
+GPU</value>
   </data>
   <data name="Settings_PauseLiveViewsWhenUnfocused_Summary" xml:space="preserve">
     <value>Retomar os LiveViews que estavam ativos quando você voltar</value>
@@ -1174,7 +1355,17 @@
     <value>Mantenha o botão lateral pressionado para Laser, ou pressione-o antes de começar um traço para Linha reta. Soltá-lo encerra a ação; pressioná-lo no meio de um traço não inicia a Linha reta. A extremidade traseira e o botão superior sempre apagam.</value>
   </data>
   <data name="Settings_PenButton_Keywords" xml:space="preserve">
-    <value>caneta&#10;botão lateral&#10;botão&#10;laser&#10;reta&#10;linha&#10;shift&#10;stylus&#10;borracha&#10;wacom&#10;cintiq</value>
+    <value>caneta
+botão lateral
+botão
+laser
+reta
+linha
+shift
+stylus
+borracha
+wacom
+cintiq</value>
   </data>
   <data name="Settings_PenButton_Summary" xml:space="preserve">
     <value>O que acontece ao manter o botão lateral pressionado</value>
@@ -1213,7 +1404,15 @@
     <value>Wacom / Cintiq, se houver</value>
   </data>
   <data name="Settings_PropertyBar_Keywords" xml:space="preserve">
-    <value>propriedade&#10;barra&#10;cor&#10;espessura&#10;preenchimento&#10;fonte&#10;tipo de letra&#10;menu&#10;personalizado</value>
+    <value>propriedade
+barra
+cor
+espessura
+preenchimento
+fonte
+tipo de letra
+menu
+personalizado</value>
   </data>
   <data name="Settings_PropertyBar_Summary" xml:space="preserve">
     <value>A barra acima de uma seleção: cor, espessura, preenchimento e fonte</value>
@@ -1225,7 +1424,15 @@
     <value>Volta ao quadro que estava aberto da última vez que o aplicativo foi fechado, com o zoom e a posição em que você o deixou; desativado, cada início traz um quadro em branco. Um contêiner LiveView volta com o último quadro capturado e precisa de Reconectar.</value>
   </data>
   <data name="Settings_RestoreLastSession_Keywords" xml:space="preserve">
-    <value>sessão&#10;restaurar&#10;reabrir&#10;salvamento automático&#10;recuperar&#10;falha&#10;travamento&#10;inicialização&#10;último</value>
+    <value>sessão
+restaurar
+reabrir
+salvamento automático
+recuperar
+falha
+travamento
+inicialização
+último</value>
   </data>
   <data name="Settings_RestoreLastSession_Summary" xml:space="preserve">
     <value>Voltar ao que estava aberto quando você fechou da última vez</value>
@@ -1233,29 +1440,20 @@
   <data name="Settings_RestoreLastSession_Title" xml:space="preserve">
     <value>Reabrir o último quadro</value>
   </data>
-  <data name="Settings_ShowEraserButton_Choice_Off" xml:space="preserve">
-    <value>Desativado</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Choice_On" xml:space="preserve">
-    <value>Ativado</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Description" xml:space="preserve">
-    <value>Desativado: a Borracha só fica na barra de ferramentas quando o desenho com o dedo ou com o mouse a coloca lá, porque a extremidade traseira da caneta já apaga. Ativado: ela fica lá também para a caneta, que é a única forma de chegar à Borracha com uma caneta sem extremidade traseira. Ela entra na linha de ferramentas nos layouts compactos e fica sob a paleta em Paleta dupla. Panorâmica não é afetada e só fica na barra de ferramentas quando outra configuração a coloca lá.</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Keywords" xml:space="preserve">
-    <value>borracha&#10;barra de ferramentas&#10;botão&#10;caneta&#10;apagar&#10;sem borracha</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Summary" xml:space="preserve">
-    <value>Mantê-la na barra de ferramentas para uma caneta sem borracha</value>
-  </data>
-  <data name="Settings_ShowEraserButton_Title" xml:space="preserve">
-    <value>Sempre mostrar a Borracha</value>
-  </data>
   <data name="Settings_SnippetFormatOrder_Description" xml:space="preserve">
     <value>Colar tenta os formatos de cima para baixo e usa o primeiro que aceitar o texto. Texto sem formatação aceita qualquer texto e fica por último, para que código e Markdown sejam reconhecidos antes. Coloque-o primeiro para manter todas as colagens sem formatação. As extensões de arquivo reconhecidas (.dax, .sql, .kql, .txt) mantêm a linguagem. As linguagens que você escolhe manualmente num contêiner não estão nesta lista.</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Keywords" xml:space="preserve">
-    <value>trecho&#10;snippet&#10;linguagem&#10;dax&#10;sql&#10;kql&#10;colar&#10;formato&#10;texto&#10;ordem</value>
+    <value>trecho
+snippet
+linguagem
+dax
+sql
+kql
+colar
+formato
+texto
+ordem</value>
   </data>
   <data name="Settings_SnippetFormatOrder_Summary" xml:space="preserve">
     <value>Qual formato é tentado primeiro para o texto colado</value>
@@ -1267,7 +1465,12 @@
     <value>Ocupa o monitor atual e oculta o título e as guias na próxima vez que o aplicativo for iniciado. F11 continua alternando nesta sessão. Ctrl+F11 oculta os elementos da interface sem ocupar o monitor.</value>
   </data>
   <data name="Settings_StartFullScreen_Keywords" xml:space="preserve">
-    <value>tela inteira&#10;ecrã inteiro&#10;ecrã completo&#10;tela cheia&#10;f11&#10;maximizar</value>
+    <value>tela inteira
+ecrã inteiro
+ecrã completo
+tela cheia
+f11
+maximizar</value>
   </data>
   <data name="Settings_StartFullScreen_Summary" xml:space="preserve">
     <value>Ocupar o monitor e ocultar a interface ao iniciar</value>
@@ -1276,7 +1479,12 @@
     <value>Iniciar em tela inteira</value>
   </data>
   <data name="Settings_StartupMonitor_Keywords" xml:space="preserve">
-    <value>monitor&#10;tela&#10;ecrã&#10;vídeo&#10;cintiq&#10;wacom</value>
+    <value>monitor
+tela
+ecrã
+vídeo
+cintiq
+wacom</value>
   </data>
   <data name="Settings_StartupMonitor_Summary" xml:space="preserve">
     <value>Qual monitor a janela usa ao iniciar</value>
@@ -1288,7 +1496,15 @@
     <value>Com Desenho com mouse desativado, escolher uma ferramenta da barra de ferramentas com o mouse oferece ativá-lo. A pergunta é feita uma vez por sessão, e não volta depois que a oferta é recusada de vez.</value>
   </data>
   <data name="Settings_SuggestMouseMode_Keywords" xml:space="preserve">
-    <value>mouse&#10;rato&#10;oferta&#10;oferecer&#10;aviso&#10;caixa de diálogo&#10;barra de ferramentas&#10;sugerir&#10;perguntar</value>
+    <value>mouse
+rato
+oferta
+oferecer
+aviso
+caixa de diálogo
+barra de ferramentas
+sugerir
+perguntar</value>
   </data>
   <data name="Settings_SuggestMouseMode_Summary" xml:space="preserve">
     <value>Perguntar uma vez por sessão enquanto o desenho com mouse está desativado</value>
@@ -1309,7 +1525,12 @@
     <value>Paleta dupla mantém visíveis as cores e os tamanhos das duas ferramentas. Os outros layouts usam uma barra compacta e um painel de uma só ferramenta.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
-    <value>barra de ferramentas&#10;layout&#10;disposição&#10;caligrafia&#10;paleta&#10;divisa</value>
+    <value>barra de ferramentas
+layout
+disposição
+caligrafia
+paleta
+divisa</value>
   </data>
   <data name="Settings_ToolbarLayout_Summary" xml:space="preserve">
     <value>Como as cores e os tamanhos são organizados</value>
@@ -1336,7 +1557,12 @@
     <value>Superior direita mantém a barra de ferramentas sob a típica imagem picture-in-picture do apresentador durante a gravação.</value>
   </data>
   <data name="Settings_ToolbarPlacement_Keywords" xml:space="preserve">
-    <value>barra de ferramentas&#10;posição&#10;posicionamento&#10;canto&#10;pip&#10;picture-in-picture</value>
+    <value>barra de ferramentas
+posição
+posicionamento
+canto
+pip
+picture-in-picture</value>
   </data>
   <data name="Settings_ToolbarPlacement_Summary" xml:space="preserve">
     <value>Em qual canto fica a barra de ferramentas</value>
@@ -1348,7 +1574,14 @@
     <value>Automático (idioma do sistema)</value>
   </data>
   <data name="Settings_UiLanguage_Keywords" xml:space="preserve">
-    <value>idioma&#10;língua&#10;localidade&#10;russo&#10;inglês&#10;português&#10;reiniciar&#10;tradução</value>
+    <value>idioma
+língua
+localidade
+russo
+inglês
+português
+reiniciar
+tradução</value>
   </data>
   <data name="Settings_UiLanguage_Summary" xml:space="preserve">
     <value>O novo idioma entra em vigor depois de reiniciar o Whiteboard</value>
@@ -1360,7 +1593,18 @@
     <value>Avisa na inicialização quando o Windows não informa nem mesa digitalizadora nem tela sensível ao toque, e explica o que o Desenho com mouse oferece em lugar da caneta. Desative se o aviso aparecer numa máquina que tem uma delas.</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Keywords" xml:space="preserve">
-    <value>caneta&#10;toque&#10;tela sensível ao toque&#10;ecrã tátil&#10;digitalizador&#10;mesa digitalizadora&#10;tablet&#10;mouse&#10;rato&#10;aviso&#10;alerta&#10;inicialização</value>
+    <value>caneta
+toque
+tela sensível ao toque
+ecrã tátil
+digitalizador
+mesa digitalizadora
+tablet
+mouse
+rato
+aviso
+alerta
+inicialização</value>
   </data>
   <data name="Settings_WarnWhenNoDigitizer_Summary" xml:space="preserve">
     <value>Avisar na inicialização quando o Windows não informa nenhum digitalizador</value>
