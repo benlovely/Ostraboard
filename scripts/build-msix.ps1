@@ -16,7 +16,7 @@
     submittable as-is.
 
     The package family name is derived from these two values and cannot be set.
-    Getting Name and Publisher right yields 17351SQLBICorp.SQLBIWhiteboard_x5fb4jp2zkb6m.
+    Getting Name and Publisher right yields BenLovely.Ostraboard_yxa049b6st892.
 
     Override them only to pack a locally installable build: a package can be signed
     only by a certificate whose subject equals Publisher exactly, so sideload testing
@@ -27,9 +27,9 @@ param(
     [string] $Version,
     [string] $PublishFolder,
     [string] $OutputFolder,
-    [string] $PackageName = '17351SQLBICorp.SQLBIWhiteboard',
-    [string] $Publisher = 'CN=922444FE-B5BD-491C-A501-DD2EC37191C8',
-    [ValidateSet('x64')]
+    [string] $PackageName = 'BenLovely.Ostraboard',
+    [string] $Publisher = 'CN=ECC9B043-31C9-42C3-9ECB-8BAD3B762E4F',
+    [ValidateSet('x64', 'arm64')]
     [string] $Architecture = 'x64'
 )
 
@@ -61,7 +61,12 @@ if ([string]::IsNullOrWhiteSpace($OutputFolder)) {
 $exe = Join-Path $PublishFolder 'Ostraboard.exe'
 $handler = Join-Path $PublishFolder 'Ostraboard.ThumbnailHandler.dll'
 if (-not (Test-Path $exe)) { throw "Published executable not found: $exe" }
-if (-not (Test-Path $handler)) { throw "Thumbnail handler not found: $handler" }
+# Native AOT for the in-proc Explorer handler needs the C++ toolchain for that
+# architecture. ARM64 Store packs omit it when the linker is not installed.
+$includeThumbnail = Test-Path $handler
+if (-not $includeThumbnail -and $Architecture -ne 'arm64') {
+    throw "Thumbnail handler not found: $handler"
+}
 if (-not (Test-Path (Join-Path $assets 'StoreLogo.png'))) {
     throw "Store assets are missing. Run scripts/build-assets.ps1 first."
 }
@@ -107,6 +112,15 @@ try {
     $manifest = $manifest.Replace('__PACKAGE_NAME__', $PackageName)
     $manifest = $manifest.Replace('__PUBLISHER__', $Publisher)
     $manifest = $manifest.Replace('__VERSION__', $identityVersion)
+    $manifest = $manifest.Replace('__ARCHITECTURE__', $Architecture)
+    if (-not $includeThumbnail) {
+        $manifest = [regex]::Replace($manifest, '(?s)\s*<!-- BEGIN_THUMBNAIL_HANDLER -->.*?<!-- END_THUMBNAIL_HANDLER -->', '')
+        $manifest = [regex]::Replace($manifest, '(?s)\s*<!-- BEGIN_THUMBNAIL_COM -->.*?<!-- END_THUMBNAIL_COM -->', '')
+        Write-Host '    Thumbnail     : omitted (ARM64 Native AOT not packed)'
+    }
+    else {
+        Write-Host '    Thumbnail     : Ostraboard.ThumbnailHandler.dll'
+    }
     # One Resource per interface language, found the way the runtime finds them: a
     # folder holding Whiteboard's own satellite. .NET's satellite folders do not count.
     $languages = @(Get-ChildItem $staging -Directory |
@@ -141,6 +155,8 @@ try {
     # having the packed values in the build log is what makes it one glance.
     Write-Host "    Identity Name : $PackageName"
     Write-Host "    Publisher     : $Publisher"
+    Write-Host "    Architecture  : $Architecture"
+    Write-Host "    Expected PFN  : BenLovely.Ostraboard_yxa049b6st892"
     Write-Host "==> makeappx pack ($identityVersion)" -ForegroundColor Cyan
     & $makeAppxPath pack /d $staging /p $msixPath /o
     if ($LASTEXITCODE -ne 0) { throw "makeappx failed with exit code $LASTEXITCODE" }

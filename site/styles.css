@@ -838,9 +838,6 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
 .compare th:nth-child(2),
 .compare td:nth-child(2) { font-weight: 560; }
 
-.sqlbi-mark { display: inline-block; line-height: 0; vertical-align: -4px; }
-.sqlbi-mark svg { height: 17px; width: auto; display: block; }
-.sqlbi-mark:hover { text-decoration: none; }
 
 /* ------------------------------------------------------------ guide figures */
 

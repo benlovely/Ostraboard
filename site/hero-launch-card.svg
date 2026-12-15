@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img"
-     aria-label="Microsoft retired its Whiteboard app on 16 October 2026. SQLBI Whiteboard is the answer, shown in its real window: a captured Power BI matrix with highlighter marks, a DAX measure, and red pen annotations.">
+     aria-label="Microsoft retired its Whiteboard app on 16 October 2026. Ostraboard is the answer, shown in its real window: a captured Power BI matrix with highlighter marks, a DAX measure, and red pen annotations.">
   <title>Hold my beer</title>
   <!-- The landscape companion to hero-launch.svg, laid out for a 1200x630 social
        card rather than cropped from the square artwork. The application window is
@@ -73,7 +73,7 @@
       <rect x="0" y="0" width="1400" height="56" fill="#2B7CD3"/>
       <rect x="16" y="14" width="28" height="28" rx="7" fill="#D82121"/>
       <path d="M23 32c4-6 10-8 14 -3" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <text x="58" y="37" font-family="Segoe UI, sans-serif" font-size="24" fill="#FFFFFF">SQLBI Whiteboard</text>
+      <text x="58" y="37" font-family="Segoe UI, sans-serif" font-size="24" fill="#FFFFFF">Ostraboard</text>
       <g stroke="#FFFFFF" stroke-width="2.4" fill="none">
         <path d="M1272 28h20"/>
         <rect x="1322" y="19" width="18" height="18" rx="2"/>

@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ostraboard">
 <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="A native Windows 11 whiteboard for teaching DAX, SQL, and data modeling, with pen, touch, and live application capture. It opens boards exported from Microsoft Whiteboard.">
-<meta property="og:url" content="https://benlovely@gmail.com/">
-<meta property="og:image" content="https://benlovely@gmail.com/og-image.png">
+<meta property="og:url" content="https://benlovely.github.io/Ostraboard/">
+<meta property="og:image" content="https://benlovely.github.io/Ostraboard/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 <!-- languages:alternates -->
@@ -50,7 +50,7 @@
         <div class="cta-row">
           <!-- Resolved at load time: the file name carries the version, so it cannot be hard-coded.
                Without scripting this stays a link to the releases page, which always works. -->
-          <a class="download" id="download" href="https://github.com/sql-bi/SQLBI-Whiteboard/releases">
+          <a class="download" id="download" href="https://github.com/benlovely/Ostraboard/releases">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
             <span data-i18n="hero.download">Download for Windows</span>
           </a>
@@ -58,15 +58,16 @@
         </div>
         <p class="meta" id="meta"></p>
         <p class="alternates">
-          <a href="https://apps.microsoft.com/detail/9NN5N0L2TMTF" data-i18n="hero.store">Microsoft Store, updates automatically</a>
+          <!-- Replace with apps.microsoft.com/detail/<ProductId> once Partner Center assigns one. -->
+          <a href="https://github.com/benlovely/Ostraboard/releases" data-i18n="hero.store">Microsoft Store, updates automatically</a>
           <span class="sep">&middot;</span>
           <a href="faq.html#winget" data-i18n="hero.winget">winget, one command</a>
           <span class="sep">&middot;</span>
-          <a id="user-installer" href="https://github.com/sql-bi/SQLBI-Whiteboard/releases" data-i18n="hero.userInstaller">Per-user installer, no elevation</a>
+          <a id="user-installer" href="https://github.com/benlovely/Ostraboard/releases" data-i18n="hero.userInstaller">Per-user installer, no elevation</a>
           <span class="sep">&middot;</span>
-          <a id="portable" href="https://github.com/sql-bi/SQLBI-Whiteboard/releases" data-i18n="hero.portable">Portable ZIP, no install</a>
+          <a id="portable" href="https://github.com/benlovely/Ostraboard/releases" data-i18n="hero.portable">Portable ZIP, no install</a>
           <span class="sep">&middot;</span>
-          <a href="https://github.com/sql-bi/SQLBI-Whiteboard/releases" data-i18n="hero.allReleases">All releases</a>
+          <a href="https://github.com/benlovely/Ostraboard/releases" data-i18n="hero.allReleases">All releases</a>
         </p>
       </div>
 
@@ -139,7 +140,7 @@
       <li>
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
         <b data-i18n="features.files.title">Portable board files</b>
-        <span data-i18n="features.files.text">Boards save as <code>.wboard</code> files. Explorer and <a class="nowrap" href="https://marketplace.visualstudio.com/items?itemName=sqlbi.sqlbi-whiteboard"><svg class="ico-inline" viewBox="0 0 24 24" fill="#0098FF" aria-hidden="true"><path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448z"/></svg>VS Code</a> show the embedded preview.</span>
+        <span data-i18n="features.files.text">Boards save as <code>.wboard</code> files. Explorer and <a class="nowrap" href="https://github.com/benlovely/Ostraboard/tree/main/vscode/sqlbi-whiteboard"><svg class="ico-inline" viewBox="0 0 24 24" fill="#0098FF" aria-hidden="true"><path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448z"/></svg>VS Code</a> show the embedded preview.</span>
       </li>
       <li>
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
@@ -204,14 +205,14 @@
         </span>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg></span>
       </a>
-      <a class="doclink" href="https://marketplace.visualstudio.com/items?itemName=sqlbi.sqlbi-whiteboard">
+      <a class="doclink" href="https://github.com/benlovely/Ostraboard/tree/main/vscode/sqlbi-whiteboard">
         <span>
           <span class="title"><svg class="brandicon" viewBox="0 0 24 24" fill="#0098FF" aria-hidden="true"><path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448z"/></svg><span data-i18n="docs.vscode.title">VS Code extension</span><span class="tag">Marketplace</span></span>
           <span class="desc" data-i18n="docs.vscode.desc">Preview <code>.wboard</code> files without leaving the editor.</span>
         </span>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
       </a>
-      <a class="doclink" href="https://github.com/sql-bi/SQLBI-Whiteboard">
+      <a class="doclink" href="https://github.com/benlovely/Ostraboard">
         <span>
           <span class="title"><svg class="brandicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="docs.github.title">Source code</span><span class="tag">GitHub</span></span>
           <span class="desc" data-i18n="docs.github.desc">Issues, releases, and the full history.</span>
@@ -233,9 +234,9 @@
       <a href="wimport.html" data-i18n="footer.wimport">Import format</a><span class="sep">&middot;</span>
       <a href="contribute.html" data-i18n="footer.contribute">Contribute</a><span class="sep">&middot;</span>
       <a href="privacy.html" data-i18n="footer.privacy">Privacy</a><span class="sep">&middot;</span>
-      <a href="https://github.com/sql-bi/SQLBI-Whiteboard"><svg class="ico-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><span class="sep">&middot;</span>
-      <a href="https://github.com/sql-bi/SQLBI-Whiteboard/blob/main/LICENSE">MIT</a><span class="sep">&middot;</span>
-      <a class="sqlbi-mark" href="https://www.sqlbi.com" aria-label="SQLBI"><svg viewBox="0 0 1414.5 500" aria-hidden="true"><path d="M349.1,111.4c0-18.8-77.3-33.1-173.3-33.1S2.4,92.7,2.4,110.3v265c0,18.8,79.5,33.1,175.5,33.1s173.3-15.5,173.3-33.1V109.2ZM107.3,356.5c-23.2-2.2-46.4-4.4-69.6-7.7V310.2c23.2,2.2,46.4,4.4,69.6,5.5Zm103.8,2.3q-34.8,1.65-69.6,0V204.2h69.6Zm102.6-10c-23.2,3.3-46.4,6.6-69.6,7.7V243.9c23.2,0,46.4-1.1,69.6-2.2Z" style="fill:#eb5e5e"/><path d="M177.9,78.3c96.1,0,173.3,14.4,173.3,30.9s-77.3,30.9-173.3,30.9S2.4,125.8,2.4,109.2,81.9,78.3,177.9,78.3Z" style="fill:#d35455"/><path d="M481.6,293.6a197.51,197.51,0,0,0,88.3,21c25.4,0,54.1-4.4,54.1-21,0-17.7-26.5-26.5-55.2-30.9-42-6.6-100.5-18.8-100.5-80.6,0-62.9,56.3-79.5,110.4-79.5,49.7,0,82.8,14.4,101.6,25.4l-18.8,51.9c-15.5-9.9-46.4-21-82.8-21-25.4,0-48.6,5.5-48.6,21,0,19.9,32,21,49.7,23.2,74,12.1,106,43.1,106,91.6,0,62.9-66.2,75.1-115.9,75.1-45.3,0-81.7-11-107.1-25.4C462.8,345.5,481.6,293.6,481.6,293.6ZM939.7,493.4H877.9v-127c-12.1,5.5-27.6,6.6-43.1,6.6-72.9,0-128.1-40.9-128.1-131.4V234c0-87.2,51.9-131.4,128.1-131.4,21,0,70.7,3.3,104.9,23.2V493.4Zm-170-251.7c0,61.8,28.7,75.1,69.6,75.1,18.8,0,32-3.3,38.6-7.7V166.6c-9.9-4.4-22.1-7.7-40.9-7.7-42,0-67.3,14.4-67.3,75.1v7.7ZM977.3,6.6h64V374.3h-64V6.6Z" style="fill:currentColor"/><path d="M1077.8,6.6h61.8V109.3c12.1-5.5,27.6-6.6,43.1-6.6,72.9,0,128.1,40.9,128.1,131.4v7.7c0,88.3-51.9,131.4-128.1,131.4-21,0-70.7-3.3-104.9-23.2Zm171,227.3c0-61.8-29.7-76.1-70.6-76.1-17.7,0-32,4.4-37.5,7.7V308c8.8,4.4,22.1,7.7,40.9,7.7,42,0,67.3-14.4,67.3-75.1ZM1377,6.6c21,0,37.5,15.5,37.5,35.3s-16.6,36.4-37.5,36.4c-19.9,0-37.5-16.6-37.5-36.4S1356,6.6,1377,6.6Zm-31,109.3h61.8V373.1H1346V115.9Z" style="fill:#eb5e5e"/></svg></a>
+      <a href="https://github.com/benlovely/Ostraboard"><svg class="ico-inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><span class="sep">&middot;</span>
+      <a href="https://github.com/benlovely/Ostraboard/blob/main/LICENSE">MIT</a><span class="sep">&middot;</span>
+      <a href="mailto:benlovely@gmail.com">Ben Lovely</a>
     </span>
     <!-- languages:switcher -->
   </div>
@@ -243,7 +244,7 @@
 
 <script>
   (function () {
-    var REPO = 'sql-bi/SQLBI-Whiteboard';
+    var REPO = 'benlovely/Ostraboard';
     // A language page sits one folder down and says so here (scripts/build-site-languages.ps1).
     var ROOT = document.documentElement.getAttribute('data-root') || '';
 
@@ -355,7 +356,7 @@
   // once, and remembers a choice made in the footer. It never redirects: the English page
   // stays where a link or a search result points.
   (function () {
-    var KEY = 'sqlbi-site-language';
+    var KEY = 'ostraboard-site-language';
     function remember(code) { try { localStorage.setItem(KEY, code); } catch (e) {} }
     var links = document.querySelectorAll('[data-site-language]');
     for (var i = 0; i < links.length; i++) {

@@ -5,8 +5,8 @@ entered, so the next submission repeats it rather than reinventing it, and so
 the eventual pipeline automation has something exact to reproduce.
 
 The pipeline and `scripts/build-installer.ps1` produce
-`SQLBI.Whiteboard.<version>.x64.msix`. Identity version is `VersionPrefix.0`
-(so 0.9.2 becomes `0.9.2.0`). The Store re-signs the package.
+`Ostraboard.<version>.x64.msix`. Identity version is `VersionPrefix.0`
+(so 2.1.2 becomes `2.1.2.0`). The Store re-signs the package.
 
 ## Package identity
 
@@ -17,12 +17,12 @@ submittable without extra arguments.
 
 | Field | Value | Set where |
 |---|---|---|
-| `Package/Identity/Name` | `17351SQLBICorp.SQLBIWhiteboard` | `build-msix.ps1` default |
-| `Package/Identity/Publisher` | `CN=922444FE-B5BD-491C-A501-DD2EC37191C8` | `build-msix.ps1` default |
+| `Package/Identity/Name` | `BenLovely.Ostraboard` | `build-msix.ps1` default |
+| `Package/Identity/Publisher` | `CN=ECC9B043-31C9-42C3-9ECB-8BAD3B762E4F` | `build-msix.ps1` default |
 | `Package/Properties/PublisherDisplayName` | `Ben Lovely` | `AppxManifest.xml` |
-| Package family name (PFN) | `17351SQLBICorp.SQLBIWhiteboard_x5fb4jp2zkb6m` | derived, never written |
-| Package SID | `S-1-15-2-1890532371-2375246573-3128893498-3639117771-3030907503-1416850920-4129476770` | derived, never written |
-| Store ID | `9NN5N0L2TMTF` | Partner Center only |
+| Package family name (PFN) | `BenLovely.Ostraboard_yxa049b6st892` | derived, never written |
+| Package SID | `S-1-15-2-2599293530-66811248-4170939439-732512103-712034604-2663808697-836549995` | derived, never written |
+| Store ID | Partner Center **Product ID** for this reservation (not `9NN5N0L2TMTF`) | Partner Center only |
 
 None of this is secret. Identity, PFN, and SID ship inside every copy of the
 package and are readable with `Get-AppxPackage` on any machine that installs
@@ -64,9 +64,16 @@ dependable way to read it is to let the CLI resolve it - run `msstore
 reconfigure` without `--sellerId`, which retrieves it from the enrollment
 accounts API, then `msstore info` to print what it stored.
 
-The `17351` in the package identity name is **not** the Seller ID. Both are
-numbers Microsoft assigned to this account and it is tempting to read one as
-the other, but they do not match and neither can be derived from the other.
+The publisher `CN=<GUID>` is **not** the Seller ID. The Seller ID is a plain
+`Int32` Microsoft assigned to the Partner Center account; the GUID is the
+Windows publisher identity. They do not match and neither can be derived from
+the other.
+
+The former SQLBI reservation (`17351SQLBICorp.SQLBIWhiteboard`, publisher
+`CN=922444FE-…`, Store ID `9NN5N0L2TMTF`) is a different app. Uploading an
+Ostraboard package there, or leaving that Store ID in the pipeline, produces
+exactly the Name / Publisher / PFN mismatch Partner Center reports as three
+errors.
 
 Give the pipeline the number explicitly even though the argument is optional.
 When auto-retrieval fails the CLI falls through to an interactive prompt, which
@@ -94,19 +101,36 @@ Done once for 0.9.2. Only the version-specific parts — packages, screenshots
 when the UI changes, and **What's new** from the second submission onwards —
 repeat.
 
-1. **Reserve the name** “Ostraboard” (Windows desktop). Done — the
-   identity above is the result. If it is ever re-reserved, update the defaults
-   in `scripts/build-msix.ps1`.
+1. **Reserve the name** “Ostraboard” (Windows desktop) on the **Ben Lovely**
+   Partner Center account. Done — the identity above is the result. If it is
+   ever re-reserved, update the defaults in `scripts/build-msix.ps1`. Paste the
+   new Product ID into this table and into `storeProductId` in
+   `.azure/pipelines/build-whiteboard.yaml`; do not reuse `9NN5N0L2TMTF`.
 2. **Age rating** questionnaire.
-3. **Privacy policy URL** (required). Use
-   `https://whiteboard.sqlbi.com/privacy.html`.
+3. **Privacy policy URL** (required). Use the public page
+   `site/privacy.html` after GitHub Pages is serving it (typically
+   `https://benlovely.github.io/Ostraboard/privacy.html`). Until that URL
+   loads in a private browser window, Partner Center will reject the listing.
+   Do not use the old SQLBI privacy URL.
 4. **Support contact** (email or https://www.sqlbi.com) and the product
    website `https://whiteboard.sqlbi.com`. Both live on the Properties page,
    not the listing page.
 5. **Category** — Productivity is the closest fit.
 6. **`runFullTrust` declaration** — required for this Win32 package. Partner
-   Center will ask why; answer that it is a full-trust desktop whiteboard that
-   uses Windows Graphics Capture and an Explorer thumbnail handler.
+   Center shows a **package acceptance validation warning** (not a pack
+   failure) on every architecture you upload. Do not remove the capability:
+   `EntryPoint="Windows.FullTrustApplication"` is invalid without it, and the
+   app uses Windows Graphics Capture plus an in-proc Explorer thumbnail
+   handler. In the submission, open the restricted-capability prompt and paste:
+
+   ```
+   Ostraboard is a full-trust Win32 (WPF) desktop whiteboard. It needs
+   runFullTrust because it is not a UWP/AppContainer app: it captures other
+   windows and displays with Windows.Graphics.Capture, hosts an Explorer
+   thumbnail handler COM server, and reads pen/stylus input at low latency
+   outside the sandbox. It does not run in the background, does not access
+   other apps' data, and does not require any other restricted capability.
+   ```
 7. **Screenshots** — at least one, 1366×768 or 1920×1080, of the real UI.
    Nothing in this repository can stand in: the site artwork is the wrong
    shape, and the launch card carries both the product title and a competitor's

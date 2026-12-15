@@ -423,7 +423,9 @@ either way (decision 13).
 
 `UseMSStoreCLI@0` installs the [Microsoft Store Developer CLI][msstore]; `msstore
 reconfigure` authenticates with the `SQLBI-StoreSubmission` group, and `msstore publish`
-uploads the package against Store product `9NN5N0L2TMTF`.
+uploads the package against `storeProductId` in the pipeline YAML. That value
+must be the Partner Center Product ID for `BenLovely.Ostraboard`. The former
+SQLBI listing `9NN5N0L2TMTF` rejects this identity.
 
 **`--uploadTimeout` is not optional.** Left unset, the CLI passes zero to the blob
 client's `Retry.NetworkTimeout`, so every upload attempt is cancelled the instant it

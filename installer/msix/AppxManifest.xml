@@ -19,7 +19,7 @@
   -->
   <Identity
     Name="__PACKAGE_NAME__"
-    ProcessorArchitecture="x64"
+    ProcessorArchitecture="__ARCHITECTURE__"
     Publisher="__PUBLISHER__"
     Version="__VERSION__" />
 
@@ -65,7 +65,9 @@
             <uap:DisplayName>Ostraboard board</uap:DisplayName>
             <uap:Logo>Assets\DocumentLogo.png</uap:Logo>
             <uap:EditFlags OpenIsSafe="true" />
+            <!-- BEGIN_THUMBNAIL_HANDLER -->
             <desktop2:ThumbnailHandler Clsid="7F3C1A2E-8D64-4B0F-9A51-E2C6D8B04715" />
+            <!-- END_THUMBNAIL_HANDLER -->
           </uap3:FileTypeAssociation>
         </uap3:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
@@ -78,6 +80,7 @@
             <uap:EditFlags OpenIsSafe="true" />
           </uap3:FileTypeAssociation>
         </uap3:Extension>
+        <!-- BEGIN_THUMBNAIL_COM -->
         <com:Extension Category="windows.comServer">
           <com:ComServer>
             <com:SurrogateServer DisplayName="Ostraboard thumbnail">
@@ -88,6 +91,7 @@
             </com:SurrogateServer>
           </com:ComServer>
         </com:Extension>
+        <!-- END_THUMBNAIL_COM -->
       </Extensions>
     </Application>
   </Applications>

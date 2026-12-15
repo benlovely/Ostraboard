@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whiteboard.sqlbi.com/sitemap.xml
+Sitemap: https://benlovely.github.io/Ostraboard/sitemap.xml

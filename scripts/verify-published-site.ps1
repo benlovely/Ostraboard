@@ -7,7 +7,7 @@
     and still leave the site serving the previous one. That happened to 1.0.0: the
     release-triggered run waited for the release to appear, wrote the correct manifests,
     uploaded them, and deployed them, and every step and the deployment itself were
-    green - while whiteboard.sqlbi.com kept offering 0.9.5 until the workflow was re-run
+    green - while the published site kept offering 0.9.5 until the workflow was re-run
     by hand. Nothing upstream reports that, and the only symptom is a download page
     quietly a version behind.
 

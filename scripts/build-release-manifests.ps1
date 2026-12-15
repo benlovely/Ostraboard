@@ -16,7 +16,7 @@
     releases made before this script existed, rather than only releases made after it.
 
     They are written into site/ and deployed with the rest of the page, so they are served
-    same-origin from whiteboard.sqlbi.com. That matters: github.com release-asset URLs send
+    same-origin from GitHub Pages. That matters: github.com release-asset URLs send
     no Access-Control-Allow-Origin header, so a browser cannot fetch a manifest published
     as a release asset. api.github.com does allow it, which is why the page's fallback
     still works.
@@ -43,7 +43,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Repository = 'sql-bi/SQLBI-Whiteboard',
+    [string] $Repository = 'benlovely/Ostraboard',
     [string] $OutputFolder = (Join-Path $PSScriptRoot '..' 'site'),
     [string] $Token,
     [string] $ExpectTag

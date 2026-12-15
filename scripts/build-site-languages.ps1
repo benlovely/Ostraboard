@@ -38,7 +38,7 @@ param(
     [ValidateSet('Build', 'Extract', 'Check')]
     [string]$Mode = 'Build',
     [string]$Folder = 'site',
-    [string]$BaseUrl = 'https://whiteboard.sqlbi.com'
+    [string]$BaseUrl = 'https://benlovely.github.io/Ostraboard'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -207,7 +207,7 @@ foreach ($language in $languages) {
         $(if ($problems) { "; " + ($problems -join ', ') } else { '' })
 
     $html = $html -replace '<html lang="en"', "<html lang=""$($language.Code)"" data-root=""../"""
-    $html = $html.Replace('content="https://whiteboard.sqlbi.com/"', "content=""$(Get-PageUrl $language)""")
+    $html = $html.Replace('content="https://benlovely.github.io/Ostraboard/"', "content=""$(Get-PageUrl $language)""")
     $html = [regex]::Replace($html, '(<[^>]*\sdata-i18n-note\b[^>]*?)\shidden', '$1')
     $html = Move-RelativeUrls $html
     $html = Set-Marker $html 'alternates' ("<link rel=""canonical"" href=""$(Get-PageUrl $language)"">`n" + (Get-Alternates $languages))
