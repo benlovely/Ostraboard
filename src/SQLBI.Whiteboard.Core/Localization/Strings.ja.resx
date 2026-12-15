@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -14,6 +14,25 @@
   </resheader>
   <data name="About_Close" xml:space="preserve">
     <value>閉じる</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© 2026 Ben Lovely</value>
+  </data>
+  <data name="About_ForkCredit" xml:space="preserve">
+    <value>SQLBI Whiteboard（バージョン 1.8.0）からのフォークです。
+Copyright © 2026 SQLBI Corp.</value>
+  </data>
+  <data name="About_OstrakaCurrentName" xml:space="preserve">
+    <value>Ostraboard.</value>
+  </data>
+  <data name="About_OstrakaDefinition" xml:space="preserve">
+    <value>オストラカは、古代世界で日常のメモ、スケッチ、下書きのための安価な筆記面として使われた陶器の破片や平らな石です。</value>
+  </data>
+  <data name="About_OstrakaFormerName" xml:space="preserve">
+    <value>Ostraka - Whiteboard.</value>
+  </data>
+  <data name="About_ProductName" xml:space="preserve">
+    <value>Ostraboard</value>
   </data>
   <data name="About_License" xml:space="preserve">
     <value>MIT License</value>
@@ -892,6 +911,9 @@ github
   </data>
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>新しいバージョンを確認する</value>
+  </data>
+  <data name="Settings_CheckForUpdates_CheckNow" xml:space="preserve">
+    <value>Check now</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
     <value>重なり順
@@ -1827,6 +1849,37 @@ language</value>
   <data name="PowerPointImport_PicturesLabel" xml:space="preserve">
     <value>画像</value>
   </data>
+  <data name="Settings_ShowLaserButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
+    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
+    <value>laser
+pointer
+toolbar
+spotlight
+present</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Summary" xml:space="preserve">
+    <value>Keep the laser pointer on the toolbar</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Title" xml:space="preserve">
+    <value>Show laser pointer</value>
+  </data>
+  <data name="Chrome_Shortcuts" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="Chrome_ShortcutsTooltip" xml:space="preserve">
+    <value>キーボードとジェスチャーの一覧</value>
+  </data>
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
   <data name="Chrome_About" xml:space="preserve">
     <value>バージョン情報</value>
   </data>
@@ -1865,6 +1918,9 @@ language</value>
   </data>
   <data name="Chrome_ClearStrokes" xml:space="preserve">
     <value>ストロークを消去</value>
+  </data>
+  <data name="Chrome_ClearCanvas" xml:space="preserve">
+    <value>キャンバスをクリア</value>
   </data>
   <data name="Chrome_TextTooltip" xml:space="preserve">
     <value>ボードをクリックしてラベルを入力します</value>
@@ -2034,6 +2090,9 @@ language</value>
   <data name="Chrome_ClearStrokesTooltip" xml:space="preserve">
     <value>ボードからすべてのインク ストロークを削除します</value>
   </data>
+  <data name="Chrome_ClearCanvasTooltip" xml:space="preserve">
+    <value>フレーム以外のボード上のすべてを削除します</value>
+  </data>
   <data name="Chrome_RoundedRectangle" xml:space="preserve">
     <value>角丸</value>
   </data>
@@ -2114,6 +2173,15 @@ language</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
     <value>Ostraboard {0} が利用可能です。</value>
+  </data>
+  <data name="Updates_DownloadPrompt" xml:space="preserve">
+    <value>Ostraboard {0} is available. Download it now?</value>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Check your internet connection and try again.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

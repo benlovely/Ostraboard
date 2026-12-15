@@ -2,7 +2,7 @@
 # Placeholder for a future winget submission. Set InstallerUrl and InstallerSha256 when
 # installers are published.
 PackageIdentifier: BenLovely.Ostraboard
-PackageVersion: 2.1.1
+PackageVersion: 2.1.2
 MinimumOSVersion: 10.0.19041.0
 InstallerType: wix
 InstallModes:

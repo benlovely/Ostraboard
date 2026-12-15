@@ -95,15 +95,15 @@ internal static class PreferencesSmokeTests
 
             var search = Descendants(window).OfType<TextBox>()
                 .Single(textBox => AutomationProperties.GetName(textBox) == "Найти настройку");
-            foreach (var query in new[] { "стёрка", "стерка", "eraser" })
+            foreach (var query in new[] { "сетк", "сетка", "grid" })
             {
                 search.Text = query;
                 var displayed = Descendants(window).OfType<TextBlock>()
                     .Select(text => new TextRange(text.ContentStart, text.ContentEnd).Text)
                     .Where(text => !string.IsNullOrWhiteSpace(text))
                     .ToArray();
-                Assert(displayed.Contains("Всегда показывать ластик"),
-                    $"Preferences should find the eraser setting for {query}. Visible text: {string.Join(" | ", displayed)}");
+                Assert(displayed.Contains("Фоновая сетка"),
+                    $"Preferences should find the grid setting for {query}. Visible text: {string.Join(" | ", displayed)}");
             }
 
             Assert(SettingsCatalog.MatchIndex("вперёд", "вперед") == 0,

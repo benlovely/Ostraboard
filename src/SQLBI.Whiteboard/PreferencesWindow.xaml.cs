@@ -30,6 +30,8 @@ public partial class PreferencesWindow : Window
     // the scroll position and the rows anyone had opened.
     private readonly List<Action> _layoutFollowers = [];
 
+    public Func<Task>? CheckForUpdatesNowAsync { get; set; }
+
     public PreferencesWindow(AppSettings settings, Action applied)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -301,6 +303,37 @@ public partial class PreferencesWindow : Window
             editor.Margin = new Thickness(16, 0, 0, 0);
             editor.VerticalAlignment = VerticalAlignment.Center;
             body.Children.Add(editor);
+        }
+
+        if (setting.Id == SettingsCatalog.Ids.CheckForUpdates &&
+            CheckForUpdatesNowAsync is not null &&
+            !StorePackage.IsStoreInstall)
+        {
+            body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var checkNow = new Button
+            {
+                Content = UiStrings.Get("Settings_CheckForUpdates_CheckNow"),
+                Margin = new Thickness(0, 10, 0, 0),
+                Padding = new Thickness(12, 4, 12, 4),
+                MinWidth = 120,
+                MinHeight = 32,
+                HorizontalAlignment = HorizontalAlignment.Left,
+            };
+            checkNow.Click += async (_, _) =>
+            {
+                checkNow.IsEnabled = false;
+                try
+                {
+                    await CheckForUpdatesNowAsync();
+                }
+                finally
+                {
+                    checkNow.IsEnabled = true;
+                }
+            };
+            Grid.SetRow(checkNow, body.RowDefinitions.Count - 1);
+            Grid.SetColumnSpan(checkNow, 2);
+            body.Children.Add(checkNow);
         }
 
         return new Border

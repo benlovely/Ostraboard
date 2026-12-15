@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -14,6 +14,25 @@
   </resheader>
   <data name="About_Close" xml:space="preserve">
     <value>关闭</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© 2026 Ben Lovely</value>
+  </data>
+  <data name="About_ForkCredit" xml:space="preserve">
+    <value>派生自 SQLBI Whiteboard（版本 1.8.0）。
+Copyright © 2026 SQLBI Corp.</value>
+  </data>
+  <data name="About_OstrakaCurrentName" xml:space="preserve">
+    <value>Ostraboard.</value>
+  </data>
+  <data name="About_OstrakaDefinition" xml:space="preserve">
+    <value>陶片（ostraka）是古代用作日常笔记、草图和草稿廉价书写面的陶器碎片或扁平石块。</value>
+  </data>
+  <data name="About_OstrakaFormerName" xml:space="preserve">
+    <value>Ostraka - Whiteboard.</value>
+  </data>
+  <data name="About_ProductName" xml:space="preserve">
+    <value>Ostraboard</value>
   </data>
   <data name="About_License" xml:space="preserve">
     <value>MIT License</value>
@@ -894,6 +913,9 @@ github
   </data>
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>检查新版本</value>
+  </data>
+  <data name="Settings_CheckForUpdates_CheckNow" xml:space="preserve">
+    <value>Check now</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
     <value>层次
@@ -1855,6 +1877,37 @@ pip</value>
   <data name="PowerPointImport_PicturesLabel" xml:space="preserve">
     <value>图片</value>
   </data>
+  <data name="Settings_ShowLaserButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
+    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
+    <value>laser
+pointer
+toolbar
+spotlight
+present</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Summary" xml:space="preserve">
+    <value>Keep the laser pointer on the toolbar</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Title" xml:space="preserve">
+    <value>Show laser pointer</value>
+  </data>
+  <data name="Chrome_Shortcuts" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="Chrome_ShortcutsTooltip" xml:space="preserve">
+    <value>键盘与手势参考</value>
+  </data>
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
   <data name="Chrome_About" xml:space="preserve">
     <value>关于</value>
   </data>
@@ -1893,6 +1946,9 @@ pip</value>
   </data>
   <data name="Chrome_ClearStrokes" xml:space="preserve">
     <value>清除笔划</value>
+  </data>
+  <data name="Chrome_ClearCanvas" xml:space="preserve">
+    <value>清空画布</value>
   </data>
   <data name="Chrome_TextTooltip" xml:space="preserve">
     <value>在白板上单击以键入标签</value>
@@ -2062,6 +2118,9 @@ pip</value>
   <data name="Chrome_ClearStrokesTooltip" xml:space="preserve">
     <value>从白板上删除所有墨迹笔划</value>
   </data>
+  <data name="Chrome_ClearCanvasTooltip" xml:space="preserve">
+    <value>移除白板上除框架以外的所有内容</value>
+  </data>
   <data name="Chrome_RoundedRectangle" xml:space="preserve">
     <value>圆角</value>
   </data>
@@ -2142,6 +2201,15 @@ pip</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
     <value>Ostraboard {0} 现已推出。</value>
+  </data>
+  <data name="Updates_DownloadPrompt" xml:space="preserve">
+    <value>Ostraboard {0} is available. Download it now?</value>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Check your internet connection and try again.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

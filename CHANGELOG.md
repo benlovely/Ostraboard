@@ -7,6 +7,13 @@ remain on [GitHub Releases](https://github.com/sql-bi/SQLBI-Whiteboard/releases)
 **Adding an entry.** One `## <version> - <date>` heading, then one `###` heading per thing a
 person would notice. The heading shape is parsed by `scripts/release-notes.ps1`.
 
+## 2.1.2 - 14 December 2026
+
+### Edit menu
+**Clear canvas** sits beside **Clear strokes** on the Edit strip. It removes everything on
+the board except frames—the same as Ctrl+A then Delete—and uses the eraser icon. Letter **A**
+while the Edit strip is open.
+
 ## 2.1.1 - 13 December 2026
 
 ### Branding and version

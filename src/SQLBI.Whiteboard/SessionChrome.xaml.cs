@@ -24,6 +24,7 @@ public enum SessionCommand
     Copy,
     Paste,
     ClearStrokes,
+    ClearCanvas,
     FullScreen,
     CanvasOnly,
     ToggleGrid,
@@ -39,6 +40,7 @@ public enum SessionCommand
     DisconnectLiveView,
     ReconnectLiveView,
     Preferences,
+    Shortcuts,
     About,
     InsertText,
     ToggleInsertPalette,
@@ -53,6 +55,7 @@ public partial class SessionChrome : UserControl
         InitializeComponent();
         SetEditEnabled(canUndo: false, canRedo: false);
         SetClearStrokesEnabled(hasStrokes: false);
+        SetClearCanvasEnabled(hasContent: false);
         SetLiveViewCommands(selected: false, hasTarget: false, frozen: false);
         SetZOrderEnabled(canBringToFront: false, canSendToBack: false);
     }
@@ -118,6 +121,16 @@ public partial class SessionChrome : UserControl
         }
 
         ClearStrokesButton.IsEnabled = hasStrokes;
+    }
+
+    public void SetClearCanvasEnabled(bool hasContent)
+    {
+        if (ClearCanvasButton is null)
+        {
+            return;
+        }
+
+        ClearCanvasButton.IsEnabled = hasContent;
     }
 
     /// <summary>
@@ -507,6 +520,7 @@ public partial class SessionChrome : UserControl
             'C' when EditRow.Visibility == Visibility.Visible => SessionCommand.Copy,
             'V' when EditRow.Visibility == Visibility.Visible => SessionCommand.Paste,
             'S' when EditRow.Visibility == Visibility.Visible => SessionCommand.ClearStrokes,
+            'A' when EditRow.Visibility == Visibility.Visible => SessionCommand.ClearCanvas,
             'F' when ViewRow.Visibility == Visibility.Visible => SessionCommand.FullScreen,
             'C' when ViewRow.Visibility == Visibility.Visible => SessionCommand.CanvasOnly,
             'G' when ViewRow.Visibility == Visibility.Visible => SessionCommand.ToggleGrid,
@@ -527,6 +541,7 @@ public partial class SessionChrome : UserControl
             'T' when InsertRow.Visibility == Visibility.Visible => SessionCommand.InsertText,
             'P' when InsertRow.Visibility == Visibility.Visible => SessionCommand.ToggleInsertPalette,
             'P' when HelpRow.Visibility == Visibility.Visible => SessionCommand.Preferences,
+            'S' when HelpRow.Visibility == Visibility.Visible => SessionCommand.Shortcuts,
             'A' when HelpRow.Visibility == Visibility.Visible => SessionCommand.About,
             _ => null,
         };

@@ -1,0 +1,55 @@
+<Window x:Class="SQLBI.Whiteboard.ReadOnlyTextWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SQLBI.Whiteboard.Localization"
+        MinWidth="520"
+        MinHeight="360"
+        Width="760"
+        Height="560"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{DynamicResource ToolbarBackgroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Margin="28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBox x:Name="BodyBox"
+                 Grid.Row="0"
+                 IsReadOnly="True"
+                 IsReadOnlyCaretVisible="False"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 FontFamily="Segoe UI"
+                 FontSize="13"
+                 Foreground="#FF1F2937"
+                 Background="#FFF9FAFB"
+                 BorderBrush="#FFD1D5DB"
+                 BorderThickness="1"
+                 Padding="10" />
+        <RichTextBox x:Name="BodyRich"
+                     Grid.Row="0"
+                     Visibility="Collapsed"
+                     IsReadOnly="True"
+                     IsDocumentEnabled="False"
+                     VerticalScrollBarVisibility="Auto"
+                     HorizontalScrollBarVisibility="Auto"
+                     Background="#FFF9FAFB"
+                     BorderBrush="#FFD1D5DB"
+                     BorderThickness="1"
+                     Padding="10" />
+        <Button Grid.Row="1"
+                MinWidth="88"
+                MinHeight="32"
+                Padding="12,4"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Left"
+                IsCancel="True"
+                Click="CloseButton_Click"
+                Content="{loc:Text About_Close}" />
+    </Grid>
+</Window>

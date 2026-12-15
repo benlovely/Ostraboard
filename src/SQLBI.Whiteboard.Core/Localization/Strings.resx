@@ -20,14 +20,21 @@
     <value>© 2026 Ben Lovely</value>
   </data>
   <data name="About_ForkCredit" xml:space="preserve">
-    <value>Forked from SQLBI Whiteboard (version 1.8.0).&#10;Copyright (c) 2026 SQLBI Corp.</value>
+    <value>Forked from SQLBI Whiteboard (version 1.8.0).&#10;Copyright © 2026 SQLBI Corp.</value>
   </data>
   <data name="About_License" xml:space="preserve">
-    <value>MIT License
-    </value>
+    <value>MIT License</value>
   </data>
   <data name="About_OstrakaDefinition" xml:space="preserve">
     <value>Ostraka are broken pieces of pottery or flat stones used in the ancient world as an inexpensive writing surface for everyday notes, sketches, and rough drafts.</value>
+  </data>
+  <data name="About_OstrakaFormerName" xml:space="preserve">
+    <value>Ostraka - Whiteboard.</value>
+    <comment>Former product name shown on the About window before the current name.</comment>
+  </data>
+  <data name="About_OstrakaCurrentName" xml:space="preserve">
+    <value>Ostraboard.</value>
+    <comment>Current product name, shown in italic on the About window after the former name.</comment>
   </data>
   <data name="About_ProductName" xml:space="preserve">
     <value>Ostraboard</value>
@@ -1103,6 +1110,10 @@
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>Check for new versions</value>
   </data>
+  <data name="Settings_CheckForUpdates_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+    <comment>Button on the Updates preferences row (verb).</comment>
+  </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
     <value>depth&#10;forward&#10;backward&#10;duplicate&#10;order&#10;z-order&#10;custom</value>
     <comment>Search terms for this setting in Preferences, one per line; they are matched, not displayed. Translate them and add common synonyms in your language.</comment>
@@ -2038,6 +2049,17 @@
     <value>Pictures</value>
     <comment>Heading of the choice of how slides become pictures (noun).</comment>
   </data>
+  <data name="Chrome_Shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+    <comment>Opens the keyboard and gesture reference. Button label in the Help command strip.</comment>
+  </data>
+  <data name="Chrome_ShortcutsTooltip" xml:space="preserve">
+    <value>Keyboard and gesture reference</value>
+  </data>
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>Shortcuts</value>
+    <comment>Title of the Help shortcuts window.</comment>
+  </data>
   <data name="Chrome_About" xml:space="preserve">
     <value>About</value>
     <comment>Opens the About window. Button label in the Help command strip. Short: shown on a narrow button.</comment>
@@ -2084,6 +2106,10 @@
   </data>
   <data name="Chrome_ClearStrokes" xml:space="preserve">
     <value>Clear strokes</value>
+    <comment>Verb. Button label in the Edit command strip. Short: shown on a narrow button.</comment>
+  </data>
+  <data name="Chrome_ClearCanvas" xml:space="preserve">
+    <value>Clear canvas</value>
     <comment>Verb. Button label in the Edit command strip. Short: shown on a narrow button.</comment>
   </data>
   <data name="Chrome_TextTooltip" xml:space="preserve">
@@ -2294,6 +2320,10 @@
   <data name="Chrome_ClearStrokesTooltip" xml:space="preserve">
     <value>Remove every ink stroke from the board</value>
   </data>
+  <data name="Chrome_ClearCanvasTooltip" xml:space="preserve">
+    <value>Remove everything on the board except frames</value>
+    <comment>Tooltip (verb); the keyboard shortcut is added after it. Same effect as Ctrl+A then Delete.</comment>
+  </data>
   <data name="Chrome_RoundedRectangle" xml:space="preserve">
     <value>Rounded</value>
     <comment>Rounded rectangle shape, shortened to Rounded (adjective). Button label in the Insert command strip. Short: shown on a narrow button.</comment>
@@ -2398,6 +2428,16 @@
   <data name="Updates_Available" xml:space="preserve">
     <value>Ostraboard {0} is available.</value>
     <comment>{0} is the version number.</comment>
+  </data>
+  <data name="Updates_DownloadPrompt" xml:space="preserve">
+    <value>Ostraboard {0} is available. Download it now?</value>
+    <comment>{0} is the version number. Shown after Check now finds a newer release.</comment>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Check your internet connection and try again.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

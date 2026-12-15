@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -14,6 +14,25 @@
   </resheader>
   <data name="About_Close" xml:space="preserve">
     <value>닫기</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© 2026 Ben Lovely</value>
+  </data>
+  <data name="About_ForkCredit" xml:space="preserve">
+    <value>SQLBI Whiteboard(버전 1.8.0)에서 포크되었습니다.
+Copyright © 2026 SQLBI Corp.</value>
+  </data>
+  <data name="About_OstrakaCurrentName" xml:space="preserve">
+    <value>Ostraboard.</value>
+  </data>
+  <data name="About_OstrakaDefinition" xml:space="preserve">
+    <value>오스트라카는 고대 세계에서 일상 메모, 스케치, 초안을 위한 값싼 필기 면으로 쓰인 도기 조각이나 납작한 돌입니다.</value>
+  </data>
+  <data name="About_OstrakaFormerName" xml:space="preserve">
+    <value>Ostraka - Whiteboard.</value>
+  </data>
+  <data name="About_ProductName" xml:space="preserve">
+    <value>Ostraboard</value>
   </data>
   <data name="About_License" xml:space="preserve">
     <value>MIT License</value>
@@ -911,6 +930,9 @@ release</value>
   </data>
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>새 버전 확인</value>
+  </data>
+  <data name="Settings_CheckForUpdates_CheckNow" xml:space="preserve">
+    <value>Check now</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
     <value>깊이
@@ -2036,6 +2058,37 @@ startup</value>
   <data name="PowerPointImport_PicturesLabel" xml:space="preserve">
     <value>그림</value>
   </data>
+  <data name="Settings_ShowLaserButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
+    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
+    <value>laser
+pointer
+toolbar
+spotlight
+present</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Summary" xml:space="preserve">
+    <value>Keep the laser pointer on the toolbar</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Title" xml:space="preserve">
+    <value>Show laser pointer</value>
+  </data>
+  <data name="Chrome_Shortcuts" xml:space="preserve">
+    <value>바로 가기</value>
+  </data>
+  <data name="Chrome_ShortcutsTooltip" xml:space="preserve">
+    <value>키보드 및 제스처 참조</value>
+  </data>
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>바로 가기</value>
+  </data>
   <data name="Chrome_About" xml:space="preserve">
     <value>정보</value>
   </data>
@@ -2074,6 +2127,9 @@ startup</value>
   </data>
   <data name="Chrome_ClearStrokes" xml:space="preserve">
     <value>획 지우기</value>
+  </data>
+  <data name="Chrome_ClearCanvas" xml:space="preserve">
+    <value>캔버스 지우기</value>
   </data>
   <data name="Chrome_TextTooltip" xml:space="preserve">
     <value>보드를 클릭하여 레이블 입력</value>
@@ -2243,6 +2299,9 @@ startup</value>
   <data name="Chrome_ClearStrokesTooltip" xml:space="preserve">
     <value>보드에서 모든 잉크 획 제거</value>
   </data>
+  <data name="Chrome_ClearCanvasTooltip" xml:space="preserve">
+    <value>프레임을 제외한 보드의 모든 항목을 제거합니다</value>
+  </data>
   <data name="Chrome_RoundedRectangle" xml:space="preserve">
     <value>둥근 사각형</value>
   </data>
@@ -2323,6 +2382,15 @@ startup</value>
   </data>
   <data name="Updates_Available" xml:space="preserve">
     <value>Ostraboard {0}을(를) 사용할 수 있습니다.</value>
+  </data>
+  <data name="Updates_DownloadPrompt" xml:space="preserve">
+    <value>Ostraboard {0} is available. Download it now?</value>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Check your internet connection and try again.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

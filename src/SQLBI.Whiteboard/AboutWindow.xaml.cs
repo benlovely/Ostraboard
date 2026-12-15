@@ -35,4 +35,13 @@ public partial class AboutWindow : Window
         e.Handled = true;
     }
 
+    private void LicenseLink_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new ReadOnlyTextWindow(
+            UiStrings.Get("About_License"),
+            EmbeddedAssets.ReadUtf8Text("License.txt"));
+        dialog.Owner = this;
+        dialog.ShowDialog();
+        e.Handled = true;
+    }
 }

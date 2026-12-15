@@ -244,6 +244,24 @@
                                            Text="S" />
                             </StackPanel>
                         </Button>
+                        <Button x:Name="ClearCanvasButton"
+                                Style="{StaticResource SessionCommandButton}"
+                                ToolTip="{loc:Text Chrome_ClearCanvasTooltip, Shortcut=A}"
+                                Tag="ClearCanvas"
+                                Click="Command_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Path Width="18"
+                                      Height="18"
+                                      Stretch="Uniform"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      Data="{StaticResource EraserGeometry}" />
+                                <TextBlock Margin="0,4,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{loc:Text Chrome_ClearCanvas}" />
+                                <TextBlock Style="{StaticResource SessionShortcutHint}"
+                                           Text="A" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                     <StackPanel x:Name="ViewRow"
                                 Orientation="Horizontal"
@@ -757,6 +775,25 @@
                                 <TextBlock Margin="0,4,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{loc:Text Chrome_Preferences}" />
+                                <TextBlock Style="{StaticResource SessionShortcutHint}"
+                                           Text="P" />
+                            </StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource SessionCommandButton}"
+                                ToolTip="{loc:Text Chrome_ShortcutsTooltip}"
+                                Tag="Shortcuts"
+                                Click="Command_Click">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Path Width="18"
+                                      Height="18"
+                                      Stretch="Uniform"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      Data="{StaticResource DocumentGeometry}" />
+                                <TextBlock Margin="0,4,0,0"
+                                           HorizontalAlignment="Center"
+                                           Text="{loc:Text Chrome_Shortcuts}" />
+                                <TextBlock Style="{StaticResource SessionShortcutHint}"
+                                           Text="S" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource SessionCommandButton}"
@@ -772,6 +809,8 @@
                                 <TextBlock Margin="0,4,0,0"
                                            HorizontalAlignment="Center"
                                            Text="{loc:Text Chrome_About}" />
+                                <TextBlock Style="{StaticResource SessionShortcutHint}"
+                                           Text="A" />
                             </StackPanel>
                         </Button>
                     </StackPanel>

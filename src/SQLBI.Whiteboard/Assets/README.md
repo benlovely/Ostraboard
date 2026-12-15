@@ -26,3 +26,17 @@ dotnet run --project tools/AssetGenerator/AssetGenerator.csproj -c Release -- <r
 `Ostraboard.svg` is derived from Microsoft Fluent UI System Icons'
 `whiteboard_24_filled` glyph. The toolbar uses glyphs from the same set.
 See `FluentSystemIcons-LICENSE.txt`.
+
+## Shortcuts reference (Help → Shortcuts)
+
+`Shortcuts.rtf` is the English template (table layout and formatting). Localized copies are
+`Shortcuts.<culture>.rtf`, generated from `tools/ShortcutsRtf/maps.ps1` via:
+
+```powershell
+pwsh ./scripts/sync-shortcuts-rtf.ps1
+```
+
+Run that after changing the English RTF or the translation maps, then rebuild. Localized
+files ship in the same culture folders as the interface `.resx` satellites (`es`, `de`, …).
+The generator writes non-ASCII letters as RTF `\uN?` escapes so Word and the in-app viewer
+show ö, ß, á, and CJK correctly under the template's `\ansi` header.

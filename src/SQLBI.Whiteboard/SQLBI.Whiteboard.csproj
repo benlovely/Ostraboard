@@ -18,6 +18,10 @@
     <ApplicationIcon>Assets\Ostraboard.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Help → Shortcuts: edit Assets/Shortcuts.rtf, run scripts/sync-shortcuts-rtf.ps1, rebuild.
+         Localized files embed into culture satellites (Shortcuts.es.rtf → es/Ostraboard.resources.dll). -->
+    <EmbeddedResource Include="Assets\Shortcuts*.rtf" />
+    <EmbeddedResource Include="..\..\LICENSE" Link="Assets\License.txt" />
     <Resource Include="Assets\Ostraboard.ico" />
     <Resource Include="Assets\Ostraboard.png" />
     <!-- Copied beside the executable so the installer can register it for .wboard files. -->

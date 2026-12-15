@@ -386,7 +386,6 @@ public partial class MainWindow : Window
     private readonly PromptBulletGenerator _promptBulletGenerator = new();
     private readonly DispatcherTimer _textHighlightTimer;
     private CancellationTokenSource? _textAnalysisCancellation;
-    private bool _formattingRequestOpen;
     private enum SessionChromeMode
     {
         Windowed,
@@ -789,6 +788,7 @@ public partial class MainWindow : Window
 
         SessionBar.SetFramesChecked(_document.ShowFrames);
         SessionBar.SetClearStrokesEnabled(_document.Objects.Any(item => item is InkStrokeObject));
+        SessionBar.SetClearCanvasEnabled(_document.AllSelectable().Count > 0);
         PublishSelection();
         SceneSurface.InvalidateVisual();
         UpdateLiveViewActionOverlay();
@@ -1911,7 +1911,11 @@ public partial class MainWindow : Window
                     BeginLabelEdit(label, isNew: false);
                     break;
                 default:
-                    FrameContentAt(screen);
+                    if (_document.HitTestTopContainer(_camera.ScreenToWorld(screen), _camera.Zoom) is not null)
+                    {
+                        FrameContentAt(screen);
+                    }
+
                     break;
             }
 
@@ -4582,6 +4586,22 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
+    /// Everything Ctrl+A would select, removed in one delete step. Frames stay.
+    /// </summary>
+    private void ClearCanvas()
+    {
+        if (_textEditBefore is not null ||
+            _labelEditBefore is not null ||
+            _shapeEditBefore is not null)
+        {
+            return;
+        }
+
+        SelectAllBoardContent();
+        DeleteSelection();
+    }
+
+    /// <summary>
     /// A copy of the selection, 24 screen pixels down and to the right of it and
     /// above everything on the board, which becomes the selection: pressing the
     /// shortcut again therefore lays the next copy 24 pixels further on. The
@@ -5662,135 +5682,6 @@ public partial class MainWindow : Window
         cancellation.Dispose();
     }
 
-    /// <summary>
-    /// The one answer F6 gives a language with no formatter, shared by both
-    /// entry points. A language that is only colored offers its voting issue;
-    /// the rest fall through to their own formatter, so invalid DAX stays a
-    /// format that did nothing rather than a prompt.
-    /// </summary>
-    private bool OfferFormattingRequest(ITextLanguageService language)
-    {
-        if (language.FormattingRequestUri is not { } requestUri)
-        {
-            return false;
-        }
-
-        if (_formattingRequestOpen)
-        {
-            return true;
-        }
-
-        _formattingRequestOpen = true;
-        try
-        {
-            new FormattingRequestWindow(language.DisplayName, requestUri) { Owner = this }.ShowDialog();
-        }
-        finally
-        {
-            _formattingRequestOpen = false;
-        }
-
-        if (_textEditBefore is not null)
-        {
-            TextEditor.Focus();
-            Keyboard.Focus(TextEditor);
-        }
-        else
-        {
-            InkSurface.Focus();
-        }
-
-        return true;
-    }
-
-    private void FormatTextEdit()
-    {
-        if (_textEditBefore is null)
-        {
-            return;
-        }
-
-        ITextLanguageService language = TextLanguageRegistry.Resolve(_textEditLanguageId);
-        if (OfferFormattingRequest(language))
-        {
-            return;
-        }
-
-        int editColumns = TextContainerVisual.ColumnsFor(
-            _textEditBounds.Width,
-            _textEditBefore.VisualScale,
-            _textEditLanguageId,
-            VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip);
-        if (!language.CanFormat ||
-            !language.TryFormat(TextEditor.Text, editColumns, out string formatted) ||
-            string.Equals(TextEditor.Text, formatted, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        int caretOffset = TextEditor.CaretOffset;
-        using (TextEditor.Document.RunUpdate())
-        {
-            TextEditor.Document.Replace(0, TextEditor.Document.TextLength, formatted);
-        }
-
-        TextEditor.CaretOffset = Math.Min(caretOffset, formatted.Length);
-        EnsureTextEditFits();
-        UpdateTextEditorOverlay();
-        UpdateTextEditHistoryMenuState();
-        _textHighlightTimer.Stop();
-        RequestTextEditorAnalysis();
-    }
-
-    private void FormatSelectedText()
-    {
-        if (GetSelectedText() is not { } textObject)
-        {
-            return;
-        }
-
-        ITextLanguageService language = TextLanguageRegistry.Resolve(textObject.LanguageId);
-        if (OfferFormattingRequest(language))
-        {
-            return;
-        }
-
-        // Formatted to the columns the container shows, so the lines fit it:
-        // the container's width is the line width of the snippet.
-        int columns = TextContainerVisual.ColumnsFor(textObject, VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip);
-        if (!language.CanFormat ||
-            !language.TryFormat(textObject.Text, columns, out string formatted) ||
-            string.Equals(textObject.Text, formatted, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        double desiredHeight = TextContainerVisual.MeasureDesiredHeight(
-            formatted,
-            textObject.Bounds.Width,
-            textObject.VisualScale,
-            VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip,
-            language.Id);
-        RectD bounds = desiredHeight > textObject.Bounds.Height
-            ? textObject.Bounds.WithSize(textObject.Bounds.Width, desiredHeight)
-            : textObject.Bounds;
-        var after = textObject with
-        {
-            Text = formatted,
-            Bounds = bounds,
-        };
-        InkStrokeObject[] linkedBefore = _document.LinkedStrokes(textObject.Id).ToArray();
-        InkStrokeObject[] linkedAfter = textObject.Bounds == bounds
-            ? linkedBefore
-            : linkedBefore
-                .Select(stroke => stroke.TransformWithContainer(textObject.Bounds, bounds))
-                .ToArray();
-        _history.Execute(
-            new ReplaceObjectsCommand(
-                [textObject, .. linkedBefore],
-                [after, .. linkedAfter]),
-            _document);
-    }
 
     private void TextEditorLayer_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
@@ -8632,24 +8523,73 @@ public partial class MainWindow : Window
         _ = CheckForUpdatesAsync();
     }
 
-    private async Task CheckForUpdatesAsync()
-    {
-        if (StorePackage.IsStoreInstall || !_settings.CheckForUpdates)
-        {
-            return;
-        }
+    private Task CheckForUpdatesAsync() => RefreshKnownUpdateAsync(force: false);
 
-        OfferKnownUpdate();
-        if (_settings.LastUpdateCheckUtc is { } last &&
-            DateTimeOffset.UtcNow - last < TimeSpan.FromHours(24))
+    private async Task CheckForUpdatesNowFromPreferencesAsync()
+    {
+        if (StorePackage.IsStoreInstall)
         {
             return;
         }
 
         try
         {
+            await RefreshKnownUpdateAsync(force: true);
+            if (UpdateVersion.IsNewer(AppVersion.Informational, _settings.LatestKnownVersion))
+            {
+                if (MessageBox.Show(
+                        this,
+                        UiStrings.Format("Updates_DownloadPrompt", _settings.LatestKnownVersion!),
+                        AppBranding.ProductName,
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Information) == MessageBoxResult.Yes)
+                {
+                    OpenUpdateDownload();
+                }
+
+                return;
+            }
+
+            MessageBox.Show(
+                this,
+                UiStrings.Get("Updates_UpToDate"),
+                AppBranding.ProductName,
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception exception)
+        {
+            Debug.WriteLine("[Update] " + exception.Message);
+            MessageBox.Show(
+                this,
+                UiStrings.Get("Updates_CheckFailed"),
+                AppBranding.ProductName,
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+        }
+    }
+
+    private async Task RefreshKnownUpdateAsync(bool force)
+    {
+        if (StorePackage.IsStoreInstall || (!force && !_settings.CheckForUpdates))
+        {
+            return;
+        }
+
+        if (!force)
+        {
+            OfferKnownUpdate();
+            if (_settings.LastUpdateCheckUtc is { } last &&
+                DateTimeOffset.UtcNow - last < TimeSpan.FromHours(24))
+            {
+                return;
+            }
+        }
+
+        try
+        {
             var result = await UpdateCheckClient.CheckAsync(
-                _settings.UpdateCheckETag,
+                force ? null : _settings.UpdateCheckETag,
                 CancellationToken.None);
             if (result is null)
             {
@@ -8671,11 +8611,18 @@ public partial class MainWindow : Window
             }
 
             PersistSettings();
-            OfferKnownUpdate();
+            if (!force)
+            {
+                OfferKnownUpdate();
+            }
         }
         catch (Exception exception)
         {
             Debug.WriteLine("[Update] " + exception.Message);
+            if (force)
+            {
+                throw;
+            }
         }
     }
 
@@ -8787,8 +8734,16 @@ public partial class MainWindow : Window
         PersistSettings();
     }
 
-    private void PreferencesMenuItem_Click(object sender, RoutedEventArgs e) =>
-        ShowOwnedDialog(new PreferencesWindow(_settings, ApplyPreferences));
+    private void PreferencesMenuItem_Click(object sender, RoutedEventArgs e) => ShowPreferences();
+
+    private void ShowPreferences()
+    {
+        var window = new PreferencesWindow(_settings, ApplyPreferences)
+        {
+            CheckForUpdatesNowAsync = CheckForUpdatesNowFromPreferencesAsync,
+        };
+        ShowOwnedDialog(window);
+    }
 
     private void SessionChrome_CommandRequested(SessionCommand command)
     {
@@ -8829,6 +8784,9 @@ public partial class MainWindow : Window
                 break;
             case SessionCommand.ClearStrokes:
                 ClearStrokes();
+                break;
+            case SessionCommand.ClearCanvas:
+                ClearCanvas();
                 break;
             case SessionCommand.FullScreen:
                 SetChromeMode(
@@ -8888,6 +8846,9 @@ public partial class MainWindow : Window
             case SessionCommand.Preferences:
                 PreferencesMenuItem_Click(this, new RoutedEventArgs());
                 break;
+            case SessionCommand.Shortcuts:
+                ShowShortcuts();
+                break;
             case SessionCommand.About:
                 ShowAbout();
                 break;
@@ -8895,6 +8856,11 @@ public partial class MainWindow : Window
     }
 
     private void ShowAbout() => ShowOwnedDialog(new AboutWindow());
+
+    private void ShowShortcuts() =>
+        ShowOwnedDialog(new ReadOnlyTextWindow(
+            UiStrings.Get("Shortcuts_Title"),
+            EmbeddedAssets.ReadLocalizedRtf("Shortcuts")));
 
     /// <summary>
     /// A frame the size of what is on screen, inset so that its edge is under
@@ -11094,12 +11060,7 @@ public partial class MainWindow : Window
 
         if (_textEditBefore is not null)
         {
-            if (e.Key == Key.F6 && !e.IsRepeat)
-            {
-                FormatTextEdit();
-                e.Handled = true;
-            }
-            else if (shiftDown && e.Key == Key.F12)
+            if (shiftDown && e.Key == Key.F12)
             {
                 CommitTextEdit();
                 _ = SaveBoardAsync(saveAs: true);
@@ -11154,12 +11115,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (e.Key == Key.F6 && !e.IsRepeat)
-        {
-            FormatSelectedText();
-            e.Handled = true;
-        }
-        else if (e.Key == Key.F2 && SingleSelected<TextBoardObject>() is { } textObject)
+        if (e.Key == Key.F2 && SingleSelected<TextBoardObject>() is { } textObject)
         {
             BeginTextEdit(textObject);
             e.Handled = true;

@@ -13,7 +13,7 @@ How the project is developed and shipped is documented separately:
 [docs/release-management.md](docs/release-management.md) for the process, and
 [docs/decisions.md](docs/decisions.md) for the choices behind it.
 
-**Ostraboard 2.1.1** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
+**Ostraboard 2.1.2** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
 touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
 SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
 zoom control, a reworked text tool on the pen toolbar, revised toolbar layouts and defaults,
@@ -112,7 +112,7 @@ application serves both, and a tested binary can be promoted without being rebui
 Build all of them locally with:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.1.1
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.1.2
 ```
 
 Packaging is almost entirely CAB compression, so building every variant is slow. Pass
@@ -196,7 +196,6 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Left mouse | With Mouse drawing off, temporarily select/move/resize a container and return to the previous drawing tool on release. With it on, the current tool: ink, erase, select, pan, or the laser |
 | Ctrl + left mouse | Select/move/resize a container and return to the previous drawing tool — what the left button does on its own when Mouse drawing is off |
 | Double-click container | Center and fit the image, text, or LiveView to the canvas. With Mouse drawing on and an ink or eraser tool selected, hold Ctrl: two plain clicks are two strokes |
-| Double-click empty canvas | Center and fit all board content, or reset an empty board |
 | Pen eraser | Erase ink under the dashed circle. The upper side button erases too, because Windows reports it the same way as a pen turned round. The Eraser is always on the toolbar for pens without a reverse end |
 | Pen barrel | Hold for Laser, or hold before starting a stroke for Straight line, as assigned in Preferences. Releasing ends the action; a mid-stroke press cannot start Straight line |
 | One finger | Pan. With Finger drawing on, uses the current tool instead |
@@ -213,9 +212,8 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | View > Frame | Add a frame the size of the screen: a slide drawn on the board, selected by its edge or its tab, which Export takes as it is |
 | View > Show frames | Hide the frames and their titles, or show them again. Hidden frames are still slides for Export, and the choice is saved with the board. Letter H while the View strip is open |
 | Language chip | Choose a language, Prompt, or Markdown on a selected text container |
-| F6 | Format DAX, SQL, or KQL on the selected text container; DAX wraps to the container's columns. In F2, formats in place. On a language that is only highlighted, opens that language's issue on GitHub |
 | Drag right edge, or Shift + drag handle | Change a text container's width in columns and reflow it; the handle shows the count. A plain drag of the corner scales it |
-| Ctrl+Enter | Commit the F2 edit, including an F6 format done in that session, and return to display mode |
+| Ctrl+Enter | Commit the F2 edit and return to display mode |
 | Escape | Cancel the active text edit, clear the selection, put down an Insert tool, close the command strip, or leave full screen or canvas only |
 | Ctrl+S / Ctrl+O | Save / open a board |
 | File > Import | Add a PowerPoint deck, a Microsoft Whiteboard export, an image, or a `.wimport` recipe to the board. Letter I while the File strip is open |
@@ -224,6 +222,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Delete | Delete the selected container and its linked strokes |
 | Ctrl+A / Ctrl+Shift+A | Select the whole board, or all ink strokes |
 | Edit > Clear strokes | Remove every ink stroke on the board, including strokes linked to containers, as one step that Undo restores. Letter S while the Edit strip is open |
+| Edit > Clear canvas | Remove everything on the board except frames—the same as Ctrl+A then Delete. Letter A while the Edit strip is open |
 | Ctrl+D | Duplicate the selection 24 pixels down and to the right, and select the copy |
 | … on the property bar | Delete, Copy, Duplicate, and the four depth commands for whatever is selected |
 | Alt+L | Laser pointer |
@@ -240,6 +239,7 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | Ctrl at release (connector) | Bind the endpoint to the nearest point anywhere on the object's border, rather than to one of its eight binding points. **Anchors → Auto** on the property bar moves a bound end to the side facing the other end instead |
 | Help > Preferences | Searchable settings: interface language, mode, startup monitor, full screen at startup or when idle, no-pen warning, finger drawing, mouse drawing, pen button, snippet format order, area selection, background grid, laser trail, toolbar position and layout, Insert and Lasso on the toolbar, the Insert palette, after inserting an object, laser pointer and Pan on the toolbar, the LiveView source window shortcut, update checks. Each setting is one line; its chevron opens the reasoning behind it. Search marks what it matched, and marks the chevron when the match is in the text behind it |
 | View > Bring to front / Bring forward / Send backward / Send to back | Reorder the selection (and its linked strokes) as one block. Letters B, W, K, and S while the View strip is open, and the same four behind the property bar's … |
+| Help > Shortcuts | Keyboard, pen, mouse, and touch reference (same table as in this README) |
 | Help > About | Version, channel, license, the product site, and a download link when a newer release is known |
 | View > LiveView | Capture, freeze, disconnect, or reconnect a window or display. **Go to source window** is available when the captured window can be identified uniquely; **Ctrl+Alt+Shift+W**, or the keys chosen in Preferences, switches between that window and Whiteboard across virtual desktops and resumes the feed on return |
 | F11 | Fill the current monitor and hide title and tabs. Escape leaves it when a text container is not being edited. **Preferences → Startup → Go full screen when idle** does the same after 20 seconds without input in Whiteboard, even while another app has focus |

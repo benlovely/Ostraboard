@@ -195,6 +195,6 @@ if ($Variants -contains 'stable/perMachine' -or $Variants -contains 'stable/perU
 
 Write-Host ''
 Write-Host 'Artifacts:' -ForegroundColor Green
-Get-ChildItem $outputFolder | ForEach-Object {
+Get-ChildItem $outputFolder -File | ForEach-Object {
     '  {0}  ({1:N1} MB)' -f $_.Name, ($_.Length / 1MB)
 }

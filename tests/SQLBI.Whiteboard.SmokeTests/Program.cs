@@ -4,10 +4,13 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Text;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using SQLBI.Whiteboard;
 using SQLBI.Whiteboard.Core.Export;
 using SQLBI.Whiteboard.Core.Geometry;
+using SQLBI.Whiteboard.Localization;
 using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Core.Settings;
 using SQLBI.Whiteboard.Export;
@@ -602,6 +605,96 @@ SQLBI.Whiteboard.SmokeTests.WindowCloseSmokeTests.Run();
 SQLBI.Whiteboard.SmokeTests.AutoFullScreenSmokeTests.Run();
 SQLBI.Whiteboard.SmokeTests.LiveViewFocusSmokeTests.Run();
 SQLBI.Whiteboard.SmokeTests.LiveViewNavigationSmokeTests.Run();
+
+var englishHeader = EmbeddedAssets.ReadLocalizedRtf("Shortcuts", CultureInfo.GetCultureInfo("en-US"));
+Assert(
+    System.Text.Encoding.UTF8.GetString(englishHeader).Contains("Input\\cell Behavior", StringComparison.Ordinal),
+    "English shortcuts reference should be embedded in the main assembly.");
+
+foreach (var language in UiStrings.Languages)
+{
+    if (language.Name == "en")
+    {
+        continue;
+    }
+
+    CultureInfo.CurrentUICulture = language;
+    var reference = EmbeddedAssets.ReadLocalizedRtf("Shortcuts");
+    var text = System.Text.Encoding.UTF8.GetString(reference);
+    Assert(
+        reference.Length > 1_000,
+        $"Each interface language should ship a Shortcuts reference RTF; missing or empty for {language.Name}.");
+    Assert(
+        !text.Contains("Input\\cell Behavior", StringComparison.Ordinal),
+        $"Shortcuts reference for {language.Name} should not fall back to the English template.");
+}
+
+Assert(
+    System.Text.Encoding.UTF8.GetString(EmbeddedAssets.ReadLocalizedRtf("Shortcuts", CultureInfo.GetCultureInfo("es")))
+        .Contains("Entrada\\cell Comportamiento", StringComparison.Ordinal) &&
+    System.Text.Encoding.UTF8.GetString(EmbeddedAssets.ReadLocalizedRtf("Shortcuts", CultureInfo.GetCultureInfo("es")))
+        .Contains(@"\u225?", StringComparison.Ordinal),
+    "Spanish shortcuts reference should be embedded and use \\u escapes for á.");
+Assert(
+    System.Text.Encoding.UTF8.GetString(EmbeddedAssets.ReadLocalizedRtf("Shortcuts", CultureInfo.GetCultureInfo("de")))
+        .Contains(@"\u246?", StringComparison.Ordinal) &&
+    System.Text.Encoding.UTF8.GetString(EmbeddedAssets.ReadLocalizedRtf("Shortcuts", CultureInfo.GetCultureInfo("ja")))
+        .Contains(@"\u20837?", StringComparison.Ordinal),
+    "Generated Shortcuts RTF should use \\u Unicode escapes (ö, 入), not raw UTF-8 bytes.");
+
+Exception? shortcutsRtfFailure = null;
+var shortcutsRtfThread = new Thread(() =>
+{
+    try
+    {
+        static string VisibleShortcuts(CultureInfo culture)
+        {
+            var box = new RichTextBox();
+            using var stream = new MemoryStream(EmbeddedAssets.ReadLocalizedRtf("Shortcuts", culture));
+            var range = new TextRange(box.Document.ContentStart, box.Document.ContentEnd);
+            range.Load(stream, DataFormats.Rtf);
+            return range.Text;
+        }
+
+        var german = VisibleShortcuts(CultureInfo.GetCultureInfo("de"));
+        if (!german.Contains("Größe", StringComparison.Ordinal) || german.Contains('Ã'))
+        {
+            throw new InvalidOperationException("German Shortcuts RTF should render ö and ß, not UTF-8 mojibake.");
+        }
+
+        var japanese = VisibleShortcuts(CultureInfo.GetCultureInfo("ja"));
+        if (!japanese.Contains("入力", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("Japanese Shortcuts RTF should render 入力.");
+        }
+
+        var french = VisibleShortcuts(CultureInfo.GetCultureInfo("fr"));
+        if (!french.Contains("Flèche", StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException("French Shortcuts RTF should render è.");
+        }
+
+        var spanish = VisibleShortcuts(CultureInfo.GetCultureInfo("es"));
+        if (!spanish.Contains("lápiz", StringComparison.Ordinal) || spanish.Contains('Ã'))
+        {
+            throw new InvalidOperationException("Spanish Shortcuts RTF should render á, not UTF-8 mojibake.");
+        }
+    }
+    catch (Exception exception)
+    {
+        shortcutsRtfFailure = exception;
+    }
+});
+shortcutsRtfThread.SetApartmentState(ApartmentState.STA);
+shortcutsRtfThread.Start();
+shortcutsRtfThread.Join();
+if (shortcutsRtfFailure is not null)
+{
+    throw new InvalidOperationException("Shortcuts RTF character smoke tests failed.", shortcutsRtfFailure);
+}
+
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture;
 
 Console.WriteLine("SQLBI.Whiteboard smoke tests passed.");
 

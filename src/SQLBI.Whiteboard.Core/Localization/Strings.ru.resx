@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -14,6 +14,25 @@
   </resheader>
   <data name="About_Close" xml:space="preserve">
     <value>Закрыть</value>
+  </data>
+  <data name="About_Copyright" xml:space="preserve">
+    <value>© 2026 Ben Lovely</value>
+  </data>
+  <data name="About_ForkCredit" xml:space="preserve">
+    <value>Форк SQLBI Whiteboard (версия 1.8.0).
+Copyright © 2026 SQLBI Corp.</value>
+  </data>
+  <data name="About_OstrakaCurrentName" xml:space="preserve">
+    <value>Ostraboard.</value>
+  </data>
+  <data name="About_OstrakaDefinition" xml:space="preserve">
+    <value>Острака — обломки керамики или плоские камни, которые в древнем мире служили дешёвой поверхностью для повседневных записей, набросков и черновиков.</value>
+  </data>
+  <data name="About_OstrakaFormerName" xml:space="preserve">
+    <value>Ostraka - Whiteboard.</value>
+  </data>
+  <data name="About_ProductName" xml:space="preserve">
+    <value>Ostraboard</value>
   </data>
   <data name="About_License" xml:space="preserve">
     <value>Лицензия MIT</value>
@@ -932,6 +951,9 @@ github
   </data>
   <data name="Settings_CheckForUpdates_Title" xml:space="preserve">
     <value>Проверять обновления</value>
+  </data>
+  <data name="Settings_CheckForUpdates_CheckNow" xml:space="preserve">
+    <value>Check now</value>
   </data>
   <data name="Settings_DepthAndDuplicate_Keywords" xml:space="preserve">
     <value>слои
@@ -1914,6 +1936,37 @@ wacom
   <data name="PowerPointImport_PicturesLabel" xml:space="preserve">
     <value>Изображения</value>
   </data>
+  <data name="Settings_ShowLaserButton_Choice_Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Choice_On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
+    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
+    <value>laser
+pointer
+toolbar
+spotlight
+present</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Summary" xml:space="preserve">
+    <value>Keep the laser pointer on the toolbar</value>
+  </data>
+  <data name="Settings_ShowLaserButton_Title" xml:space="preserve">
+    <value>Show laser pointer</value>
+  </data>
+  <data name="Chrome_Shortcuts" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
+  <data name="Chrome_ShortcutsTooltip" xml:space="preserve">
+    <value>Клавиши и жесты</value>
+  </data>
+  <data name="Shortcuts_Title" xml:space="preserve">
+    <value>Сочетания клавиш</value>
+  </data>
   <data name="Chrome_About" xml:space="preserve">
     <value>О программе</value>
   </data>
@@ -1952,6 +2005,9 @@ wacom
   </data>
   <data name="Chrome_ClearStrokes" xml:space="preserve">
     <value>Очистить штрихи</value>
+  </data>
+  <data name="Chrome_ClearCanvas" xml:space="preserve">
+    <value>Очистить полотно</value>
   </data>
   <data name="Chrome_TextTooltip" xml:space="preserve">
     <value>Щёлкните по доске, чтобы добавить надпись</value>
@@ -2121,6 +2177,9 @@ wacom
   <data name="Chrome_ClearStrokesTooltip" xml:space="preserve">
     <value>Удалить все рукописные штрихи с доски</value>
   </data>
+  <data name="Chrome_ClearCanvasTooltip" xml:space="preserve">
+    <value>Удаляет всё с доски, кроме рамок</value>
+  </data>
   <data name="Chrome_RoundedRectangle" xml:space="preserve">
     <value>Скруглённый прямоугольник</value>
   </data>
@@ -2201,6 +2260,15 @@ wacom
   </data>
   <data name="Updates_Available" xml:space="preserve">
     <value>Доступна новая версия Ostraboard {0}.</value>
+  </data>
+  <data name="Updates_DownloadPrompt" xml:space="preserve">
+    <value>Ostraboard {0} is available. Download it now?</value>
+  </data>
+  <data name="Updates_UpToDate" xml:space="preserve">
+    <value>You already have the latest version.</value>
+  </data>
+  <data name="Updates_CheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Check your internet connection and try again.</value>
   </data>
   <data name="Shortcut_Tooltip" xml:space="preserve">
     <value>{0} ({1})</value>

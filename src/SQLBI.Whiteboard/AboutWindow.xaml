@@ -49,13 +49,12 @@
                    Foreground="#FF4B5563"
                    TextWrapping="Wrap"
                    Text="{loc:Text About_ForkCredit}" />
-       <TextBlock Margin="0,16,0,0"
+        <TextBlock Margin="0,16,0,0"
                    FontFamily="Segoe UI"
                    FontSize="13"
                    Foreground="#FF4B5563">
-            <Hyperlink NavigateUri="https://github.com/benlovely/Ostraboard/blob/main/LICENSE"
-                       RequestNavigate="SiteLink_RequestNavigate">
-                MIT License
+            <Hyperlink Click="LicenseLink_Click">
+                <Run Text="{loc:Text About_License}" />
             </Hyperlink>
         </TextBlock>
         <TextBlock Margin="0,16,0,0"
@@ -78,8 +77,9 @@
                    FontSize="13"
                    Foreground="#FF4B5563"
                    TextWrapping="Wrap">
-            <Run Text="Ostraka - Whiteboard. " />
-            <Run Text="Ostraboard." FontStyle="Italic" />
+            <Run Text="{loc:Text About_OstrakaFormerName}" />
+            <Run Text=" " />
+            <Run Text="{loc:Text About_OstrakaCurrentName}" FontStyle="Italic" />
         </TextBlock>
         <Button MinWidth="88"
                 MinHeight="32"
