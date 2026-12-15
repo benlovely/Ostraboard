@@ -20,6 +20,7 @@ itself. Do not run it to “release” anything.
 | Rebuild brand assets | Run `scripts/build-assets.ps1` locally. Only when the artwork changes. |
 | Build a Store MSIX | `scripts/build-installer.ps1` already writes `Ostraboard.<version>.x64.msix`. To pack only: `scripts/build-msix.ps1`. Identity version is `VersionPrefix.0`. |
 | Submit to the Store | Nothing. Approving the **Release** stage also runs the **Store** stage, which submits that run's MSIX. To skip it for one run, clear **Submit the released MSIX to the Microsoft Store** in **Run pipeline**. Listing text is still by hand: `installer/msix/STORE-LISTING.md`. |
+| Show **Preferences → Updates** (winget/MSI/portable) | Set `InAppUpdateOffer.PreferencesAndChecks` to `true` in `src/SQLBI.Whiteboard.Core/Updates/InAppUpdateOffer.cs` and rebuild. It is `false` by default so Store-focused builds do not check this site or surface update UI. Store installs never show that tab even when the flag is `true`. |
 
 The three GitHub Actions live under **Actions** in this repository. Their names are
 **Pull request**, **Publish VS Code extension**, and **Publish site**. The signed

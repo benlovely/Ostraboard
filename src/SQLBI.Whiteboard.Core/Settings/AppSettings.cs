@@ -347,7 +347,7 @@ public sealed class AppSettings
     /// </summary>
     public bool RestoreLastSession { get; set; } = true;
 
-    public bool CheckForUpdates { get; set; } = true;
+    public bool CheckForUpdates { get; set; } = InAppUpdateOffer.PreferencesAndChecks;
 
     public DateTimeOffset? LastUpdateCheckUtc { get; set; }
 

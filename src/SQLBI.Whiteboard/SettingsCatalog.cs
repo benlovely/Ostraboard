@@ -1,5 +1,6 @@
 using System.Globalization;
 using SQLBI.Whiteboard.Core.Settings;
+using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard;
@@ -124,8 +125,6 @@ internal sealed class SettingDescriptor
 
     public string Unit => UnitKey is { } key ? UiStrings.Get(key) : string.Empty;
 
-    public bool HideInStore { get; init; }
-
     /// <summary>
     /// Whether the row is in the list at all. A setting that only governs a
     /// feature group that is off has nothing to say, so it leaves rather than
@@ -245,7 +244,8 @@ internal static class SettingsCatalog
 
     private static bool HiddenFromPreferences(AppSettings _) => false;
 
-    private static bool UpdatesOffered(AppSettings _) => !StorePackage.IsStoreInstall;
+    private static bool InAppUpdatesVisible(AppSettings _) =>
+        InAppUpdateOffer.PreferencesAndChecks && !StorePackage.IsStoreInstall;
 
     public static IReadOnlyList<SettingDescriptor> All { get; } =
     [
@@ -728,8 +728,7 @@ internal static class SettingsCatalog
             DescriptionKey = "Settings_CheckForUpdates_Description",
             KeywordsKey = "Settings_CheckForUpdates_Keywords",
             Editor = SettingEditorKind.BooleanSwitch,
-            HideInStore = true,
-            EnabledWhen = UpdatesOffered,
+            VisibleWhen = InAppUpdatesVisible,
         },
     ];
 
@@ -741,10 +740,6 @@ internal static class SettingsCatalog
         ArgumentNullException.ThrowIfNull(settings);
         IEnumerable<SettingDescriptor> items = All
             .Where(setting => setting.VisibleWhen is null || setting.VisibleWhen(settings));
-        if (StorePackage.IsStoreInstall)
-        {
-            items = items.Where(setting => !setting.HideInStore);
-        }
 
         if (!string.IsNullOrWhiteSpace(category))
         {

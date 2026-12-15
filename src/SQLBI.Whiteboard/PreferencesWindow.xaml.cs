@@ -10,6 +10,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Core.Settings;
+using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard;
@@ -307,6 +308,7 @@ public partial class PreferencesWindow : Window
 
         if (setting.Id == SettingsCatalog.Ids.CheckForUpdates &&
             CheckForUpdatesNowAsync is not null &&
+            InAppUpdateOffer.PreferencesAndChecks &&
             !StorePackage.IsStoreInstall)
         {
             body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });

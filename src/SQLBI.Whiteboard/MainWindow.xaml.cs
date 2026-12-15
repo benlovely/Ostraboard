@@ -8527,7 +8527,7 @@ public partial class MainWindow : Window
 
     private async Task CheckForUpdatesNowFromPreferencesAsync()
     {
-        if (StorePackage.IsStoreInstall)
+        if (!InAppUpdateOffer.PreferencesAndChecks || StorePackage.IsStoreInstall)
         {
             return;
         }
@@ -8571,7 +8571,9 @@ public partial class MainWindow : Window
 
     private async Task RefreshKnownUpdateAsync(bool force)
     {
-        if (StorePackage.IsStoreInstall || (!force && !_settings.CheckForUpdates))
+        if (!InAppUpdateOffer.PreferencesAndChecks ||
+            StorePackage.IsStoreInstall ||
+            (!force && !_settings.CheckForUpdates))
         {
             return;
         }
@@ -8628,7 +8630,8 @@ public partial class MainWindow : Window
 
     private void OfferKnownUpdate()
     {
-        if (!_settings.CheckForUpdates ||
+        if (!InAppUpdateOffer.PreferencesAndChecks ||
+            !_settings.CheckForUpdates ||
             !UpdateVersion.IsNewer(AppVersion.Informational, _settings.LatestKnownVersion) ||
             string.Equals(
                 _settings.LastDismissedVersion,
