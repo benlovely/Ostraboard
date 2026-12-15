@@ -237,7 +237,7 @@ public partial class MainWindow : Window
     /// would mind redrawing rather than by what the disk could keep up with.
     /// </summary>
     private static readonly TimeSpan AutosaveInterval = TimeSpan.FromSeconds(30);
-    private BoardTool _activeTool = BoardTool.Pen;
+    private BoardTool _activeTool = BoardTool.Select;
     private BoardTool _lastDrawingTool = BoardTool.Pen;
     private BoardTool _toolBeforeSpace = BoardTool.Pen;
     private BoardTool _toolBeforePan = BoardTool.Pen;
@@ -539,7 +539,7 @@ public partial class MainWindow : Window
         ApplyGrid();
         ApplyMode();
         ApplyDrawingAttributes();
-        SetActiveTool(BoardTool.Pen);
+        SetActiveTool(BoardTool.Select);
         InkSurface.Focus();
     }
 
