@@ -12,7 +12,7 @@
 param(
     # Defaults to VersionPrefix in Directory.Build.props, the one place the version is defined.
     [string] $Version,
-    [ValidateSet('x64')]
+    [ValidateSet('x64', 'arm64')]
     [string] $Architecture = 'x64',
     [ValidateSet('true', 'false')]
     [string] $SelfContained = 'true',
@@ -93,8 +93,17 @@ if (-not (Test-Path $thumbnailDll)) {
         -p:ContinuousIntegrationBuild=true `
         -p:DebugType=none `
         --nologo
-    if ($LASTEXITCODE -ne 0) { throw "Thumbnail handler publish failed with exit code $LASTEXITCODE" }
-    Copy-Item (Join-Path $thumbnailOut 'Ostraboard.ThumbnailHandler.dll') $publishFolder -Force
+    if ($LASTEXITCODE -ne 0) {
+        if ($Architecture -eq 'arm64') {
+            Write-Host '    Thumbnail handler skipped (ARM64 Native AOT needs Visual Studio C++ ARM64 tools)' -ForegroundColor DarkYellow
+        }
+        else {
+            throw "Thumbnail handler publish failed with exit code $LASTEXITCODE"
+        }
+    }
+    elseif (Test-Path (Join-Path $thumbnailOut 'Ostraboard.ThumbnailHandler.dll')) {
+        Copy-Item (Join-Path $thumbnailOut 'Ostraboard.ThumbnailHandler.dll') $publishFolder -Force
+    }
 }
 
 Write-Host '==> Restoring the WiX tool' -ForegroundColor Cyan

@@ -7,6 +7,20 @@ remain on [GitHub Releases](https://github.com/sql-bi/SQLBI-Whiteboard/releases)
 **Adding an entry.** One `## <version> - <date>` heading, then one `###` heading per thing a
 person would notice. The heading shape is parsed by `scripts/release-notes.ps1`.
 
+## 2.1.3 - 15 December 2026
+
+### Zoom control
+The bottom-right zoom readout shows whole percents only (rounded to the nearest
+integer), not decimals such as 87.3%.
+
+### Selection and navigation
+Double-clicking a container, shape, image, or LiveView no longer centers it and
+zooms to fit. Double-click still opens a **text** container or **label** for
+editing.
+
+### Startup
+**Select** is the active tool when the application opens.
+
 ## 2.1.2 - 14 December 2026
 
 ### Edit menu

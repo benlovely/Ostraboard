@@ -27,6 +27,18 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+function Test-Arm64NativeAotToolchain {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    if (-not (Test-Path $vswhere)) {
+        return $false
+    }
+
+    $installPath = & $vswhere -latest -products * `
+        -requires Microsoft.VisualStudio.Component.VC.Tools.ARM64 `
+        -property installationPath 2>$null
+    return -not [string]::IsNullOrWhiteSpace($installPath)
+}
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repoRoot 'src/SQLBI.Whiteboard/SQLBI.Whiteboard.csproj'
 $thumbnailProject = Join-Path $repoRoot 'src/SQLBI.Whiteboard.ThumbnailHandler/SQLBI.Whiteboard.ThumbnailHandler.csproj'
@@ -63,7 +75,13 @@ dotnet publish $project `
     --nologo
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
 
-if ($IncludeThumbnail) {
+$buildThumbnail = $IncludeThumbnail.IsPresent
+if (-not $buildThumbnail -and (Test-Arm64NativeAotToolchain)) {
+    Write-Host '==> C++ ARM64 toolchain detected; building Explorer thumbnail handler' -ForegroundColor DarkGray
+    $buildThumbnail = $true
+}
+
+if ($buildThumbnail) {
     Write-Host '==> dotnet publish thumbnail handler (arm64 Native AOT)' -ForegroundColor Cyan
     $thumbnailOut = Join-Path $repoRoot 'artifacts/thumbnail-arm64'
     if (Test-Path $thumbnailOut) { Remove-Item $thumbnailOut -Recurse -Force }
@@ -83,7 +101,7 @@ if ($IncludeThumbnail) {
     Copy-Item (Join-Path $thumbnailOut 'Ostraboard.ThumbnailHandler.dll') $PublishFolder -Force
 }
 else {
-    Write-Host '==> Skipping ARM64 Explorer thumbnail handler (needs C++ ARM64 Native AOT tools; use -IncludeThumbnail to build it)' -ForegroundColor DarkYellow
+    Write-Host '==> Skipping ARM64 Explorer thumbnail handler (install Visual Studio C++ ARM64 tools, or pass -IncludeThumbnail when they are present)' -ForegroundColor DarkYellow
 }
 
 & (Join-Path $PSScriptRoot 'build-msix.ps1') `

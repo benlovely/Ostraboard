@@ -1906,20 +1906,13 @@ public partial class MainWindow : Window
             {
                 case TextBoardObject textObject:
                     BeginTextEdit(textObject);
+                    e.Handled = true;
                     break;
                 case FreeTextBoardObject label:
                     BeginLabelEdit(label, isNew: false);
-                    break;
-                default:
-                    if (_document.HitTestTopContainer(_camera.ScreenToWorld(screen), _camera.Zoom) is not null)
-                    {
-                        FrameContentAt(screen);
-                    }
-
+                    e.Handled = true;
                     break;
             }
-
-            e.Handled = true;
         }
         else if (e.ChangedButton == MouseButton.Left && EffectiveTool == BoardTool.Laser)
         {
@@ -2813,7 +2806,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        var percent = (_camera.Zoom * 100).ToString("0.#", CultureInfo.CurrentCulture);
+        var percent = Math.Round(_camera.Zoom * 100, MidpointRounding.AwayFromZero)
+            .ToString("0", CultureInfo.CurrentCulture);
         var label = percent + "%";
         ZoomPercentText.Text = label;
         AutomationProperties.SetName(ZoomChrome, UiStrings.Format("Zoom_LevelName", label));

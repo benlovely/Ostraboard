@@ -13,13 +13,15 @@ How the project is developed and shipped is documented separately:
 [docs/release-management.md](docs/release-management.md) for the process, and
 [docs/decisions.md](docs/decisions.md) for the choices behind it.
 
-**Ostraboard 2.1.2** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
+**Ostraboard 2.1.3** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
 touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
 SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
-zoom control, a reworked text tool on the pen toolbar, revised toolbar layouts and defaults,
-mouse drawing always on, lasso hidden, ink no longer individually selectable, daily GitHub
-release update checks, and **Ostraboard** branding (`Ostraboard.exe`, settings in
-`%APPDATA%\Ostraboard`). The About dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
+zoom control (whole percents in the readout), a reworked text tool on the pen toolbar, revised
+toolbar layouts and defaults, **Select** at startup, mouse drawing always on, lasso hidden,
+ink no longer individually selectable, no zoom-to-fit on double-clicking objects, daily GitHub
+release update checks when enabled in the build, and **Ostraboard** branding (`Ostraboard.exe`,
+settings in `%APPDATA%\Ostraboard`). The About dialog still credits SQLBI Whiteboard 1.8.0 as
+the upstream fork.
 
 ## Included in the application
 
@@ -43,7 +45,7 @@ release update checks, and **Ostraboard** branding (`Ostraboard.exe`, settings i
 - An optional background grid, Lines or Dots, whose spacing is fixed in board pixels and coarsens as the zoom goes out. It is drawn on screen only and never appears in an export or a preview
 - Containers automatically carry strokes that touch only that container when moved or resized
 - LiveView containers for GPU-backed capture of an application window or display, with freeze/resume and saved last-frame previews
-- Double-click a container to center it and fit it to the canvas
+- Double-click a text container or label to edit it in place
 - Undo and redo for strokes, erasing, containers, text edits, and transformations
 - Versioned ZIP-based `.wboard` documents with an embedded `preview.png`. Explorer shows that picture as the file thumbnail in the released install. The VS Code extension in `vscode/sqlbi-whiteboard` opens the same picture instead of the ZIP.
 - Markdown `.wimport` recipes that build image and text containers from headings
@@ -112,7 +114,7 @@ application serves both, and a tested binary can be promoted without being rebui
 Build all of them locally with:
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.1.2
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-installer.ps1 -Version 2.1.3
 ```
 
 Packaging is almost entirely CAB compression, so building every variant is slow. Pass
@@ -164,7 +166,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run.ps1
 
 ## LiveView
 
-Choose **View → LiveView** and select an application window or display in the Windows capture picker. A LiveView behaves like an imported-image container: it can be selected, moved, resized while preserving its aspect ratio, framed by double-clicking, deleted with its linked strokes, and manipulated through undo/redo.
+Choose **View → LiveView** and select an application window or display in the Windows capture picker. A LiveView behaves like an imported-image container: it can be selected, moved, resized while preserving its aspect ratio, deleted with its linked strokes, and manipulated through undo/redo.
 
 Use **View > Freeze** to stop capture while retaining the last frame. The same command resumes a target that is still available. **View > Disconnect** releases the target, keeps the last frame, and hides the on-frame freeze/play controls; **View > Reconnect** is then the only way back to a live feed.
 
@@ -188,14 +190,14 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | --- | --- |
 | Left / Right arrow | With Pen, Highlighter, or Calligraphy active, cycle the tool's color (wraps at the ends of the palette) without opening the color menu |
 | Up / Down arrow | With Pen, Highlighter, or Calligraphy active, step to the next larger or smaller ink size (does not wrap at the smallest or largest size) |
-| Pen tip | Current tool; Pen is selected at startup |
+| Pen tip | Current tool; Select is active at startup |
 | Shift + pen tip | Hold Shift before starting a stroke to constrain it to horizontal or vertical at a uniform width. Releasing ends the constraint; a mid-stroke press is ignored |
 | Pen hover | Show the ink-colored pointer preview (dot or highlighter rectangle) and hide the arrow |
 | Pen contact | Hide both the pointer dot and arrow |
 | Physical mouse movement | Show the normal arrow |
 | Left mouse | With Mouse drawing off, temporarily select/move/resize a container and return to the previous drawing tool on release. With it on, the current tool: ink, erase, select, pan, or the laser |
 | Ctrl + left mouse | Select/move/resize a container and return to the previous drawing tool — what the left button does on its own when Mouse drawing is off |
-| Double-click container | Center and fit the image, text, or LiveView to the canvas. With Mouse drawing on and an ink or eraser tool selected, hold Ctrl: two plain clicks are two strokes |
+| Double-click text or label | Open the text container or label for editing when **Select** or **Pan** is active (or when Mouse drawing is off). A double-click on other objects does not change zoom |
 | Pen eraser | Erase ink under the dashed circle. The upper side button erases too, because Windows reports it the same way as a pen turned round. The Eraser is always on the toolbar for pens without a reverse end |
 | Pen barrel | Hold for Laser, or hold before starting a stroke for Straight line, as assigned in Preferences. Releasing ends the action; a mid-stroke press cannot start Straight line |
 | One finger | Pan. With Finger drawing on, uses the current tool instead |
@@ -245,13 +247,13 @@ Use **Copy settings** after finding a useful combination so the exact values can
 | F11 | Fill the current monitor and hide title and tabs. Escape leaves it when a text container is not being edited. **Preferences → Startup → Go full screen when idle** does the same after 20 seconds without input in Whiteboard, even while another app has focus |
 | Ctrl+F11 | Hide title and tabs but keep this window’s size and place |
 
-With the mouse, selection is automatic: click a container to move it, or drag the circular bottom-right handle to resize it while preserving its aspect ratio. Double-click a container to center it and fit it to the canvas. Releasing the mouse returns to the previously selected drawing tool.
+With the mouse, selection is automatic: click a container to move it, or drag the circular bottom-right handle to resize it while preserving its aspect ratio. Releasing the mouse returns to the previously selected drawing tool.
 
-**Help → Preferences → Mouse drawing** changes what the left button means, and it defaults to on when Windows reports neither a pen tablet nor a touchscreen. With it on the left button uses the selected tool, the tool stays selected rather than being handed back, and Eraser and Pan join the toolbar as they do for finger drawing. Everything above then moves to Ctrl: Ctrl and the left button select, move, and resize a container and return to the previous drawing tool, and Ctrl with a double-click centers and fits one. Two plain clicks with an ink tool are two strokes, which is why framing moves out of the way. Shift still constrains a stroke to horizontal or vertical, and Alt+L is still the laser. A mouse reports no pressure, so ink is drawn at an even width; Calligraphy still varies, because its width comes from speed. The pen path is untouched, so Mouse drawing can be left on beside a pen.
+**Help → Preferences → Mouse drawing** changes what the left button means, and it defaults to on when Windows reports neither a pen tablet nor a touchscreen. With it on the left button uses the selected tool, the tool stays selected rather than being handed back, and Eraser and Pan join the toolbar as they do for finger drawing. Select, move, and resize then move to Ctrl and the left button, which returns to the previous drawing tool on release. Two quick left clicks with an ink tool are two strokes. Shift still constrains a stroke to horizontal or vertical, and Alt+L is still the laser. A mouse reports no pressure, so ink is drawn at an even width; Calligraphy still varies, because its width comes from speed. The pen path is untouched, so Mouse drawing can be left on beside a pen.
 
 Imported images, LiveViews, text objects, shapes, and text labels act as containers. A completed stroke links to the frontmost container it touches, including crossing its edge; a stroke touching no container remains independent. A shape is picked up by its outline rather than by its interior, so ink drawn inside one stays reachable, and a label is picked up anywhere on its rotated rectangle. Moving, resizing, or turning a container transforms its linked strokes with it. **View → Bring to front**, **Bring forward**, **Send backward**, and **Send to back** reorder the selection and those linked strokes as one block. Deleting a container also deletes all of its linked strokes. Undo/redo treats each complete container operation as one action.
 
-Paste plain text to create a selected text container in display mode. **Help → Preferences** has Snippet format order: paste tries those languages from top to bottom and uses the first that accepts the text. Plain text always accepts and comes last by default, so DAX, SQL, KQL, and Markdown are recognized on paste; a language claims a snippet only when it carries an operator, function, or keyword, so a bare word stays a note. Put Plain text first to keep every paste plain. A language added by an update joins in front of Plain text unless Plain text is first. Recognized extensions (`.dax`, `.sql`, `.kql`, `.txt`) keep their language; other dropped text files use the same order. Choose **Plain text**, **Markdown**, **DAX**, **SQL Server**, or **KQL** from the title-bar chip afterward, or one of **Python**, **C**, **C++**, **Java**, **C#**, **JavaScript**, **TypeScript**, **Visual Basic .NET**, **R**, **Rust**, and **PHP**, which are highlighted but not formatted and are never chosen by paste; **F6** on one of them opens that language's issue on GitHub. Press **F6** to format DAX, SQL, or KQL on the selected container without entering edit. Press **F2** to edit the body; the same list is in the title bar while editing. In F2, **F6** formats in place; **Ctrl+Enter** commits that edit (including the format) and returns to display. **Escape** restores the previous text, language, and dimensions. Text reflows while its edit-mode resize grip changes the width, and the height grows automatically when necessary. Double-click still centers and fits the container. Syntax highlighting applies in both edit and display modes. A language-aware title identifies a defined DAX, SQL, or KQL object when possible. SQL Server mode targets SQL Server 2025 T-SQL, preserves `GO` batch separators, and leaves invalid scripts unchanged. KQL mode reads Kusto through Microsoft's own parser and likewise leaves an invalid query unchanged. In display mode, resizing preserves the aspect ratio and scales the complete text visual without reflowing it.
+Paste plain text to create a selected text container in display mode. **Help → Preferences** has Snippet format order: paste tries those languages from top to bottom and uses the first that accepts the text. Plain text always accepts and comes last by default, so DAX, SQL, KQL, and Markdown are recognized on paste; a language claims a snippet only when it carries an operator, function, or keyword, so a bare word stays a note. Put Plain text first to keep every paste plain. A language added by an update joins in front of Plain text unless Plain text is first. Recognized extensions (`.dax`, `.sql`, `.kql`, `.txt`) keep their language; other dropped text files use the same order. Choose **Plain text**, **Markdown**, **DAX**, **SQL Server**, or **KQL** from the title-bar chip afterward, or one of **Python**, **C**, **C++**, **Java**, **C#**, **JavaScript**, **TypeScript**, **Visual Basic .NET**, **R**, **Rust**, and **PHP**, which are highlighted but not formatted and are never chosen by paste; **F6** on one of them opens that language's issue on GitHub. Press **F6** to format DAX, SQL, or KQL on the selected container without entering edit. Press **F2** to edit the body, or double-click the container when **Select** is active; the same language list is in the title bar while editing. In F2, **F6** formats in place; **Ctrl+Enter** commits that edit (including the format) and returns to display. **Escape** restores the previous text, language, and dimensions. Text reflows while its edit-mode resize grip changes the width, and the height grows automatically when necessary. Syntax highlighting applies in both edit and display modes. A language-aware title identifies a defined DAX, SQL, or KQL object when possible. SQL Server mode targets SQL Server 2025 T-SQL, preserves `GO` batch separators, and leaves invalid scripts unchanged. KQL mode reads Kusto through Microsoft's own parser and likewise leaves an invalid query unchanged. In display mode, resizing preserves the aspect ratio and scales the complete text visual without reflowing it.
 
 Choose **Prompt** from the title-bar chip for AI instructions, or paste text tagged as Prompt by Prompt Assistant to select it automatically. Lines beginning with `- ` display as bullets; wrapped lines align with the item text, including space-indented lists. In F2 the original `- ` stays visible and editable, with the same hanging indentation. Copying and saving preserve the source text exactly, and F6 does not rewrite it. This is list layout, not a full Markdown renderer.
 
