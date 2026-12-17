@@ -517,6 +517,14 @@
                                   Color="Black" />
             </Border.Effect>
             <StackPanel x:Name="ToolPaletteContents">
+                <!-- Insert flyout sits above Dual palette and the compact bar
+                     so shapes open over the canvas, not under the toolbar. -->
+                <Border x:Name="InsertOptionsPanel"
+                        Margin="2,2,2,8"
+                        Visibility="Collapsed">
+                    <StackPanel x:Name="InsertOptionsHost"
+                                HorizontalAlignment="Center" />
+                </Border>
                 <Border x:Name="DualPalettePanel"
                         Visibility="Collapsed"
                         Stylus.IsPressAndHoldEnabled="False">
@@ -816,9 +824,11 @@
                         </ToggleButton>
                         </StackPanel>
                     </Grid>
+                    </StackPanel>
 
+                    <StackPanel>
                     <Border x:Name="NibPickerPanel"
-                            Margin="0,6,0,0"
+                            Margin="0,0,0,6"
                             HorizontalAlignment="Left"
                             Visibility="Collapsed">
                         <StackPanel Orientation="Horizontal">
@@ -844,8 +854,6 @@
                             </ToggleButton>
                         </StackPanel>
                     </Border>
-                    </StackPanel>
-
                     <Border x:Name="InkOptionsPanel"
                             Margin="2,8,2,2"
                             Visibility="Collapsed">
@@ -859,22 +867,15 @@
                                         Orientation="Horizontal" />
                         </StackPanel>
                     </Border>
+                    </StackPanel>
                 </DockPanel>
-                <!-- The Insert flyout and the Select chevron's, in the style of
-                     the ink options. Both are filled in code, the Insert one from
-                     the single list the Insert row also reads. -->
+                <!-- The Select chevron's flyout, in the style of the ink options. -->
                 <Border x:Name="SelectOptionsPanel"
                         Margin="2,8,2,2"
                         Visibility="Collapsed">
                     <StackPanel x:Name="SelectOptionsHost"
                                 HorizontalAlignment="Center"
                                 Orientation="Horizontal" />
-                </Border>
-                <Border x:Name="InsertOptionsPanel"
-                        Margin="2,8,2,2"
-                        Visibility="Collapsed">
-                    <StackPanel x:Name="InsertOptionsHost"
-                                HorizontalAlignment="Center" />
                 </Border>
                 <StackPanel x:Name="ExtraToolsRow"
                             Margin="0,4,0,0"

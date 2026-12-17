@@ -331,7 +331,7 @@ internal static class PreferencesSmokeTests
             Assert(
                 window.DrawnSample(SettingsCatalog.Ids.Grid, "Sideways") is null &&
                 window.DrawnSample(SettingsCatalog.Ids.DesignTools, "Maybe") is null &&
-                window.DrawnSample(SettingsCatalog.Ids.CheckForUpdates, "On") is null,
+                window.DrawnSample(SettingsCatalog.Ids.WarnWhenNoDigitizer, "On") is null,
                 "A row and a choice that do not go together should draw nothing.");
 
             // A drawn boolean is still a boolean: the picture that is in force

@@ -1569,7 +1569,7 @@
     <comment>Option of the "Show laser pointer" setting in Preferences.</comment>
   </data>
   <data name="Settings_ShowLaserButton_Description" xml:space="preserve">
-    <value>Off hides the laser pointer on the toolbar in the Chevron and Icons beside the size chips layouts, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
+    <value>Off hides the laser pointer on the toolbar in the Chevron layout, and on the side rail in Dual palette. The laser still works when the pen button or another shortcut puts you there.</value>
   </data>
   <data name="Settings_ShowLaserButton_Keywords" xml:space="preserve">
     <value>laser&#10;pointer&#10;toolbar&#10;spotlight&#10;present</value>
@@ -1665,7 +1665,7 @@
     <comment>Option of the "Layout" setting in Preferences.</comment>
   </data>
   <data name="Settings_ToolbarLayout_Description" xml:space="preserve">
-    <value>Dual palette keeps both tools’ colors and sizes visible. The other layouts use a compact bar and a single-tool panel.</value>
+    <value>Dual palette keeps both tools’ colors and sizes visible. Chevron on the Pen button uses a compact bar and a single-tool panel.</value>
   </data>
   <data name="Settings_ToolbarLayout_Keywords" xml:space="preserve">
     <value>toolbar&#10;layout&#10;calligraphy&#10;palette&#10;chevron</value>

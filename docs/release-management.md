@@ -20,7 +20,6 @@ itself. Do not run it to “release” anything.
 | Rebuild brand assets | Run `scripts/build-assets.ps1` locally. Only when the artwork changes. |
 | Build Store MSIX (x64 and ARM64) | `scripts/build-msix-all.ps1` writes `Ostraboard.<version>.x64.msix` and `.arm64.msix`. Single-architecture: `scripts/build-msix.ps1` or `scripts/build-msix.arm64.ps1`. `build-installer.ps1 -Architecture arm64` also publishes ARM64 installers when needed. Identity version is `VersionPrefix.0`. ARM64 Explorer thumbnails need Visual Studio C++ ARM64 tools; without them the ARM64 package omits the COM handler and is still Store-submittable. |
 | Submit to the Store | Nothing. Approving the **Release** stage also runs the **Store** stage, which submits that run's MSIX. To skip it for one run, clear **Submit the released MSIX to the Microsoft Store** in **Run pipeline**. Listing text is still by hand: `installer/msix/STORE-LISTING.md`. |
-| Show **Preferences → Updates** (winget/MSI/portable) | Set `InAppUpdateOffer.PreferencesAndChecks` to `true` in `src/SQLBI.Whiteboard.Core/Updates/InAppUpdateOffer.cs` and rebuild. It is `false` by default so Store-focused builds do not check this site or surface update UI. Store installs never show that tab even when the flag is `true`. |
 
 The three GitHub Actions live under **Actions** in this repository. Their names are
 **Pull request**, **Publish VS Code extension**, and **Publish site**. The signed
@@ -326,15 +325,12 @@ both:
   one. The script sorts on `published_at`, because "newest" here means most recently published.
 
 The download page reads `stable.json` first and falls back to the API, so it makes no API
-call at all on an ordinary visit.
+call at all on an ordinary visit. The application itself does not check these files or
+GitHub for updates; Store and other installs get new versions through their own channels.
 
-The in-app update check reads the same files, one a day at most, and picks the file by
-channel: a released copy asks `stable.json`, a pre-release copy asks `dev.json`. That
-second half is the reason these are published beside the site rather than attached to a
-release - `releases/latest/download/` resolves only to the newest full release, so a
-manifest published that way cannot describe the pre-release channel at all. If the site
-cannot be reached the check falls back to reading the newest release tag from GitHub,
-which gives less information than a manifest but never reports a stale "up to date".
+They are published beside the site rather than attached to a release because
+`releases/latest/download/` resolves only to the newest full release, so a
+manifest published that way cannot describe the pre-release channel at all.
 
 Versions in the manifest are compared on `major.minor.patch` only; the `-dev.<build>`
 suffix is deliberately ignored, so a pre-release copy is told about the next version

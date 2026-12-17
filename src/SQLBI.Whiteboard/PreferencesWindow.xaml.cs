@@ -10,7 +10,6 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Core.Settings;
-using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard;
@@ -30,8 +29,6 @@ public partial class PreferencesWindow : Window
     // the act of redrawing one editor, because rebuilding the list would lose
     // the scroll position and the rows anyone had opened.
     private readonly List<Action> _layoutFollowers = [];
-
-    public Func<Task>? CheckForUpdatesNowAsync { get; set; }
 
     public PreferencesWindow(AppSettings settings, Action applied)
     {
@@ -304,38 +301,6 @@ public partial class PreferencesWindow : Window
             editor.Margin = new Thickness(16, 0, 0, 0);
             editor.VerticalAlignment = VerticalAlignment.Center;
             body.Children.Add(editor);
-        }
-
-        if (setting.Id == SettingsCatalog.Ids.CheckForUpdates &&
-            CheckForUpdatesNowAsync is not null &&
-            InAppUpdateOffer.PreferencesAndChecks &&
-            !StorePackage.IsStoreInstall)
-        {
-            body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            var checkNow = new Button
-            {
-                Content = UiStrings.Get("Settings_CheckForUpdates_CheckNow"),
-                Margin = new Thickness(0, 10, 0, 0),
-                Padding = new Thickness(12, 4, 12, 4),
-                MinWidth = 120,
-                MinHeight = 32,
-                HorizontalAlignment = HorizontalAlignment.Left,
-            };
-            checkNow.Click += async (_, _) =>
-            {
-                checkNow.IsEnabled = false;
-                try
-                {
-                    await CheckForUpdatesNowAsync();
-                }
-                finally
-                {
-                    checkNow.IsEnabled = true;
-                }
-            };
-            Grid.SetRow(checkNow, body.RowDefinitions.Count - 1);
-            Grid.SetColumnSpan(checkNow, 2);
-            body.Children.Add(checkNow);
         }
 
         return new Border
@@ -724,13 +689,9 @@ public partial class PreferencesWindow : Window
                 rows.Children.Add(SampleChipRow(4, chevron: false, nibs: false));
                 rows.Children.Add(SampleChipRow(4, chevron: false, nibs: false));
                 break;
-            case CalligraphyAccess.Chevron:
+            default:
                 // One compact bar, the second tool behind a chevron.
                 rows.Children.Add(SampleChipRow(4, chevron: true, nibs: false));
-                break;
-            default:
-                // One bar, the nibs trailing the size chips.
-                rows.Children.Add(SampleChipRow(3, chevron: false, nibs: true));
                 break;
         }
 
@@ -843,11 +804,8 @@ public partial class PreferencesWindow : Window
                 }
 
                 break;
-            case CalligraphyAccess.Chevron:
-                rows.Children.Add(SampleChipRow(4, chevron: shown, nibs: false));
-                break;
             default:
-                rows.Children.Add(SampleChipRow(3, chevron: false, nibs: shown));
+                rows.Children.Add(SampleChipRow(4, chevron: shown, nibs: false));
                 break;
         }
 
@@ -1246,7 +1204,6 @@ public partial class PreferencesWindow : Window
             SettingsCatalog.Ids.ShowLaserButton => _settings.ShowLaserButton,
             SettingsCatalog.Ids.InsertOnToolbar => _settings.InsertOnToolbar,
             SettingsCatalog.Ids.InsertPalette => _settings.InsertPaletteShown,
-            SettingsCatalog.Ids.CheckForUpdates => _settings.CheckForUpdates,
             SettingsCatalog.Ids.PauseLiveViewsWhenUnfocused => _settings.PauseLiveViewsWhenUnfocused,
             _ => null,
         };
@@ -1344,10 +1301,6 @@ public partial class PreferencesWindow : Window
         else if (setting.Id == SettingsCatalog.Ids.PauseLiveViewsWhenUnfocused)
         {
             _settings.PauseLiveViewsWhenUnfocused = value;
-        }
-        else if (setting.Id == SettingsCatalog.Ids.CheckForUpdates)
-        {
-            _settings.CheckForUpdates = value;
         }
         else
         {

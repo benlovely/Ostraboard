@@ -1,8 +1,8 @@
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Navigation;
 using SQLBI.Whiteboard.Localization;
+using Windows.System;
 
 namespace SQLBI.Whiteboard;
 
@@ -28,11 +28,11 @@ public partial class AboutWindow : Window
 
     private void SiteLink_RequestNavigate(object sender, RequestNavigateEventArgs e)
     {
-        Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri)
-        {
-            UseShellExecute = true,
-        });
         e.Handled = true;
+        if (e.Uri is not null)
+        {
+            _ = Launcher.LaunchUriAsync(e.Uri);
+        }
     }
 
     private void LicenseLink_Click(object sender, RoutedEventArgs e)

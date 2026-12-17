@@ -23,7 +23,6 @@ using SQLBI.Whiteboard.Core.Import;
 using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Core.Persistence;
 using SQLBI.Whiteboard.Core.Settings;
-using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Core.Viewport;
 using SQLBI.Whiteboard.Export;
 using SQLBI.Whiteboard.Import;
@@ -416,7 +415,7 @@ public partial class MainWindow : Window
     private const double ToolbarIconSlotWidth = 42;
 
     /// <summary>
-    /// In Chevron and SizeRow layouts the tool row holds at least this many icon
+    /// In the Chevron layout the tool row holds at least this many icon
     /// slots so it lines up with the color and size strip beneath it.
     /// </summary>
     private const int CompactToolbarMinIconSlots = 6;
@@ -454,8 +453,6 @@ public partial class MainWindow : Window
         InitializeComponent();
         SessionBar.CommandRequested += SessionChrome_CommandRequested;
         SessionBar.ViewOpened += UpdateLiveViewMenuItems;
-        SessionBar.UpdateDownloadRequested += _ => OpenUpdateDownload();
-        SessionBar.UpdateDismissed += SessionBar_UpdateDismissed;
         SelectionPropertyBar.ColorChosen += ApplySelectionColor;
         SelectionPropertyBar.ThicknessChosen += ApplySelectionThickness;
         SelectionPropertyBar.FillChosen += ApplySelectionFill;
@@ -559,7 +556,6 @@ public partial class MainWindow : Window
     {
         Loaded -= MainWindow_Loaded;
         WarnWhenNothingToDrawWith();
-        _ = CheckForUpdatesAsync();
         if (_initialBoardPath is not null)
         {
             // A file named on the command line is what the person asked for, and outranks
@@ -2474,7 +2470,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (_settings.CalligraphyAccess is not (CalligraphyAccess.Chevron or CalligraphyAccess.SizeRow))
+        if (_settings.CalligraphyAccess != CalligraphyAccess.Chevron)
         {
             ToolButtonsChrome.MinWidth = 0;
             ToolButtonsChrome.Width = double.NaN;
@@ -4673,9 +4669,11 @@ public partial class MainWindow : Window
         bool italic = previous?.Italic ?? false;
         bool underline = previous?.Underline ?? false;
         double pixelsPerDip = VisualTreeHelper.GetDpi(SceneSurface).PixelsPerDip;
-        double width = Math.Min(
-            TextContainerVisual.DefaultWidth(pixelsPerDip),
-            Math.Max(280, _camera.VisibleWorldBounds.Width * 0.45));
+        double width = Math.Max(
+            TextContainerVisual.MinimumWidth,
+            Math.Min(
+                TextContainerVisual.DefaultWidth(pixelsPerDip),
+                Math.Max(280, _camera.VisibleWorldBounds.Width * 0.45)) * 0.5);
         double height = Math.Max(
             72,
             TextContainerVisual.MeasureDesiredHeight(
@@ -6940,28 +6938,6 @@ public partial class MainWindow : Window
             SizeChipHost.Children.Add(button);
         }
 
-        if (_settings.ShowCalligraphy &&
-            _settings.CalligraphyAccess == CalligraphyAccess.SizeRow &&
-            _penStyle.Kind is PenKind.Pen or PenKind.Calligraphy)
-        {
-            SizeChipHost.Children.Add(new System.Windows.Shapes.Rectangle
-            {
-                Width = 1,
-                Height = 20,
-                Margin = new Thickness(6, 0, 4, 0),
-                Fill = (Brush)FindResource("ToolbarSeparatorBrush"),
-                VerticalAlignment = VerticalAlignment.Center,
-            });
-            SizeChipHost.Children.Add(CreateNibButton(
-                PenKind.Pen,
-                (Geometry)FindResource("InkingToolGeometry"),
-                UiStrings.Get("Toolbar_Pen")));
-            SizeChipHost.Children.Add(CreateNibButton(
-                PenKind.Calligraphy,
-                (Geometry)FindResource("CalligraphyPenGeometry"),
-                UiStrings.Get("Toolbar_Calligraphy")));
-        }
-
         ApplyInkOptionsWidth();
         UpdateNibPickerChecks();
         UpdatePenButtonGlyph();
@@ -7090,8 +7066,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (!IsDualLayout &&
-            _settings.CalligraphyAccess is CalligraphyAccess.Chevron or CalligraphyAccess.SizeRow)
+        if (!IsDualLayout)
         {
             InkOptionsPanel.MinWidth = ChevronInkOptionsWidth;
             InkOptionsPanel.Width = ChevronInkOptionsWidth;
@@ -7101,29 +7076,6 @@ public partial class MainWindow : Window
             InkOptionsPanel.MinWidth = 0;
             InkOptionsPanel.Width = double.NaN;
         }
-    }
-
-    private ToggleButton CreateNibButton(PenKind kind, Geometry geometry, string tooltip)
-    {
-        var icon = new System.Windows.Shapes.Path
-        {
-            Width = 20,
-            Height = 20,
-            Stretch = Stretch.Uniform,
-            Fill = (Brush)FindResource("ToolbarIconBrush"),
-            Data = geometry,
-        };
-        var button = new ToggleButton
-        {
-            Style = (Style)FindResource("ToolbarIconButton"),
-            Content = icon,
-            ToolTip = tooltip,
-            IsChecked = _penStyle.Kind == kind,
-        };
-        button.Click += kind == PenKind.Calligraphy
-            ? CalligraphyNibButton_Click
-            : PenNibButton_Click;
-        return button;
     }
 
     private void RebuildDualPalette()
@@ -8508,148 +8460,7 @@ public partial class MainWindow : Window
         UpdateSelectButtonGlyph();
         ApplyGrid();
         ApplyMode();
-        if (!_settings.CheckForUpdates)
-        {
-            SessionBar.HideUpdateNotice();
-        }
-
         PersistSettings();
-        _ = CheckForUpdatesAsync();
-    }
-
-    private Task CheckForUpdatesAsync() => RefreshKnownUpdateAsync(force: false);
-
-    private async Task CheckForUpdatesNowFromPreferencesAsync()
-    {
-        if (!InAppUpdateOffer.PreferencesAndChecks || StorePackage.IsStoreInstall)
-        {
-            return;
-        }
-
-        try
-        {
-            await RefreshKnownUpdateAsync(force: true);
-            if (UpdateVersion.IsNewer(AppVersion.Informational, _settings.LatestKnownVersion))
-            {
-                if (MessageBox.Show(
-                        this,
-                        UiStrings.Format("Updates_DownloadPrompt", _settings.LatestKnownVersion!),
-                        AppBranding.ProductName,
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Information) == MessageBoxResult.Yes)
-                {
-                    OpenUpdateDownload();
-                }
-
-                return;
-            }
-
-            MessageBox.Show(
-                this,
-                UiStrings.Get("Updates_UpToDate"),
-                AppBranding.ProductName,
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
-        }
-        catch (Exception exception)
-        {
-            Debug.WriteLine("[Update] " + exception.Message);
-            MessageBox.Show(
-                this,
-                UiStrings.Get("Updates_CheckFailed"),
-                AppBranding.ProductName,
-                MessageBoxButton.OK,
-                MessageBoxImage.Warning);
-        }
-    }
-
-    private async Task RefreshKnownUpdateAsync(bool force)
-    {
-        if (!InAppUpdateOffer.PreferencesAndChecks ||
-            StorePackage.IsStoreInstall ||
-            (!force && !_settings.CheckForUpdates))
-        {
-            return;
-        }
-
-        if (!force)
-        {
-            OfferKnownUpdate();
-            if (_settings.LastUpdateCheckUtc is { } last &&
-                DateTimeOffset.UtcNow - last < TimeSpan.FromHours(24))
-            {
-                return;
-            }
-        }
-
-        try
-        {
-            var result = await UpdateCheckClient.CheckAsync(
-                force ? null : _settings.UpdateCheckETag,
-                CancellationToken.None);
-            if (result is null)
-            {
-                return;
-            }
-
-            _settings.LastUpdateCheckUtc = DateTimeOffset.UtcNow;
-            if (!result.NotModified)
-            {
-                if (result.ETag is not null)
-                {
-                    _settings.UpdateCheckETag = result.ETag;
-                }
-
-                if (result.Version is not null)
-                {
-                    _settings.LatestKnownVersion = result.Version;
-                }
-            }
-
-            PersistSettings();
-            if (!force)
-            {
-                OfferKnownUpdate();
-            }
-        }
-        catch (Exception exception)
-        {
-            Debug.WriteLine("[Update] " + exception.Message);
-            if (force)
-            {
-                throw;
-            }
-        }
-    }
-
-    private void OfferKnownUpdate()
-    {
-        if (!InAppUpdateOffer.PreferencesAndChecks ||
-            !_settings.CheckForUpdates ||
-            !UpdateVersion.IsNewer(AppVersion.Informational, _settings.LatestKnownVersion) ||
-            string.Equals(
-                _settings.LastDismissedVersion,
-                _settings.LatestKnownVersion,
-                StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        SessionBar.ShowUpdateNotice(_settings.LatestKnownVersion!);
-    }
-
-    private void SessionBar_UpdateDismissed(string version)
-    {
-        _settings.LastDismissedVersion = version;
-        PersistSettings();
-    }
-
-    private static void OpenUpdateDownload()
-    {
-        Process.Start(new ProcessStartInfo(UpdateCheckClient.DownloadUrl)
-        {
-            UseShellExecute = true,
-        });
     }
 
     /// <summary>
@@ -8735,10 +8546,7 @@ public partial class MainWindow : Window
 
     private void ShowPreferences()
     {
-        var window = new PreferencesWindow(_settings, ApplyPreferences)
-        {
-            CheckForUpdatesNowAsync = CheckForUpdatesNowFromPreferencesAsync,
-        };
+        var window = new PreferencesWindow(_settings, ApplyPreferences);
         ShowOwnedDialog(window);
     }
 
@@ -8995,7 +8803,39 @@ public partial class MainWindow : Window
             or ToolbarPlacement.BottomRight
             or ToolbarPlacement.BottomCenter;
         DockPanel.SetDock(ToolChrome, isBottom ? Dock.Bottom : Dock.Top);
+        ArrangeInsertOptions(aboveBar: isBottom);
         ApplySessionTabRow();
+    }
+
+    /// <summary>
+    /// Shapes from Insert on the toolbar open toward the canvas: above the bar
+    /// at the bottom of the window, below it at the top.
+    /// </summary>
+    private void ArrangeInsertOptions(bool aboveBar)
+    {
+        if (ToolPaletteContents is null || InsertOptionsPanel is null)
+        {
+            return;
+        }
+
+        UIElementCollection children = ToolPaletteContents.Children;
+        children.Remove(InsertOptionsPanel);
+        if (aboveBar)
+        {
+            children.Insert(0, InsertOptionsPanel);
+            InsertOptionsPanel.Margin = new Thickness(2, 2, 2, 8);
+            return;
+        }
+
+        int afterBars = children.IndexOf(CompactToolbarHost);
+        if (afterBars < 0)
+        {
+            afterBars = children.IndexOf(DualPalettePanel);
+        }
+
+        int index = afterBars < 0 ? children.Count : afterBars + 1;
+        children.Insert(index, InsertOptionsPanel);
+        InsertOptionsPanel.Margin = new Thickness(2, 8, 2, 2);
     }
 
     private void ApplyToolPaletteChrome()

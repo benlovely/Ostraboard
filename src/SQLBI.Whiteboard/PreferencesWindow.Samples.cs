@@ -410,13 +410,9 @@ public partial class PreferencesWindow
                 rows.Children.Add(CompactChipRow(4, chevron: false, nibs: false));
                 rows.Children.Add(CompactChipRow(4, chevron: false, nibs: false));
                 break;
-            case CalligraphyAccess.Chevron:
+            default:
                 // One compact bar, the second tool behind a chevron.
                 rows.Children.Add(CompactChipRow(4, chevron: true, nibs: false));
-                break;
-            default:
-                // One bar, the nibs trailing the size chips.
-                rows.Children.Add(CompactChipRow(3, chevron: false, nibs: true));
                 break;
         }
 

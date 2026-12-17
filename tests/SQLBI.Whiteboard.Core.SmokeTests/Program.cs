@@ -9,7 +9,6 @@ using SQLBI.Whiteboard.Core.Model;
 using SQLBI.Whiteboard.Core.Persistence;
 using SQLBI.Whiteboard.Core.Settings;
 using SQLBI.Whiteboard.Core.SmokeTests;
-using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Core.Viewport;
 using SQLBI.Whiteboard.Dax;
 using SQLBI.Whiteboard.Export;
@@ -1101,7 +1100,7 @@ Assert(
 var formattedSettings = AppSettingsSerializer.Format(new AppSettings
 {
     ToolbarPlacement = ToolbarPlacement.BottomCenter,
-    CalligraphyAccess = CalligraphyAccess.SizeRow,
+    CalligraphyAccess = CalligraphyAccess.DualPalette,
     Highlighter = new InkToolSettings { Argb = 0xFFF472B6, Thickness = 10 },
     Import = new ImportSettings { HorizontalSpacing = 80, VerticalSpacing = 120 },
 });
@@ -1114,7 +1113,7 @@ Assert(
     "Horizontal and vertical import spacing should persist independently.");
 Assert(
     roundTripped.ToolbarPlacement == ToolbarPlacement.BottomCenter &&
-    roundTripped.CalligraphyAccess == CalligraphyAccess.SizeRow &&
+    roundTripped.CalligraphyAccess == CalligraphyAccess.DualPalette &&
     roundTripped.Highlighter.Argb == 0xFFF472B6 &&
     roundTripped.Highlighter.Thickness == 10,
     "Settings JSON should round-trip toolbar placement, calligraphy access, and per-tool ink.");
@@ -1122,6 +1121,10 @@ Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Sideways\" }").CalligraphyAccess ==
     CalligraphyAccess.Chevron,
     "Unknown toolbar layouts should fall back to chevron on the pen button.");
+Assert(
+    AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"SizeRow\" }").CalligraphyAccess ==
+    CalligraphyAccess.Chevron,
+    "The retired size-row layout should load as chevron on the pen button.");
 Assert(
     AppSettingsSerializer.Parse("{ \"calligraphyAccess\": \"Chevron\" }").CalligraphyAccess ==
     CalligraphyAccess.Chevron,
@@ -1147,9 +1150,8 @@ Assert(
     defaultSettings.StartupMonitorName is null &&
     !defaultSettings.StartFullScreen &&
     !defaultSettings.EnableAutoFullScreen &&
-    defaultSettings.FingerMode == FingerMode.WhenNoPen &&
-    !defaultSettings.CheckForUpdates == !InAppUpdateOffer.PreferencesAndChecks,
-    "Missing settings should default to Wacom-if-present, a windowed start without auto full screen, finger drawing when no pen is detected, and update checks matching InAppUpdateOffer.");
+    defaultSettings.FingerMode == FingerMode.WhenNoPen,
+    "Missing settings should default to Wacom-if-present, a windowed start without auto full screen, and finger drawing when no pen is detected.");
 // A mode decides which of the design-era controls exist and does not change what
 // a board contains. Design is the default, and the toggle on the View row has to
 // have somewhere to come back to.
@@ -1256,30 +1258,6 @@ Assert(
 Assert(
     Modes.Toggle(BoardMode.Design, BoardMode.Design) == (BoardMode.Teaching, BoardMode.Teaching),
     "A stored return of Design is read as Teaching rather than as a button that does nothing.");
-Assert(
-    UpdateVersion.ReadManifestVersion("{ \"version\": \"v0.9.3\" }") == "0.9.3",
-    "stable.json should accept a leading v and keep three parts.");
-Assert(
-    UpdateVersion.ReadManifestVersion("{ \"version\": \"0.9.2-dev.3234\" }") == "0.9.2",
-    "Pre-release suffixes on a manifest version should be ignored.");
-Assert(
-    UpdateVersion.ReadManifestVersion("{ \"version\": \"nope\" }") is null &&
-    UpdateVersion.ReadManifestVersion("not json") is null,
-    "Unknown or malformed manifests should be ignored.");
-Assert(
-    UpdateVersion.IsNewer("0.9.2", "0.9.3") &&
-    !UpdateVersion.IsNewer("0.9.3", "0.9.3") &&
-    !UpdateVersion.IsNewer("0.9.3", "0.9.2") &&
-    !UpdateVersion.IsNewer("0.9.3+abc", "0.9.2"),
-    "A newer three-part version should notify; equal or older should not.");
-Assert(
-    AppSettingsSerializer.Parse("{ \"checkForUpdates\": false }") is
-    { CheckForUpdates: false },
-    "A saved opt-out of update checks should still load.");
-Assert(
-    AppSettingsSerializer.Parse("{ \"latestKnownVersion\": \"v1.2.3-dev\", \"lastDismissedVersion\": \"nope\" }") is
-    { LatestKnownVersion: "1.2.3", LastDismissedVersion: null },
-    "Stored update versions should normalize or drop.");
 Assert(
     AppSettingsSerializer.Parse("{ \"startupMonitor\": \"Sideways\" }").StartupMonitor ==
     StartupMonitorKind.WacomIfPresent,

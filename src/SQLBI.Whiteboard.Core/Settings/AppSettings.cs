@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using SQLBI.Whiteboard.Core.Model;
-using SQLBI.Whiteboard.Core.Updates;
 
 namespace SQLBI.Whiteboard.Core.Settings;
 
@@ -27,7 +26,8 @@ public enum CalligraphyAccess
     Chevron = 0,
 
     /// <summary>
-    /// Trailing nib icons on the size row of the ink flyout.
+    /// Removed: trailing nib icons on the size row. Saved as this value is
+    /// read as <see cref="Chevron"/>.
     /// </summary>
     SizeRow = 1,
 
@@ -346,16 +346,6 @@ public sealed class AppSettings
     /// prevent and is not a preference about how the application starts.
     /// </summary>
     public bool RestoreLastSession { get; set; } = true;
-
-    public bool CheckForUpdates { get; set; } = InAppUpdateOffer.PreferencesAndChecks;
-
-    public DateTimeOffset? LastUpdateCheckUtc { get; set; }
-
-    public string? LatestKnownVersion { get; set; }
-
-    public string? LastDismissedVersion { get; set; }
-
-    public string? UpdateCheckETag { get; set; }
 }
 
 internal sealed class InterfaceLanguageConverter : JsonConverter<string?>
@@ -468,7 +458,8 @@ public static class AppSettingsSerializer
             settings.ToolbarPlacement = ToolbarPlacement.BottomCenter;
         }
 
-        if (!Enum.IsDefined(settings.CalligraphyAccess))
+        if (!Enum.IsDefined(settings.CalligraphyAccess) ||
+            settings.CalligraphyAccess == CalligraphyAccess.SizeRow)
         {
             settings.CalligraphyAccess = CalligraphyAccess.Chevron;
         }
@@ -567,12 +558,6 @@ public static class AppSettingsSerializer
         }
 
         settings.SnippetFormatOrder = [TextLanguageIds.Plain];
-        settings.LatestKnownVersion = NormalizeVersionId(settings.LatestKnownVersion);
-        settings.LastDismissedVersion = NormalizeVersionId(settings.LastDismissedVersion);
-        if (string.IsNullOrWhiteSpace(settings.UpdateCheckETag))
-        {
-            settings.UpdateCheckETag = null;
-        }
 
         settings.Version = CurrentVersion;
         return settings;
@@ -592,15 +577,5 @@ public static class AppSettingsSerializer
         }
 
         return Math.Clamp(fraction, 0, 1);
-    }
-
-    private static string? NormalizeVersionId(string? value)
-    {
-        if (!UpdateVersion.TryParse(value, out var version))
-        {
-            return null;
-        }
-
-        return UpdateVersion.Format(version);
     }
 }

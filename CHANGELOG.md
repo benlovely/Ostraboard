@@ -21,6 +21,25 @@ editing.
 ### Startup
 **Select** is the active tool when the application opens.
 
+### High-DPI displays
+The application declares **Per-monitor DPI awareness (V2)** so Windows does not
+bitmap-scale the window. UI, text, and ink stay sharp when display scaling is
+above 100% and when the window is moved between monitors at different scales.
+
+### Text tool
+A new text box from the Text tool is half as wide as before. Height is unchanged.
+
+### Toolbar
+In **Chevron on the Pen button**, Pen vs Calligraphy opens above the color and
+size panel, not below the toolbar. **Insert on the toolbar** opens the shape
+menu above the bar when the toolbar is at the bottom, and below it at the top.
+**Icons beside the size chips** is removed; a saved copy of that layout becomes
+Chevron. **Layout** offers Dual palette and Chevron only.
+
+### About and updates
+**Help → About** still opens a mail message to the address on that window. The
+application no longer checks GitHub for updates or offers a download notice.
+
 ## 2.1.2 - 14 December 2026
 
 ### Edit menu

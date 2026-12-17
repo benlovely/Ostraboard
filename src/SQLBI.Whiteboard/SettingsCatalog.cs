@@ -1,6 +1,5 @@
 using System.Globalization;
 using SQLBI.Whiteboard.Core.Settings;
-using SQLBI.Whiteboard.Core.Updates;
 using SQLBI.Whiteboard.Localization;
 
 namespace SQLBI.Whiteboard;
@@ -181,7 +180,6 @@ internal static class SettingsCatalog
         public const string AreaSelection = "selection.area";
         public const string ExtendSelection = "selection.extend";
         public const string Grid = "board.grid";
-        public const string CheckForUpdates = "updates.check";
     }
 
     /// <summary>
@@ -215,10 +213,9 @@ internal static class SettingsCatalog
     public const string LiveView = nameof(LiveView);
     public const string Laser = nameof(Laser);
     public const string Toolbar = nameof(Toolbar);
-    public const string Updates = nameof(Updates);
 
     public static IReadOnlyList<string> Categories { get; } =
-        [General, Mode, Startup, Input, Selection, Board, Import, LiveView, Laser, Toolbar, Updates];
+        [General, Mode, Startup, Input, Selection, Board, Import, LiveView, Laser, Toolbar];
 
     private static string CategoryKey(string category) => $"Settings_Category_{category}";
 
@@ -243,9 +240,6 @@ internal static class SettingsCatalog
         Modes.Resolve(settings).ExtendedSelection;
 
     private static bool HiddenFromPreferences(AppSettings _) => false;
-
-    private static bool InAppUpdatesVisible(AppSettings _) =>
-        InAppUpdateOffer.PreferencesAndChecks && !StorePackage.IsStoreInstall;
 
     public static IReadOnlyList<SettingDescriptor> All { get; } =
     [
@@ -631,7 +625,6 @@ internal static class SettingsCatalog
             [
                 new() { Id = nameof(CalligraphyAccess.DualPalette), TitleKey = "Settings_ToolbarLayout_Choice_DualPalette" },
                 new() { Id = nameof(CalligraphyAccess.Chevron), TitleKey = "Settings_ToolbarLayout_Choice_Chevron" },
-                new() { Id = nameof(CalligraphyAccess.SizeRow), TitleKey = "Settings_ToolbarLayout_Choice_SizeRow" },
             ],
         },
         new()
@@ -718,17 +711,6 @@ internal static class SettingsCatalog
                 new() { Id = nameof(Core.Settings.AfterInsert.ReturnToSelect), TitleKey = "Settings_AfterInsert_Choice_ReturnToSelect" },
             ],
             VisibleWhen = HasDesignTools,
-        },
-        new()
-        {
-            Id = Ids.CheckForUpdates,
-            Category = Updates,
-            TitleKey = "Settings_CheckForUpdates_Title",
-            SummaryKey = "Settings_CheckForUpdates_Summary",
-            DescriptionKey = "Settings_CheckForUpdates_Description",
-            KeywordsKey = "Settings_CheckForUpdates_Keywords",
-            Editor = SettingEditorKind.BooleanSwitch,
-            VisibleWhen = InAppUpdatesVisible,
         },
     ];
 
