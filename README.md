@@ -1,8 +1,10 @@
-# Ostraboard
+## Ostraboard
 
-Fork of [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0, maintained by Ben Lovely.
+**Ostraboard 2.1.3** is a teaching-and-presentation whiteboard tailored for pen, mouse, and touch on Windows 11. 
+Ostraboard is a Fork of [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0, maintained by Ben Lovely.
+See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the SQLBI 1.8.0 import. 
 
-**HOW TO RUN OSTRABOARD**
+**HOW TO INSTALL OSTRABOARD**
 
 Download the Windows 10/11 program on the Microsoft Store for a free, 15 day trial. The Store version supports ongoing development and includes automatic updates, Microsoft code-signing, and one-click installation. If you are satisfied with Ostraboard, a small one time fee unlocks the program forever.
 
@@ -12,23 +14,9 @@ Developers who want to compile it themselves may use the following source code.
 
 Source and releases: [github.com/benlovely/Ostraboard](https://github.com/benlovely/Ostraboard).
 Installers are published on the [releases](https://github.com/benlovely/Ostraboard/releases/) page.
-**www.ostraboard.com** redirects there.
 
 A native Windows 11 whiteboard built with C# and WPF. A retained viewport renders an unbounded world-coordinate document and draws the live pen stroke, which is read directly from the pen's packets. Finger ink uses WPF's dynamic ink renderer.
 
-How the project is developed and shipped is documented separately:
-[CONTRIBUTING.md](CONTRIBUTING.md) for the working agreement,
-[docs/release-management.md](docs/release-management.md) for the process, and
-[docs/decisions.md](docs/decisions.md) for the choices behind it.
-
-**Ostraboard 2.1.3** is a teaching-and-presentation whiteboard tailored for pen, mouse, and
-touch on Windows 11. See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the
-SQLBI 1.8.0 import. In short: partial eraser with a resizable dashed cursor, a bottom-right
-zoom control (whole percents in the readout), a reworked text tool on the pen toolbar, revised
-toolbar layouts and defaults, **Select** at startup, mouse drawing always on, lasso hidden,
-ink no longer individually selectable, no zoom-to-fit on double-clicking objects, and
-**Ostraboard** branding (`Ostraboard.exe`, settings in `%APPDATA%\Ostraboard`). The About
-dialog still credits SQLBI Whiteboard 1.8.0 as the upstream fork.
 
 ## Included in the application
 
