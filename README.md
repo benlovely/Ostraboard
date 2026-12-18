@@ -4,9 +4,9 @@
 Ostraboard is a Fork of [SQLBI Whiteboard](https://whiteboard.sqlbi.com) 1.8.0, maintained by Ben Lovely.
 See [CHANGELOG.md](CHANGELOG.md) for everything that changed since the SQLBI 1.8.0 import. 
 
-**HOW TO INSTALL OSTRABOARD**
+**How to Install Ostraboard**
 
-Download the Windows 10/11 program on the Microsoft Store for a free, 15 day trial. The Store version supports ongoing development and includes automatic updates, Microsoft code-signing, and one-click installation. If you are satisfied with Ostraboard, a small one time fee unlocks the program forever.
+Not a developer? Download the Windows 10/11 program on the Microsoft Store for a free, 15 day trial. The Store version supports ongoing development and includes automatic updates, Microsoft code-signing, and one-click installation. If you are satisfied with Ostraboard, a small one time fee unlocks the program forever.
 
 **[Click here to go to the Ostraboard Microsoft Store page now!](https://apps.microsoft.com/store/detail/9PF9B3PKJ5RB?cid=DevShareMCLPCS)**
 
@@ -14,8 +14,6 @@ Developers who want to compile it themselves may use the following source code.
 
 Source and releases: [github.com/benlovely/Ostraboard](https://github.com/benlovely/Ostraboard).
 Installers are published on the [releases](https://github.com/benlovely/Ostraboard/releases/) page.
-
-A native Windows 11 whiteboard built with C# and WPF. A retained viewport renders an unbounded world-coordinate document and draws the live pen stroke, which is read directly from the pen's packets. Finger ink uses WPF's dynamic ink renderer.
 
 
 ## Included in the application
